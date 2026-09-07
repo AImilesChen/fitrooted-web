@@ -1,0 +1,43 @@
+name: Measure preview performance
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/performance.yml
+      - scripts/summarize-performance.mjs
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned audit tool
+        run: npm install --prefix "$RUNNER_TEMP/perf" --no-audit --no-fund lighthouse@13.3.0
+      - name: Record deployment identity
+        run: |
+          mkdir -p performance
+          curl --fail https://fitrooted-web.chenminjian08.workers.dev/BUILD_ID -o performance/build-id.txt
+      - name: Measure mobile and desktop pages
+        run: |
+          for page in home pricing knowledge; do
+            path="/$page"
+            if [ "$page" = home ]; then path="/"; fi
+            for device in mobile desktop; do
+              for trial in 1 2 3; do
+                args=()
+                if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+                "$RUNNER_TEMP/perf/node_modules/.bin/lighthouse" "https://fitrooted-web.chenminjian08.workers.dev$path" "${args[@]}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="performance/$page-$device-$trial" --quiet
+              done
+            done
+          done
+      - run: node scripts/summarize-performance.mjs performance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-performance
+          path: performance/
