@@ -3,6 +3,7 @@ node_modules/
 .open-next/
 .open-next-prior-*/
 .wrangler/
+.d1-setup.json
 .dev.vars*
 .env*
 !.env.example

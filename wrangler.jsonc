@@ -11,6 +11,22 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fitrooted-members",
+      "database_id": "5be284b4-ad2d-41e0-9ff5-550b0504be8e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://fitrooted.com",
+    "AUTH_ENABLED": "false",
+    "PRIVACY_READY": "false",
+    "AI_ENABLED": "false",
+    "STRIPE_TEST_ENABLED": "false",
+    "DEEPSEEK_MODEL": "deepseek-v4-flash"
+  },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
