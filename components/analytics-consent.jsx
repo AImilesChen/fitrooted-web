@@ -35,7 +35,7 @@ export default function AnalyticsConsent(){
     else {stopAnalytics(window,document);if(window.__fitrootedAnalytics)window.location.reload();}
   }
   return <>{ready&&<button className="analytics-settings" onClick={()=>setOpen(true)}>Privacy choices</button>}{open&&<section ref={panel} tabIndex={-1} className="analytics-consent" aria-label="Analytics privacy choices">
-    <h2>Your privacy choices</h2><p>Allow Google Analytics cookies to help us understand visits to selected public pages? Optional analytics stays off until you agree. We do not use it on account, chat or health-record pages. Cloudflare provides separate basic traffic measurements.</p>
+    <h2>Your privacy choices</h2><p>Allow Google Analytics (cookies) and Plausible, hosted at plausible.shipsolo.io, to measure visits and engagement on selected public pages? Optional analytics stays off until you agree. We do not use it on account, chat or health-record pages. Cloudflare provides separate basic traffic measurements.</p>
     <p>You can change your choice here at any time. <Link href="/cookies">Read our cookie notice</Link>.</p>
     <div className="actions"><button className="button secondary" onClick={()=>choose(false)}>Reject optional</button><button className="button secondary" onClick={()=>choose(true)}>Allow analytics</button>{choice!==null&&<button className="button secondary" onClick={()=>setOpen(false)}>Close</button>}</div>
   </section>}</>;
