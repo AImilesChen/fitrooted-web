@@ -39,8 +39,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - name: Verify deployed build identity
         run: |
-          curl --fail --retry 5 --retry-delay 3 --retry-all-errors https://fitrooted-web.chenminjian08.workers.dev/BUILD_ID -o /tmp/deployed-build-id
-          cmp .next/BUILD_ID /tmp/deployed-build-id
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --max-time 20 -H 'Cache-Control: no-cache' "https://fitrooted-web.chenminjian08.workers.dev/BUILD_ID?release=${GITHUB_SHA}&attempt=${attempt}" -o /tmp/deployed-build-id && cmp .next/BUILD_ID /tmp/deployed-build-id; then exit 0; fi
+            if [ "$attempt" -lt 5 ]; then sleep 10; fi
+          done
+          exit 1
       - name: Verify routes after edge propagation
         run: |
           for attempt in 1 2 3 4 5; do
