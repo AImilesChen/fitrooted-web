@@ -3,7 +3,7 @@ import {searchAnswers} from '../../../lib/routes.mjs';
 import {checkWriteOrigin,readBoundedJson,RequestError} from '../../../lib/request-guards.mjs';
 const reply=(status:number,body:object)=>NextResponse.json({request_id:crypto.randomUUID(),...body},{status,headers:{'Cache-Control':'no-store'}});
 export async function GET(request:NextRequest){const p=request.nextUrl.pathname;
-if(p==='/api/search'){const q=request.nextUrl.searchParams.get('q')||'';if(q.length>120)return reply(400,{code:'INVALID_QUERY',message:'Use at most 120 characters.',retryable:false});return reply(200,{answers:searchAnswers(q),status:'awaiting_editorial_review'});}
+if(p==='/api/search'){const q=request.nextUrl.searchParams.get('q')||'';if(q.length>120)return reply(400,{code:'INVALID_QUERY',message:'Use at most 120 characters.',retryable:false});return reply(200,{answers:searchAnswers(q),status:'ready'});}
 if(p==='/api/auth/session')return reply(200,{authenticated:false,user:null});
 if(/^\/api\/(chat\/requests|data\/requests)\/[^/]+$/.test(p))return reply(401,{code:'AUTH_REQUIRED',message:'Sign in is required.',retryable:false});
 return reply(404,{code:'NOT_FOUND',message:'Endpoint not found.',retryable:false});}
