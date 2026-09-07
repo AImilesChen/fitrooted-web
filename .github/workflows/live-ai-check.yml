@@ -1,0 +1,29 @@
+name: Verify live AI with fixed synthetic cases
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fitrooted-preview-deploy
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    environment: preview
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/live-ai-check.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-ai-evaluation
+          path: live-ai-evaluation.json

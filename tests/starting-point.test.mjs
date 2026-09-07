@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateStartingPoint,recommendStartingPoint} from '../lib/starting-point.mjs';
-import {firstSources} from '../lib/first-answers.mjs';
+import {validateStartingPoint,recommendStartingPoint as recommend} from '../lib/starting-point.mjs';
+import {firstAnswers,firstSources} from '../lib/first-answers.mjs';
+const recommendStartingPoint=(input,deps={})=>recommend(input,{nodes:firstAnswers,sources:firstSources,...deps});
 const fixture={audience:'adult',goal:'start',barrier:'unsure',time:'5',experience:'new',place:'home',equipment:'none'};
 test('requires valid bounded choices and conditionally requires a habit reminder',()=>{
  assert.ok(validateStartingPoint(null).goal);
@@ -32,7 +33,7 @@ test('habit result prioritises a small action rather than a nonexistent movement
  const result=recommendStartingPoint({...fixture,barrier:'consistency',time:'variable',anchor:'home'});
  assert.equal(result.status,'ready');
  assert.equal(result.answers[0].slug,'staying-consistent');
- assert.match(result.action,/small starting action/);
+ assert.match(result.action,/put on your walking shoes/);
  assert.doesNotMatch(result.action,/demonstration/);
  assert.match(result.anchor,/after arriving home/);
 });

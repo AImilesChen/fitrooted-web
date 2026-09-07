@@ -8,3 +8,7 @@ node_modules/
 .env*
 !.env.example
 *.tsbuildinfo
+
+output/
+tmp/
+live-ai-evaluation.json

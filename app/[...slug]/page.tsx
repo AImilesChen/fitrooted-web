@@ -1,12 +1,35 @@
+import {OrderAdmin} from '../../components/order-admin';
 import {notFound,redirect} from 'next/navigation';
 import Site from '../../components/site';
 import MemberApp from '../../components/member-app';
+import EditorialAdmin from '../../components/editorial-admin';
 import {headers} from 'next/headers';
 import {runtimeEnv} from '../../lib/runtime-env.mjs';
 import {sessionFor} from '../../lib/member-store.mjs';
 import {authReady} from '../../lib/google-auth.mjs';
 import {routeMap,isPrivate} from '../../lib/routes.mjs';
 import {pageMetadata} from '../../lib/page-metadata.mjs';
+import {loadEditorialContent,isEditorialAdmin} from '../../lib/editorial-store.mjs';
+import {publicEditorial} from '../../lib/public-editorial.mjs';
+export const dynamic='force-dynamic';
 type Props={params:Promise<{slug:string[]}>,searchParams:Promise<{q?:string|string[]}>};
-export async function generateMetadata({params}:Props){const path='/'+(await params).slug.join('/');return pageMetadata(path)}
-export default async function Page({params,searchParams}:Props){const path='/'+(await params).slug.join('/');if(!routeMap.has(path))notFound();if(isPrivate(path)){if(path.startsWith('/admin'))notFound();const env=await runtimeEnv();const user=authReady(env)?await sessionFor(env.DB,new Request('https://fitrooted.com',{headers:await headers()})):null;if(!user)redirect('/login?next='+encodeURIComponent(path));return <MemberApp path={path}/>;}const q=(await searchParams).q;return <Site key={path} path={path} query={typeof q==='string'?q.slice(0,120):''}/>}
+export async function generateMetadata({params}:Props){
+ const path='/'+(await params).slug.join('/');
+ if(isPrivate(path))return pageMetadata(path);
+ const env=await runtimeEnv(),editorial=publicEditorial(await loadEditorialContent(env.DB));
+ if(!routeMap.has(path)&&!editorial.knowledgeNodes.some(n=>path==='/answers/'+n.slug)&&!editorial.sources.some(s=>path==='/sources/'+s.id))notFound();
+ return pageMetadata(path,editorial);
+}
+export default async function Page({params,searchParams}:Props){
+ const path='/'+(await params).slug.join('/'),env=await runtimeEnv();
+ if(isPrivate(path)){
+  if(!routeMap.has(path))notFound();
+  const user=authReady(env)?await sessionFor(env.DB,new Request('https://fitrooted.com',{headers:await headers()})):null;
+  if(!user){if(path.startsWith('/admin'))notFound();redirect('/login?next='+encodeURIComponent(path));}
+  if(path.startsWith('/admin')){if(!isEditorialAdmin(env,user.email))notFound();return path==='/admin/orders'?<OrderAdmin/>:<EditorialAdmin path={path}/>;}
+  return <MemberApp path={path}/>;
+ }
+ const editorial=publicEditorial(await loadEditorialContent(env.DB));
+ if(!routeMap.has(path)&&!editorial.knowledgeNodes.some(n=>path==='/answers/'+n.slug)&&!editorial.sources.some(s=>path==='/sources/'+s.id))notFound();
+ const q=(await searchParams).q;return <Site key={path} path={path} editorial={editorial} query={typeof q==='string'?q.slice(0,120):''}/>;
+}

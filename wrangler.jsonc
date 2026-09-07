@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fitrooted-web",
-  "main": ".open-next/worker.js",
+  "main": "custom-worker.mjs",
   "compatibility_date": "2026-09-06",
   "compatibility_flags": [
     "nodejs_compat",
@@ -21,16 +21,22 @@
   ],
   "vars": {
     "SITE_URL": "https://fitrooted.com",
-    "AUTH_ENABLED": "false",
-    "PRIVACY_READY": "false",
+    "AUTH_ENABLED": "true",
+    "PRIVACY_READY": "true",
     "AI_ENABLED": "false",
     "STRIPE_TEST_ENABLED": "false",
-    "DEEPSEEK_MODEL": "deepseek-v4-flash"
+    "DEEPSEEK_MODEL": "deepseek-v4-flash",
+    "ADMIN_EMAILS": "chenminjian08@gmail.com"
   },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "fitrooted-web"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": [
+      "13 * * * *"
+    ]
+  }
 }

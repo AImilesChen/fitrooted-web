@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {handleMember} from '../lib/member-api.mjs';
 import {sha256,reserveTask,accountUsage} from '../lib/member-store.mjs';
 import {localScope,validateProfile,validateLog,weeklySummary} from '../lib/member-domain.mjs';
 import {answerQuestion,modelJson} from '../lib/deepseek.mjs';
 function dbAdapter(){
- const sql=new DatabaseSync(':memory:');for(const name of ['0001_members','0002_subscriptions','0003_saved_actions','0004_usage_period'])sql.exec(readFileSync(new URL('../migrations/'+name+'.sql',import.meta.url),'utf8'));
+ const sql=new DatabaseSync(':memory:');for(const name of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')).sort().map(f=>f.slice(0,-4)))sql.exec(readFileSync(new URL('../migrations/'+name+'.sql',import.meta.url),'utf8'));
  const prepare=query=>({bind(...values){return {first:async()=>sql.prepare(query).get(...values)||null,all:async()=>({results:sql.prepare(query).all(...values)}),run:async()=>{const r=sql.prepare(query).run(...values);return {meta:{changes:Number(r.changes)}};},query,values};}});
  return {sql,prepare,batch:async statements=>{sql.exec('BEGIN');try{const result=[];for(const s of statements)result.push(await s.run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
 }
@@ -76,7 +76,7 @@ test('saved-action API checks authentication, CSRF and owner for save/read/delet
 
 test('account deletion waits for subscription cancellation and API identifies test billing',async()=>{
  const env=await fixture();paidFixture(env.DB);env.DB.sql.prepare('UPDATE subscriptions SET cancel_at_period_end=1').run();
- const denied=await handleMember(req('/api/data/delete',{confirm:'DELETE'}),env);assert.equal(denied.status,409);assert.equal((await denied.json()).code,'SUBSCRIPTION_ACTIVE');assert.equal(env.DB.sql.prepare('SELECT COUNT(*) n FROM users WHERE id=?').get('alice').n,1);
+ const denied=await handleMember(req('/api/data/delete',{confirm:'DELETE'}),env);assert.equal(denied.status,200);const pending=await denied.json();assert.equal(pending.deleted,false);assert.equal(pending.status,'retry');assert.equal(env.DB.sql.prepare('SELECT COUNT(*) n FROM users WHERE id=?').get('alice').n,1);
  const member=await (await handleMember(req('/api/member'),env)).json();assert.equal(member.payment_test,true);assert.equal(member.entitlement.limit,150);assert.equal(member.payments,false);
  env.DB.sql.prepare("UPDATE subscriptions SET status='canceled'").run();assert.equal((await handleMember(req('/api/data/delete',{confirm:'DELETE'}),env)).status,200);assert.equal(env.DB.sql.prepare('SELECT COUNT(*) n FROM subscriptions').get().n,0);assert.equal(env.DB.sql.prepare('SELECT COUNT(*) n FROM users').get().n,1);env.DB.sql.close();
 });
