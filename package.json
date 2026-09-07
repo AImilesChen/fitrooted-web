@@ -15,22 +15,23 @@
     "cf:typegen": "wrangler types"
   },
   "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@opennextjs/cloudflare": "1.20.6",
+    "@phosphor-icons/react": "^2.1.10",
+    "jose": "^6.2.12",
     "next": "16.3.4",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "@fontsource/bebas-neue": "^5.3.0",
-    "@fontsource/oswald": "^5.3.0",
-    "@fontsource/dm-sans": "^5.3.0",
-    "@phosphor-icons/react": "^2.1.10",
-    "@opennextjs/cloudflare": "1.20.6"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "wrangler": "^4.125.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "typescript": "^5.9.0",
-    "@types/node": "^22",
-    "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "wrangler": "^4.125.0"
   }
 }

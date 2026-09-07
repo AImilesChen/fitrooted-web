@@ -1,6 +1,6 @@
 # Frontend integration boundary
 
-Source of truth: PRD v2.0 sections 8–9. This release does not implement authentication, billing, storage, AI generation or analytics delivery.
+Source of truth: PRD v2.0 sections 8–9. This release does not implement authentication, billing, storage, AI generation . Analytics status is documented in ANALYTICS.md.
 
 All responses include `request_id`; failures include `code`, `message`, `retryable`. Responses use `Cache-Control: no-store`.
 
@@ -18,4 +18,6 @@ All responses include `request_id`; failures include `code`, `message`, `retryab
 
 Before connecting writes: implement server ownership checks, authenticated CSRF protection, schema validation, redacted logs, rate limiting and idempotency. AI needs allowance reservation/commit/refund, source validation, interruptions and recovery. Downloads need verified entitlement and short-lived R2 URLs. No database or bucket identifiers have been invented or provisioned.
 
-Analytics contract for later integration: `page_view`, `guide_view`, `ai_plan_view`, `checkout_start`, `purchase_verified`. Never send conversation text, health data, email, identifiers in URLs, or search text. There is currently no analytics SDK, cookie banner pretending to grant consent, or outbound event delivery. Enable only with the actual provider and consent/privacy implementation, then capture a real event receipt.
+Analytics: see ANALYTICS.md for the deployed consent-gated GA4 integration. Never send conversation text, health data, email, identifiers in URLs or search text. Clarity remains disabled.
+
+PRODUCT-SAFETY.md overrides conflicting PRD requirements. Before AI activation, implement and verify its scope checks: no health-profile fields, medical advice or sensitive long-term memory. OUT_OF_SCOPE responses must not consume task allowance. Current 401/503 placeholders do not implement this future safety workflow.
