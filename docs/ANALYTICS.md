@@ -19,6 +19,14 @@ Tests cover default refusal, one pageview, sensitive routes, query/fragment reje
 
 ## Sources
 
+## Plausible integration — 2026-09-07
+
+User supplied and authorized `https://plausible.shipsolo.io/js/script.js`, data-domain `fitrooted.com`. The fetched script identifies version 33 and posts pageview/engagement events to that host's `/api/event`. It sends page URL and document referrer; no custom properties or form tracking are configured here. This is the user's specified host, not an assumed plausible.io cloud account.
+
+It shares the existing production-host/public-path/explicit-consent boundary with GA. Consent storage is now v2 so old GA-only acceptance does not silently authorize this additional provider. Declining loads neither script. Withdrawal reloads the document; the standard vendor script does not expose a teardown API. Existing internal-link full-document navigation keeps scripts out of excluded routes. Analytics is not enabled on localhost, workers.dev, login, AI, knowledge, search, account or admin pages, or URLs with queries/fragments. Code tests cannot prove dashboard receipt, and automated browsers may be excluded by the vendor.
+
+This isolated release starts from the last deployed frontend and includes only analytics changes. Unreleased member services are not part of it.
+
 - https://developers.google.com/tag-platform/security/guides/consent
 - https://developers.google.com/tag-platform/security/concepts/consent-mode
 - https://developers.cloudflare.com/workers/wrangler/configuration/
