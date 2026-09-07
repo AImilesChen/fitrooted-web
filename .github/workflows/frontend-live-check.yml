@@ -1,0 +1,20 @@
+name: Verify updated frontend preview
+on: push
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 717f66679f04edf5fd99845f1233cd7791ebb8f7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/http-smoke.mjs
+        env:
+          TEST_URL: https://fitrooted-web.chenminjian08.workers.dev
+      - run: node tests/frontend-audit.mjs
+        env:
+          TEST_URL: https://fitrooted-web.chenminjian08.workers.dev
