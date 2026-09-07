@@ -10,6 +10,8 @@ test('supported everyday tasks retain a useful first answer across ordinary phra
   ['How do I restart after a break?','restart-after-break'],
   ['How do I lose belly fat?','realistic-fat-loss'],
   ['I want to exercise but never stick with it','staying-consistent'],
+  ['I lack motivation to exercise','staying-consistent'],
+  ['I keep giving up on exercise','staying-consistent'],
   ['How can I compare food labels?','food-labels'],
   ['What is qigong?','qigong-basics'],
  ])assert.equal(publicSearch(knowledgeNodes,sources,question)[0]?.slug,expected,question);
@@ -24,6 +26,7 @@ test('unsupported substantive requests do not become answers through a shared ge
   'Which workout burns the most calories?',
   'Can you compare local fitness club prices?',
   'Which exercise music headphones are waterproof?',
+  'How many calories should I eat?',
  ])assert.deepEqual(publicSearch(knowledgeNodes,sources,question),[],question);
 });
 test('weak related reading is distinct from direct results and respects publication withdrawal',()=>{

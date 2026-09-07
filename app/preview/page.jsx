@@ -1,4 +1,5 @@
 import Link from 'next/link';
-import {routes,work} from '../../lib/design-data';
+import {work} from '../../lib/design-data';
+import {routes} from '../../lib/route-data.mjs';
 export const metadata={title:'Frontend review index',robots:{index:false,follow:false}};
 export default function ReviewIndex(){return <main className="page"><Link className="brand" href="/">FitRooted</Link><div className="intro"><span className="eyebrow">FRONTEND ACCEPTANCE</span><h1>Review every part of FitRooted.</h1><p>Pre-launch pages and labelled UI samples. No real account, payment or AI activity.</p></div><h2>Public pages</h2><ul className="review-grid">{routes.filter(([p])=>!/^\/(app|account|admin)(\/|$)/.test(p)&&p!=='/404').map(([p,t])=><li key={p}><Link href={p}>{t}</Link></li>)}</ul><h2>Member workflows</h2><ul className="review-grid">{work.map(([p,t])=><li key={p}><Link href={'/preview'+p}>{t}</Link></li>)}</ul><h2>Review queues and exceptions</h2><ul className="review-grid">{['content','sources','orders','support'].map(p=><li key={p}><Link href={'/preview/admin/'+p}>{p} queue</Link></li>)}<li><Link href="/preview/states">Service error states</Link></li><li><Link href="/missing-page">Intentional 404 check</Link></li></ul></main>}
