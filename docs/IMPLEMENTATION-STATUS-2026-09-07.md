@@ -25,7 +25,7 @@
 ## 接入阻塞与后续步骤
 
 1. D1：用户已在浏览器确认授权，但本机仍只有旧权限。最新 `whoami` 账号正确、缺少 `d1:write`；实际 `d1 list` 返回 Authentication error 10000。尚未创建远程数据库，不应重复使用过期设备码。
-2. Google：尚未创建客户端凭据；正式回调 URL 为 `https://fitrooted.com/api/auth/callback/google`。需完成 Google 控制台配置、保存 Secrets、真实登录/退出测试。
+2. Google：已从用户指定的本机文件安全导入 `GOOGLE_CLIENT_ID` 与 `GOOGLE_CLIENT_SECRET` 到正确账号的 `fitrooted-web` Worker，并通过 Secret 名称列表回读确认。文件实为凭据文本，未包含回调元数据；代码要求回调 URL 为 `https://fitrooted.com/api/auth/callback/google`，Google 控制台实际回调仍待联调验证。尚未启用登录或完成真实登录/退出测试。未输出或提交凭据值。
 3. DeepSeek：平台已选定，密钥尚未配置。需配置 Secret，建立经核验的可发布知识来源，然后进行真实模型评估。现有文章仍为草稿，未自动进入 AI 知识库。
 4. 内容：书籍依据、正式内容审校、完整付费 PDF 和付费交付流程仍未完成。不得把官方科普网页标注成已完成的书籍深度解读。
 5. 隐私：实际处理者说明、第三方处理与保留策略仍需定稿；90 天历史过滤及按请求清理不等于独立定时清理已经部署。因此 PRIVACY_READY 继续为 false。
