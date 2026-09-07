@@ -1,0 +1,46 @@
+{
+  "environment": "Local Next production server",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "checks": [
+    {
+      "path": "/preview/app/chat",
+      "h1": "AI conversation",
+      "scrollWidth": 375,
+      "width": 390
+    },
+    {
+      "path": "/preview/account/billing",
+      "h1": "Billing",
+      "scrollWidth": 375,
+      "width": 390
+    },
+    {
+      "path": "/preview",
+      "h1": "Review every part of FitRooted.",
+      "scrollWidth": 375,
+      "width": 390
+    },
+    {
+      "path": "/pricing",
+      "h1": "Choose what helps you next",
+      "scrollWidth": 375,
+      "width": 390
+    },
+    {
+      "path": "/knowledge",
+      "h1": "Fitness knowledge",
+      "scrollWidth": 375,
+      "width": 390
+    }
+  ],
+  "interactionChecks": [
+    "Invalid duration rejected",
+    "Review preserves value",
+    "Confirmation reports unavailable, not saved",
+    "Review heading receives focus",
+    "Deletion sample displays scope explanation"
+  ]
+}

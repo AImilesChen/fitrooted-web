@@ -43,3 +43,5 @@ h1,h2,.brand{font-family:'Bebas Neue','Oswald',sans-serif}.motion-copy h1{font-s
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .mobile-menu{min-width:44px;min-height:44px}
+
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;list-style:none}.review-grid a{display:block;padding:16px;border:1px solid var(--border)}.flow-preview input,.flow-preview select{width:100%;min-height:44px}.flow-preview button{min-height:44px}.flow-value{margin:10px 0;overflow-wrap:anywhere}.flow-preview .actions{flex-wrap:wrap}.flow-preview :focus{scroll-margin-top:30px}
