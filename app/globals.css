@@ -40,3 +40,6 @@ h1,h2,.brand{font-family:'Bebas Neue','Oswald',sans-serif}.motion-copy h1{font-s
 
 .release-status{background:#f4f7ee;color:#073f32;padding:8px 4%;font-size:12px}.service-off{margin:20px 0}.button:disabled{opacity:.6;cursor:not-allowed}input,textarea{max-width:100%}.page{min-height:60vh}*:focus-visible{outline:3px solid #759500;outline-offset:4px}
 @media(max-width:700px){.chat-input>div{flex-direction:column}.chat-input textarea{width:100%;min-height:90px}.chat-input button{align-self:stretch}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.mobile-menu{min-width:44px;min-height:44px}

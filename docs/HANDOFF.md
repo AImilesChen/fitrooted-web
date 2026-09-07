@@ -2,7 +2,7 @@
 
 ## 当前结论
 
-状态：本地前端待用户验收；上线阶段 [BLOCKED: SETUP_REQUIRED]。本地工程与接口边界已实现并验证。GitHub push、Cloudflare deploy 和线上分析上报尚未完成，不能据此宣称已上线。
+状态：b1cab61 前端预览已于 2026-09-07 推送 GitHub 并发布至 https://fitrooted-web.chenminjian08.workers.dev 。本轮新改动在 codex/frontend-completion 分支，尚未发布。真实业务、内容审校与分析上报未完成。详见 NEXT-PHASE.md；下文原验收清单为首版历史记录。
 
 ## 关键输入
 

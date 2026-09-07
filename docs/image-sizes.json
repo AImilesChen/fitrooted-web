@@ -1,0 +1,56 @@
+[
+  {
+    "file": "public/assets/hero-training-480.webp",
+    "width": 480,
+    "bytes": 13336,
+    "sourceBytes": 1661397
+  },
+  {
+    "file": "public/assets/hero-training-960.webp",
+    "width": 960,
+    "bytes": 32234,
+    "sourceBytes": 1661397
+  },
+  {
+    "file": "public/assets/hero-training-1721.webp",
+    "width": 1721,
+    "bytes": 64682,
+    "sourceBytes": 1661397
+  },
+  {
+    "file": "public/assets/home-training-480.webp",
+    "width": 480,
+    "bytes": 22590,
+    "sourceBytes": 1966062
+  },
+  {
+    "file": "public/assets/home-training-960.webp",
+    "width": 960,
+    "bytes": 58842,
+    "sourceBytes": 1966062
+  },
+  {
+    "file": "public/assets/home-training-1448.webp",
+    "width": 1448,
+    "bytes": 100298,
+    "sourceBytes": 1966062
+  },
+  {
+    "file": "public/assets/guide-cover-480.webp",
+    "width": 480,
+    "bytes": 9806,
+    "sourceBytes": 1371690
+  },
+  {
+    "file": "public/assets/guide-cover-960.webp",
+    "width": 960,
+    "bytes": 26310,
+    "sourceBytes": 1371690
+  },
+  {
+    "file": "public/assets/guide-cover-1448.webp",
+    "width": 1448,
+    "bytes": 46986,
+    "sourceBytes": 1371690
+  }
+]
