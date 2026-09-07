@@ -4,8 +4,8 @@ import {knowledgeNodes,sources} from '../lib/editorial-content.mjs';
 import {publicationIssues,publicSearch} from '../lib/content-gate.mjs';
 import {routeMap} from '../lib/routes.mjs';
 
-test('five actual answers have source evidence, concrete steps and reachable related records',()=>{
- assert.equal(knowledgeNodes.length,5);
+test('published answers have source evidence, concrete steps and reachable related records',()=>{
+ assert.ok(knowledgeNodes.length>=6);
  for(const node of knowledgeNodes){
   assert.deepEqual(publicationIssues(node,sources),[]);
   assert.ok(node.quick.length>100&&node.steps.length>=3&&node.next.length>30);
@@ -19,7 +19,7 @@ test('five actual answers have source evidence, concrete steps and reachable rel
 test('ordinary beginner questions and common variants rank the intended answer first',()=>{
  for(const [query,slug] of [['I only have 2 days a week','two-days-a-week'],['twice a week','two-days-a-week'],['complete beginner','getting-started'],['equipment at home','home-equipment'],['restart after a break','restart-after-break'],['combine strength and cardio','strength-and-cardio']])assert.equal(publicSearch(knowledgeNodes,sources,query)[0]?.slug,slug,query);
  assert.deepEqual(publicSearch(knowledgeNodes,sources,'unfindablexyz'),[]);
- assert.equal(publicSearch(knowledgeNodes,sources,'').length,5);
+ assert.equal(publicSearch(knowledgeNodes,sources,'').length,knowledgeNodes.length);
 });
 test('a withdrawn handbook removes its answers from retrieval and internal evidence is not serialized',()=>{
  assert.deepEqual(publicSearch(knowledgeNodes,sources.map(s=>s.id==='hhs-2018'?{...s,withdrawn_at:'2026-09-07'}:s),''),[]);

@@ -41,7 +41,13 @@ jobs:
         run: |
           curl --fail --retry 5 --retry-delay 3 --retry-all-errors https://fitrooted-web.chenminjian08.workers.dev/BUILD_ID -o /tmp/deployed-build-id
           cmp .next/BUILD_ID /tmp/deployed-build-id
-      - run: node tests/http-smoke.mjs
+      - name: Verify routes after edge propagation
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node tests/http-smoke.mjs; then exit 0; fi
+            if [ "$attempt" -lt 5 ]; then sleep 10; fi
+          done
+          exit 1
         env:
           TEST_URL: https://fitrooted-web.chenminjian08.workers.dev
       - run: node tests/frontend-audit.mjs
