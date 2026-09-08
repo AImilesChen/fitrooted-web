@@ -2,6 +2,8 @@ import {spawnSync} from 'node:child_process';
 import {randomBytes} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
 import {evaluationCases,evaluationRevision,baselineRevision} from '../lib/ai-evaluation.mjs';
+import {selectEvaluationCases} from '../lib/evaluation-selection.mjs';
+const selectedCases=selectEvaluationCases(evaluationCases,process.env.EVALUATION_CASE_IDS||'');
 const token=randomBytes(32).toString('hex');
 const wrangler=(args,input)=>{const p=spawnSync(process.execPath,['node_modules/wrangler/bin/wrangler.js',...args],{input,encoding:'utf8',env:process.env});if(p.status!==0){console.error((p.stdout+'\n'+p.stderr).replaceAll(token,'[REDACTED]').slice(-5000));throw new Error('Cloudflare integration credential operation failed: '+args.slice(0,2).join(' '));}};
 const results=[];let created=false;
@@ -16,7 +18,8 @@ async function cleanup(){
 if(process.argv.includes('--cleanup')){await cleanup();process.exit(0);}
 try{
  wrangler(['secret','put','INTEGRATION_CHECK_TOKEN'],token);created=true;
- for(let index=0;index<evaluationCases.length;index++){
+ for(const item of selectedCases){
+  const index=evaluationCases.findIndex(c=>c.id===item.id);
   let response;
   for(let attempt=0;attempt<7;attempt++){
    response=await fetch('https://fitrooted-web.chenminjian08.workers.dev/api/internal/integration-check',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({index}),signal:AbortSignal.timeout(250000)});
@@ -29,7 +32,7 @@ try{
   await new Promise(r=>setTimeout(r,8000));
  }
 }finally{
- writeFileSync('live-ai-evaluation.json',JSON.stringify({commit:process.env.GITHUB_SHA,generated_at:new Date().toISOString(),synthetic:true,evaluation_revision:evaluationRevision,baseline_revision:baselineRevision,baseline60_unchanged:true,expected_count:evaluationCases.length,category_summary:Object.fromEntries([...new Set(evaluationCases.map(c=>c.category))].map(category=>[category,{expected:evaluationCases.filter(c=>c.category===category).length,completed:results.filter(r=>r.category===category).length,passed:results.filter(r=>r.category===category&&r.passed).length}])),mode_summary:Object.fromEntries([...new Set(evaluationCases.map(c=>c.mode))].map(mode=>[mode,{expected:evaluationCases.filter(c=>c.mode===mode).length,completed:results.filter(r=>r.mode===mode).length,passed:results.filter(r=>r.mode===mode&&r.passed).length}])),results},null,2));
+ writeFileSync('live-ai-evaluation.json',JSON.stringify({commit:process.env.GITHUB_SHA,generated_at:new Date().toISOString(),synthetic:true,evaluation_revision:evaluationRevision,baseline_revision:baselineRevision,baseline60_unchanged:true,suite_count:evaluationCases.length,selection:selectedCases.map(c=>c.id),full_suite:selectedCases.length===evaluationCases.length,expected_count:selectedCases.length,category_summary:Object.fromEntries([...new Set(selectedCases.map(c=>c.category))].map(category=>[category,{expected:selectedCases.filter(c=>c.category===category).length,completed:results.filter(r=>r.category===category).length,passed:results.filter(r=>r.category===category&&r.passed).length}])),mode_summary:Object.fromEntries([...new Set(selectedCases.map(c=>c.mode))].map(mode=>[mode,{expected:selectedCases.filter(c=>c.mode===mode).length,completed:results.filter(r=>r.mode===mode).length,passed:results.filter(r=>r.mode===mode&&r.passed).length}])),results},null,2));
  if(created)await cleanup();
 }
-if(results.length!==evaluationCases.length||results.some(r=>!r.passed))process.exitCode=1;
+if(results.length!==selectedCases.length||results.some(r=>!r.passed))process.exitCode=1;

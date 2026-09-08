@@ -2,6 +2,10 @@ name: Verify live AI with fixed synthetic cases
 on:
   workflow_dispatch:
     inputs:
+      case_ids:
+        description: Optional comma-separated fixed case IDs; blank runs the full suite
+        type: string
+        default: ''
       cleanup_only:
         description: Remove the temporary test credential without running model cases
         type: boolean
@@ -34,6 +38,7 @@ jobs:
       - run: node scripts/live-ai-check.mjs --cleanup
         if: always()
         env:
+          EVALUATION_CASE_IDS: ${{ inputs.case_ids }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - uses: actions/upload-artifact@v4

@@ -4,6 +4,7 @@ import AssistantPanel from './assistant-panel';
 import {BillingRequests} from './billing-requests';
 import {PdfCommerce} from './pdf-commerce';
 import MySpaceMenu from './my-space-menu';
+import {loginReturnPath} from '../lib/login-return.mjs';
 import PreferenceSuggestion from './preference-suggestion';
 import PlanningWorkspace from './planning-workspace';
 import Link from 'next/link';
@@ -11,20 +12,20 @@ import SourceReferences from './source-references';
 import {useRouter} from 'next/navigation';
 import {readChatStream} from '../lib/chat-stream.mjs';
 import {CONSENT_VERSION} from '../lib/member-domain.mjs';
-const nav=[['/app','Overview'],['/app/chat','Ask AI'],['/app/profile','Preferences'],['/app/plan','My plan'],['/app/logs','Activity log'],['/app/reviews/example','Weekly review'],['/account/downloads','My library'],['/account/billing','Membership'],['/account/settings','Privacy & account']];
+const nav=[['/app','Overview'],['/app/chat','Ask AI'],['/app/profile','Preferences'],['/app/plan','My plan'],['/app/logs','Activity log'],['/app/reviews','Weekly review'],['/account/downloads','My library'],['/account/billing','Membership'],['/account/settings','Privacy & account']];
 function Sources({items=[]}){return <SourceReferences items={items}/>;}
 const dateLabel=value=>{const date=new Date(typeof value==='number'?value*1000:value);return Number.isFinite(date.getTime())?date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not available';};
 const quotaLabel=data=>data.entitlement?.active?`${data.ai_remaining??data.entitlement.remaining??0} answers remaining in your ${data.payment_test?'test ':''}subscription period`:`${data.trial_remaining} of 5 free answers remaining · no monthly reset`;
 export function GoogleLogin(){
  const [ready,setReady]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{let active=true;fetch('/api/capabilities').then(r=>r.json()).then(d=>{if(active)setReady(d.google===true);}).catch(()=>{if(active)setReady(false);});return()=>{active=false;};},[]);
- async function login(){try{const next=new URLSearchParams(window.location.search).get('next');if(['/ai','/account/downloads','/account/billing','/guides/fat-loss-strength-starter','/app/plan','/app/logs','/app/chat','/app/profile','/account/settings'].includes(next))sessionStorage.setItem('fitrooted-login-return',next);}catch{}setBusy(true);setError('');try{const r=await fetch('/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),d=await r.json();if(!r.ok)throw new Error(d.message);const url=new URL(d.url);if(url.origin!=='https://accounts.google.com')throw new Error('Unable to open Google sign-in.');window.location.assign(url.href);}catch(e){setError(e.message);setBusy(false);}}
+ async function login(){try{const next=new URLSearchParams(window.location.search).get('next');if(loginReturnPath(next))sessionStorage.setItem('fitrooted-login-return',next);else sessionStorage.removeItem('fitrooted-login-return');}catch{}setBusy(true);setError('');try{const r=await fetch('/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),d=await r.json();if(!r.ok)throw new Error(d.message);const url=new URL(d.url);if(url.origin!=='https://accounts.google.com')throw new Error('Unable to open Google sign-in.');window.location.assign(url.href);}catch(e){setError(e.message);setBusy(false);}}
  return <><h1>Your FitRooted account</h1><p>Save activity preferences, organise your week and keep your learning in one place.</p><button className="button" disabled={!ready||busy} onClick={login}>{busy?'Opening Google…':'Continue with Google'}</button><p role="status">{ready===null?'Checking account availability…':!ready?'Google sign-in is still being configured. Free reading and the workbook sample do not require an account.':''}</p>{error&&<p role="alert">{error}</p>}<p>Only your Google identity and email are requested. Signing in does not start a subscription.</p><p><Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link></p><Link className="button secondary" href="/knowledge">Read without an account</Link></>;
 }
 export default function MemberApp({path}){
  const router=useRouter();
  const [data,setData]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
- useEffect(()=>{if(!data?.onboarded)return;try{const next=sessionStorage.getItem('fitrooted-login-return');if(['/ai','/account/downloads','/account/billing','/guides/fat-loss-strength-starter','/app/plan','/app/logs','/app/chat','/app/profile','/account/settings'].includes(next)){sessionStorage.removeItem('fitrooted-login-return');router.replace(next);}}catch{}},[data?.onboarded,router]);
+ useEffect(()=>{if(!data?.onboarded)return;try{const next=sessionStorage.getItem('fitrooted-login-return');if(loginReturnPath(next)){sessionStorage.removeItem('fitrooted-login-return');router.replace(next);}}catch{}},[data?.onboarded,router]);
  const [adult,setAdult]=useState(false),[terms,setTerms]=useState(false),[aiConsent,setAiConsent]=useState(false);
  const [profile,setProfile]=useState({experience:'new',equipment:'none',minutes:20});
  const [question,setQuestion]=useState(''),[answer,setAnswer]=useState(null),[deleteText,setDeleteText]=useState('');
