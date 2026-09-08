@@ -1,7 +1,9 @@
 import {spawnSync} from 'node:child_process';
 import {randomBytes} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
-import {evaluationCases,evaluationRevision,baselineRevision} from '../lib/ai-evaluation.mjs';
+import {evaluationCases as knowledgeCases,evaluationRevision,baselineRevision} from '../lib/ai-evaluation.mjs';
+import {planningEvaluationCases} from '../lib/planning-evaluation.mjs';
+const evaluationCases=[...knowledgeCases,...planningEvaluationCases];
 import {selectEvaluationCases} from '../lib/evaluation-selection.mjs';
 const selectedCases=selectEvaluationCases(evaluationCases,process.env.EVALUATION_CASE_IDS||'');
 const token=randomBytes(32).toString('hex');
@@ -19,16 +21,17 @@ if(process.argv.includes('--cleanup')){await cleanup();process.exit(0);}
 try{
  wrangler(['secret','put','INTEGRATION_CHECK_TOKEN'],token);created=true;
  for(const item of selectedCases){
-  const index=evaluationCases.findIndex(c=>c.id===item.id);
+  const planning=item.mode==='live_planning';
+  const index=(planning?planningEvaluationCases:knowledgeCases).findIndex(c=>c.id===item.id);
   let response;
   for(let attempt=0;attempt<7;attempt++){
-   response=await fetch('https://fitrooted-web.chenminjian08.workers.dev/api/internal/integration-check',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({index}),signal:AbortSignal.timeout(250000)});
+   response=await fetch('https://fitrooted-web.chenminjian08.workers.dev/api/internal/integration-check',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({index,...(planning?{group:'planning'}:{})}),signal:AbortSignal.timeout(250000)});
    // A newly written secret can take time to reach the edge. 404 does not run a model case.
    if(response.status!==404)break;
    if(attempt<6)await new Promise(r=>setTimeout(r,10000));
   }
   if(!response.ok)throw new Error(`Integration endpoint HTTP ${response.status}`);
-  const result=await response.json();if(result.evaluation_revision!==evaluationRevision||result.id!==evaluationCases[index].id)throw new Error('Deployed evaluation revision or case ID does not match this runner.');results.push(result);console.log(`${result.id}: ${result.outcome} ${result.passed?'PASS':'REVIEW'} ${result.elapsed_ms}ms`);
+  const result=await response.json();if(result.evaluation_revision!==evaluationRevision||result.id!==item.id)throw new Error('Deployed evaluation revision or case ID does not match this runner.');results.push(result);console.log(`${result.id}: ${result.outcome} ${result.passed?'PASS':'REVIEW'} ${result.elapsed_ms}ms`);
   await new Promise(r=>setTimeout(r,8000));
  }
 }finally{
