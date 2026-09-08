@@ -45,6 +45,12 @@ const incompatiblePrices=[
  ['multiple months',{recurring:{interval:'month',interval_count:3,usage_type:'licensed'}}],
  ['currency options',{currency_options:{eur:{unit_amount:1299}}}],
 ];
+test('another plan replaces a completed legacy checkout but never an open checkout',async()=>{
+ for(const complete of [false,true]){const env=await fixture();mapped(env);env.STRIPE_PLUS_PRICE_ID='price_plus';const expiry=Math.floor(Date.now()/1000)+3600;
+ env.DB.sql.prepare('INSERT INTO payment_checkouts(user_id,request_key,expires_at,plan_code) VALUES(?,?,?,?)').run('alice','legacy',expiry,'standard');
+ const fetcher=async url=>{if(url.includes('/subscriptions?'))return Response.json({data:[],has_more:false});if(url.includes('/prices/'))return Response.json(membershipPrice({id:'price_plus',unit_amount:2499,unit_amount_decimal:'2499'}));if(url.includes('/checkout/sessions?'))return Response.json({data:complete?[{livemode:false,status:'complete',mode:'subscription',customer:'cus_alice',expires_at:expiry}]:[]});return Response.json({id:'cs_plus',livemode:false,url:'https://checkout.stripe.com/c/pay/plus'});};
+ const r=await handlePayments(request('/api/checkout',{request_id:crypto.randomUUID(),plan:'plus'}),env,{fetch:fetcher});assert.equal(r.status,complete?200:409);assert.equal(env.DB.sql.prepare('SELECT plan_code FROM payment_checkouts').get().plan_code,complete?'plus':'standard');env.DB.sql.close();}
+});
 function mapped(env){env.DB.sql.prepare('INSERT INTO payment_customers VALUES(?,?,?)').run('alice','cus_alice','2026-01-01');}
 
 test('billing is strictly test-only and enforces authentication, CSRF, server-side price',async()=>{
