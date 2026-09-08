@@ -5,7 +5,7 @@
 - Live search `I struggle to keep exercising` incorrectly returned the habit answer only as related reading. This observation triggered the search morphology fix and regression cases; verify the corrected deployed result before marking the search journey closed.
 - `/answers/staying-consistent` displayed the quick answer, four action steps, a clearly labelled FitRooted example and five specific source locations. Fogg references are public author pages, not a claim to have reviewed a complete book edition.
 - At a 390×844 viewport override, the answer screenshot showed readable text and navigation. The DOM reported clientWidth=375 and scrollWidth=375 (browser scrollbar occupies the remainder): no horizontal overflow. `answer-mobile.png` is the real screenshot. The viewport override was reset afterwards.
-- The newer homepage/navigation additions require a further production visual check. This screenshot does not verify those later changes.
+- The newer homepage/navigation additions were inspected in the built local Workers preview: `home-tablet.png` at 768px, `home-mobile.png` and `workflow-mobile.png` at 390px. Navigation, explanatory steps and PDF entry were readable, no horizontal overflow or console errors were observed. A linked `/app/reviews` alias was missing and has been added; final production route verification is still required.
 - 113 local automated tests and ESLint passed after the UX/search handoff changes. The preceding full Workers build passed; final CI will rebuild the final source.
 - Compiled client chunks no longer contain `proof_ref`, `access_basis`, or `rights_owner` source metadata keys after server-only source separation.
 
