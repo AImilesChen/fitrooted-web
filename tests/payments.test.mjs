@@ -19,8 +19,20 @@ async function webhook(env,event,seconds=Math.floor(Date.now()/1000),bodyOverrid
  const signature=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(seconds+'.'+body))),v=>v.toString(16).padStart(2,'0')).join('');
  return new Request('https://fitrooted.com/api/payments/webhook',{method:'POST',headers:{'stripe-signature':`t=${seconds},v1=${signature}`},body});
 }
-function sub(overrides={}){const now=Math.floor(Date.now()/1000);return {id:'sub_fixture',livemode:false,customer:'cus_alice',metadata:{fitrooted_user_id:'alice'},status:'active',cancel_at_period_end:false,items:{data:[{quantity:1,current_period_start:now-60,current_period_end:now+86400*30,price:{id:'price_fixture',currency:'usd',recurring:{interval:'month',interval_count:1}}}],has_more:false},latest_invoice:{id:'in_fixture',livemode:false,status:'paid',paid:true},...overrides};}
+const membershipPrice=(overrides={})=>({id:'price_fixture',livemode:false,active:true,type:'recurring',currency:'usd',unit_amount:1299,unit_amount_decimal:'1299',billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'},...overrides});
+function sub(overrides={}){const now=Math.floor(Date.now()/1000);return {id:'sub_fixture',livemode:false,customer:'cus_alice',metadata:{fitrooted_user_id:'alice'},status:'active',cancel_at_period_end:false,items:{data:[{quantity:1,current_period_start:now-60,current_period_end:now+86400*30,price:membershipPrice()}],has_more:false},latest_invoice:{id:'in_fixture',livemode:false,status:'paid',paid:true},...overrides};}
 const event=(id,type='customer.subscription.updated',object={id:'sub_fixture'})=>({id:'evt_'+id,livemode:false,type,data:{object}});
+const incompatiblePrices=[
+ ['wrong amount',{unit_amount:1999,unit_amount_decimal:'1999'}],
+ ['missing amount',{unit_amount:null}],
+ ['fractional decimal',{unit_amount_decimal:'1299.5'}],
+ ['tiered',{billing_scheme:'tiered',tiers_mode:'graduated',tiers:[{up_to:'inf',unit_amount:1299}]}],
+ ['transformed quantity',{transform_quantity:{divide_by:10,round:'up'}}],
+ ['custom amount',{custom_unit_amount:{enabled:true}}],
+ ['metered',{recurring:{interval:'month',interval_count:1,usage_type:'metered',meter:'mtr_fixture'}}],
+ ['multiple months',{recurring:{interval:'month',interval_count:3,usage_type:'licensed'}}],
+ ['currency options',{currency_options:{eur:{unit_amount:1299}}}],
+];
 function mapped(env){env.DB.sql.prepare('INSERT INTO payment_customers VALUES(?,?,?)').run('alice','cus_alice','2026-01-01');}
 
 test('billing is strictly test-only and enforces authentication, CSRF, server-side price',async()=>{
@@ -33,9 +45,20 @@ test('billing is strictly test-only and enforces authentication, CSRF, server-si
 });
 
 test('checkout uses fixed monthly USD price, owner mapping and stable retry key without granting rights',async()=>{
- const env=await fixture(),calls=[];const fetcher=async(url,options)=>{calls.push({url,options});if(url.endsWith('/customers'))return Response.json({id:'cus_alice',livemode:false});if(url.includes('/subscriptions?'))return Response.json({data:[],has_more:false});if(url.includes('/prices/'))return Response.json({id:'price_fixture',livemode:false,active:true,currency:'usd',recurring:{interval:'month'}});return Response.json({id:'cs_test_fixture',livemode:false,url:'https://checkout.stripe.com/c/pay/test'});};
+ const env=await fixture(),calls=[];const fetcher=async(url,options)=>{calls.push({url,options});if(url.endsWith('/customers'))return Response.json({id:'cus_alice',livemode:false});if(url.includes('/subscriptions?'))return Response.json({data:[],has_more:false});if(url.includes('/prices/'))return Response.json(membershipPrice());return Response.json({id:'cs_test_fixture',livemode:false,url:'https://checkout.stripe.com/c/pay/test'});};
  for(let i=0;i<2;i++)assert.equal((await handlePayments(request('/api/checkout',{request_id:crypto.randomUUID()}),env,{fetch:fetcher})).status,200);
  const sessions=calls.filter(c=>c.url.endsWith('/checkout/sessions'));assert.equal(sessions.length,2);assert.equal(sessions[0].options.headers['Idempotency-Key'],sessions[1].options.headers['Idempotency-Key']);const body=new URLSearchParams(sessions[0].options.body);assert.equal(body.get('line_items[0][price]'),'price_fixture');assert.equal(body.get('subscription_data[metadata][fitrooted_user_id]'),'alice');assert.equal(body.get('success_url'),'https://fitrooted.com/checkout/return');assert.equal(body.has('customer_email'),false);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);env.DB.sql.close();
+});
+
+test('checkout rejects changed amount and non-fixed pricing before creating a hosted checkout',async()=>{
+ for(const [label,override] of incompatiblePrices){const env=await fixture();let sessions=0;const fetcher=async(url)=>{if(url.endsWith('/customers'))return Response.json({id:'cus_alice',livemode:false});if(url.includes('/subscriptions?'))return Response.json({data:[],has_more:false});if(url.includes('/prices/'))return Response.json(membershipPrice(override));sessions++;return Response.json({id:'cs_test_fixture',livemode:false,url:'https://checkout.stripe.com/c/pay/test'});};const result=await handlePayments(request('/api/checkout',{request_id:crypto.randomUUID()}),env,{fetch:fetcher});assert.equal(result.status,503,label);assert.equal(sessions,0,label);assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM payment_checkouts').get().n,0,label);env.DB.sql.close();}
+});
+
+test('webhook paid invoices cannot grant the displayed membership for incompatible prices',async()=>{
+ const env=await fixture();mapped(env);let current=sub();const deps={fetch:async()=>Response.json(current)};
+ await handlePayments(await webhook(env,event('baseline')),env,deps);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,true);
+ for(const [index,[label,override]] of incompatiblePrices.entries()){current=sub();current.items.data[0].price=membershipPrice(override);assert.equal((await handlePayments(await webhook(env,event('configuration'+index)),env,deps)).status,200,label);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false,label);assert.equal(env.DB.sql.prepare('SELECT status FROM subscriptions').get().status,'unsupported_price',label);}
+ env.DB.sql.close();
 });
 
 test('portal resolves current owner only and remains available with AI disabled',async()=>{
@@ -79,3 +102,4 @@ test('a delayed earlier Stripe snapshot cannot overwrite a newer cancellation',a
  const second=await handlePayments(await webhook(env,event('concurrent2')),env,deps);assert.equal(second.status,200);release();assert.equal((await first).status,200);
  assert.equal(env.DB.sql.prepare('SELECT status FROM subscriptions').get().status,'canceled');assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);env.DB.sql.close();
 });
+
