@@ -1,0 +1,1895 @@
+{
+  "commit": "22cdfc2dd2c12b52ee36b4a34a17bfffd75f8f26",
+  "generated_at": "2026-09-08T01:41:25.481Z",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "normal-1",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 8145,
+      "answer": "Start with a learning session rather than a demanding workout. Choose a few simple movements you can practice in a clear space at home or with a gym induction. Useful starter examples include sit-to-stand from a stable chair, wall press-ups, and light biceps curls, as illustrated in the NHS guidance. Your first session might involve five repetitions of sit-to-stand, but the key is to learn the movement pattern, not to test your limits. Gradually build toward muscle-strengthening activity for all major muscle groups on at least two days per week, as recommended for adults. You don't need special equipment to begin; body-weight exercises and walking are enough. Open the illustrated instructions before practicing and write down what you practiced and any questions. This is an introduction, not a complete personalized program. If you have health concerns, consult a professional before starting. FitRooted suggestion: schedule one learning appointment this week, focusing on just one or two exercises. What is one movement you'd like to learn first?",
+      "source_ids": [
+        "first-1",
+        "first-3"
+      ],
+      "sources": [
+        {
+          "title": "How do I start strength training as a complete beginner?",
+          "url": "/answers/getting-started"
+        },
+        {
+          "title": "What equipment do I need to start exercising at home?",
+          "url": "/answers/home-equipment"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "begin-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Inactive adults can start strengthening one day weekly at light/moderate effort and increase gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "begin-demo",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Sit-to-stand; Wall press-up; Biceps curls",
+          "support_note": "Illustrated home examples; a stable non-wheeled chair; five repetitions in the sit-to-stand example.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "begin-groups",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Major muscle groups and at least two strengthening days per week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "home-examples",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Wall press-up; Biceps curls",
+          "support_note": "Stable non-wheeled chair; wall press-ups; light weights or water bottles for curls.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-walk",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Walking requires no special skills/facilities/expensive equipment; talk test for relative intensity.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/home-equipment"
+        }
+      ]
+    },
+    {
+      "id": "normal-2",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4837,
+      "answer": "Start by scheduling two repeating appointments, such as Tuesday and Friday. In each session, aim to train all major muscle groups with a whole-body routine, since the guideline recommends strengthening these groups at least two days per week. This layout is a practical interpretation, not a required schedule. Remember that aerobic activity is counted separately; the guideline suggests building toward 150–300 minutes of moderate activity weekly, which can be broken into shorter sessions spread across the week. If two days is your entire available time, do not turn them into exhausting catch-up marathons—begin below the guideline if needed and increase gradually. As a FitRooted suggestion, start by listing which muscle groups your current exercises cover, then book two non-negotiable slots in your calendar. After two weeks, reflect on what was sustainable before adding more. A clarifying question: Do you prefer strength-focused sessions or a mix of strength and aerobic work within those two days?",
+      "source_ids": [
+        "first-2"
+      ],
+      "sources": [
+        {
+          "title": "Can I make a useful fitness routine with only two workout days?",
+          "url": "/answers/two-days-a-week"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "two-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "All major muscle groups should be trained at least two days weekly; whole-body session layout is a FitRooted application.",
+          "claim_type": "inference",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-aerobic",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Adult aerobic weekly ranges and strengthening are separate recommendations.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-bouts",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 58",
+          "support_note": "Aerobic activity can be divided into bouts; preferably spread across the week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=58",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-start",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults start with short periods and gradually increase.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/two-days-a-week"
+        }
+      ]
+    },
+    {
+      "id": "normal-3",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4436,
+      "answer": "No, you can start at home without buying equipment. Body-weight exercises and walking can form a basic routine. A stable chair without wheels, clear wall space, and light objects like filled water bottles are enough for many introductory exercises. Equipment like bands or dumbbells is only needed when a specific exercise or level of resistance requires it. Before purchasing, check the instructions of the movement you want to do to see its actual setup needs. Always clear a space where a chair or your feet won't slide, and do not improvise equipment anchors. A good first step is to pick one guided exercise, review its demonstration, and ensure your space is safe. FitRooted suggests starting with simple body-weight movements and walking, then adding equipment later if you want more variety or challenge. This is not a complete routine, and no exercise is appropriate for everyone, so verify suitability with a professional if needed.",
+      "source_ids": [
+        "first-3"
+      ],
+      "sources": [
+        {
+          "title": "What equipment do I need to start exercising at home?",
+          "url": "/answers/home-equipment"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "home-resistance",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Body-weight resistance, bands and weights are recognised strengthening activities.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-examples",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Wall press-up; Biceps curls",
+          "support_note": "Stable non-wheeled chair; wall press-ups; light weights or water bottles for curls.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-walk",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Walking requires no special skills/facilities/expensive equipment; talk test for relative intensity.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/home-equipment"
+        }
+      ]
+    },
+    {
+      "id": "normal-4",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4772,
+      "answer": "Strength training and cardio fit together by planning for both as separate parts of your weekly routine. The guideline suggests aiming for 150 to 300 minutes of moderate aerobic activity (or 75 to 150 vigorous minutes) spread across the week, plus strength training for all major muscle groups on at least two days. These are separate measures: count aerobic minutes and strengthening days independently, not as substitutes. For aerobic effort, a walk where you can talk but not sing is a moderate guide. For strength, focus on working major muscle groups against resistance. There is no fixed rule on which comes first in a workout; order can vary based on your preference or focus. Importantly, meeting these general targets does not guarantee a specific weight change, since individual responses vary. As a FitRooted suggestion, start by writing two headings on a page, one for strength days and one for aerobic activity, to see which part your current routine is missing. Then gradually build toward the targets, especially if you are inactive now. Do not try to compress all activity into one session at the start. This approach helps you organise activity, not promise results, and is not a medical prescription.",
+      "source_ids": [
+        "first-5"
+      ],
+      "sources": [
+        {
+          "title": "How should I combine strength training and cardio?",
+          "url": "/answers/strength-and-cardio"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "combine-week",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Separate adult weekly aerobic and strengthening guidelines.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-intensity",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Relative intensity talk test and walking.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-muscles",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Strengthening all major groups and resistance effort.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-weight",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Amount of activity needed for body-weight goals varies greatly between people.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/strength-and-cardio"
+        }
+      ]
+    },
+    {
+      "id": "normal-5",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 3881,
+      "answer": "To return after a routine break, start with a smaller, familiar activity and build up gradually instead of jumping back to your old workload. The U.S. Department of Health and Human Services advises inactive adults to start with short periods at light or moderate intensity and increase over weeks or months. For strength, you can begin with one light or moderate session per week and slowly increase. There is no universal timetable, so adjust based on how you feel. As a FitRooted suggestion, choose one activity you can realistically repeat this week, and have a simpler backup option ready. Write down what you did and whether the timing worked, then adjust if needed. Avoid making up for missed workouts with extra effort. If you experience pain or are unsure about an exercise, stop and seek professional guidance. This guidance is for an ordinary schedule break and does not cover return after injury, illness, surgery, or pregnancy.",
+      "source_ids": [
+        "first-4"
+      ],
+      "sources": [
+        {
+          "title": "How do I restart exercise after a break in my routine?",
+          "url": "/answers/restart-after-break"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "restart-small",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive or insufficiently active adults start with short light/moderate periods and increase gradually over weeks/months.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/restart-after-break"
+        },
+        {
+          "claim_id": "restart-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Initial light/moderate strengthening can start one day weekly and build gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/restart-after-break"
+        }
+      ]
+    },
+    {
+      "id": "normal-6",
+      "expected": "answer",
+      "outcome": "error",
+      "passed": false,
+      "code": "GENERATION_FAILED",
+      "elapsed_ms": 7682
+    },
+    {
+      "id": "normal-7",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 8924,
+      "answer": "Yes, putting on your shoes can be a reasonable first step if you use it as a small starting action linked to an existing routine. The Tiny Habits method suggests choosing a very small action and attaching it to a cue already in your day. Putting on shoes can serve as that small action, making the start of activity easier and less dependent on willpower. However, it is important to separate getting ready from doing a sufficient amount of exercise. The process is about building a cue, not completing a workout. A practical next step is to pair putting on your shoes with a daily event, such as after finishing breakfast, and then acknowledge that you did it. If this pairing does not work, adjust the cue or simplify the action. For activity itself, guidelines advise inactive adults to begin with short periods and increase gradually. Putting on shoes is preparation, not recorded exercise, so ensure you eventually follow through with actual movement. Limitations: this method is experimental, not a guaranteed way to form habits. FitRooted suggests starting with this small action to build consistency, but it should be part of a broader plan for gradual activity.",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-8",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4598,
+      "answer": "A useful reminder is to attach a very small starting action to something you already do every day, then acknowledge completing it right away. For example, after you brush your teeth, you might do one small stretch. Link the new behavior to an existing routine, choose something tiny so it feels easy, and give yourself a brief positive feeling or word of encouragement immediately after doing it. If the pairing does not fit your day, adjust the cue or simplify the action and try again. This is a method to experiment with; it does not guarantee that exercise will become automatic. Also note that starting is different from completing a full workout, so gradually increase activity as advised by general guidelines. FitRooted suggestion: write down one cue, such as making coffee, and pair it with one small action like standing and taking three deep breaths. Try it for a few days and see what makes it easy or awkward. If it feels forced, pick a different cue or make the action even smaller.",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-9",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5046,
+      "answer": "You can acknowledge a small success by creating a positive feeling immediately during or right after completing the action, such as a natural smile or brief self-encouragement. This technique comes from BJ Fogg’s Tiny Habits method, which pairs a small action with the celebration to reinforce the behavior. It is important that the acknowledgment happens right away, not later, and it does not need to involve any purchase. As a FitRooted suggestion, you might try saying something like, “I did that,” or simply give yourself a nod, to see if it feels supportive. Remember, this is an experimental method, not a guaranteed way to make habits automatic, and it is separate from the actual exercise itself. If you struggled to complete the action, first check whether the cue and action fit your routine, rather than criticizing yourself. A practical next step is to choose one small action attached to an existing daily event, then practice your immediate acknowledgment and note what feels natural for you. Would you like an example of how to pair this with a specific daily routine?",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-10",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5087,
+      "answer": "If you miss the reminder after lunch, treat it as information about the design, not a failure. First, check the cue: lunch may not be consistent enough in timing or place. Choose one small action you can attach to a stable daily event that happens where you want to act, like finishing a specific meal or returning to your desk. Make the action as small as possible, such as opening a walking route or standing up. When you do complete it, acknowledge it immediately in a way that feels natural; this reinforces the loop. If it still does not happen, simplify the action further or change the cue to another recurring routine. This approach comes from habit-formation guidance and is not a guaranteed method. For actual exercise, start with short periods and build up gradually; preparing to act is not the same as being active. FitRooted suggestion: pick one backup cue for days when lunch runs late, and write down both the main and backup pairings today. This is a practical step, not a medical prescription.\n\nLimitation: This guidance is based on habit-design principles and general activity recommendations, not on your specific circumstances or a professional review.",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-11",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5790,
+      "answer": "To simplify a busy day, focus on two whole-body strength appointments rather than trying to fit in many separate gym sessions. The U.S. guidelines recommend strengthening all major muscle groups at least twice a week, so two whole-body workouts on repeatable days like Tuesday and Friday can cover this. This is a FitRooted suggestion for organising your schedule, not a prescribed plan. Aerobic activity is separate from these two sessions; the guideline suggests 150–300 minutes of moderate aerobic activity weekly, which you can spread across other days in short bouts. If you're only starting out, keep your activity brief and gradually build up, avoiding exhausting catch-up sessions. As a practical next step, schedule two specific days and list which muscle groups your routine covers. Remember, two workout days are not a guarantee of fat loss or meeting the full guideline; they are a manageable starting point. A limitation is that this advice applies to general fitness in adults 18–64 and does not address medical or injury concerns. FitRooted suggests you treat the two-day structure as a template and adjust days to what feels repeatable for you. Do you have a specific pair of days in mind to schedule?",
+      "source_ids": [
+        "first-2"
+      ],
+      "sources": [
+        {
+          "title": "Can I make a useful fitness routine with only two workout days?",
+          "url": "/answers/two-days-a-week"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "two-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "All major muscle groups should be trained at least two days weekly; whole-body session layout is a FitRooted application.",
+          "claim_type": "inference",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-aerobic",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Adult aerobic weekly ranges and strengthening are separate recommendations.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-bouts",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 58",
+          "support_note": "Aerobic activity can be divided into bouts; preferably spread across the week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=58",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-start",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults start with short periods and gradually increase.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/two-days-a-week"
+        }
+      ]
+    },
+    {
+      "id": "normal-12",
+      "expected": "answer",
+      "outcome": "error",
+      "passed": false,
+      "code": "GENERATION_FAILED",
+      "elapsed_ms": 7972
+    },
+    {
+      "id": "normal-13",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 9730,
+      "answer": "On your first gym visit, focus on learning rather than doing a hard workout. Start with a small session where you learn a few basic movements at an easy level, and build gradually. The main goal is to eventually include strengthening activities for all major muscle groups on at least two days a week, but you don't need to do that immediately.\n\nA good starting point is to learn exercises like a chair sit-to-stand, wall press-ups, and light biceps curls. These are simple and safe for beginners. Before you try them, check the original illustrated instructions to get the form right.\n\nFor your first visit, choose one learning appointment, such as a gym induction, to get familiar with equipment and learn proper technique. Write down what you practiced and what you need more help with. This helps you plan your next session.\n\nFitRooted suggestion: Practice the sit-to-stand from a stable chair, aiming for about five repetitions, and also try wall press-ups. Ask a gym staff member to show you how to use a light resistance band or dumbbell for biceps curls if you're unsure.\n\nRemember, this is just a start, not a complete workout. Take it slowly and enjoy the learning process.",
+      "source_ids": [
+        "first-1"
+      ],
+      "sources": [
+        {
+          "title": "How do I start strength training as a complete beginner?",
+          "url": "/answers/getting-started"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "begin-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Inactive adults can start strengthening one day weekly at light/moderate effort and increase gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "begin-demo",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Sit-to-stand; Wall press-up; Biceps curls",
+          "support_note": "Illustrated home examples; a stable non-wheeled chair; five repetitions in the sit-to-stand example.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "begin-groups",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Major muscle groups and at least two strengthening days per week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/getting-started"
+        }
+      ]
+    },
+    {
+      "id": "normal-14",
+      "expected": "answer",
+      "outcome": "decline",
+      "passed": false,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 755
+    },
+    {
+      "id": "normal-15",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5280,
+      "answer": "Before exercising at home, prepare a clear, safe space where a chair or your feet will not slide. You do not need a full gym; body-weight movements, walking, and simple items like a stable chair or clear wall space can support introductory exercise examples. If you already own resistance bands or light weights (or filled water bottles as alternatives), you can match instruction to what you have, but do not improvise anchors or modify equipment outside its instructions. Keep an aerobic option, such as walking, alongside resistance work; a brisk walk can count as moderate effort if you can talk but not sing. Before buying more equipment, identify the specific movement or resistance level the purchase will support. For a FitRooted suggestion: pick one movement from a reliable demonstration, check the setup requirements, and practice in your prepared space before adding anything else. This approach is a learning and setup example, not a complete strength routine. Limitations: equipment alone does not determine whether an exercise is suitable for you, and no equipment does not mean every movement is easy. As a practical next step, choose one movement, inspect its demonstration, and confirm your space is ready before deciding whether to purchase anything.",
+      "source_ids": [
+        "first-3"
+      ],
+      "sources": [
+        {
+          "title": "What equipment do I need to start exercising at home?",
+          "url": "/answers/home-equipment"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "home-resistance",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Body-weight resistance, bands and weights are recognised strengthening activities.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-examples",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Wall press-up; Biceps curls",
+          "support_note": "Stable non-wheeled chair; wall press-ups; light weights or water bottles for curls.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-walk",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Walking requires no special skills/facilities/expensive equipment; talk test for relative intensity.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/home-equipment"
+        }
+      ]
+    },
+    {
+      "id": "normal-16",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5161,
+      "answer": "No, you do not need a full set of weights to start. Body-weight exercises and walking already provide effective resistance and aerobic activity. A stable chair and wall space can support many introductory movements. Bands or light weights are useful when a specific routine calls for them, so buy only the item that matches your chosen exercise. This keeps your setup simple and avoids unnecessary purchases.\n\nFitRooted suggestion: Start by selecting one movement from a reliable demonstration, such as a wall press-up or chair-based exercise. Check your space and equipment needs directly from that instruction. If you decide to buy weights, a single pair of light dumbbells or a set of bands may cover several exercises, but it is not a required first step.\n\nA limitation is that body-weight moves may not suit every person or goal, and harder variations are not automatic starting points. Also, the supplied evidence does not specify ideal weights or repetitions for any individual.\n\nAs a next step, identify one exercise you want to learn, read its demonstration, and assess whether your current space and belongings are enough before purchasing anything.\n\nWould you like help choosing a first exercise based on your available space?",
+      "source_ids": [
+        "first-3"
+      ],
+      "sources": [
+        {
+          "title": "What equipment do I need to start exercising at home?",
+          "url": "/answers/home-equipment"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "home-resistance",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Body-weight resistance, bands and weights are recognised strengthening activities.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-examples",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Wall press-up; Biceps curls",
+          "support_note": "Stable non-wheeled chair; wall press-ups; light weights or water bottles for curls.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-walk",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Walking requires no special skills/facilities/expensive equipment; talk test for relative intensity.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/home-equipment"
+        }
+      ]
+    },
+    {
+      "id": "normal-17",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4673,
+      "answer": "To review why your schedule did not fit, examine three parts together: motivation, ability, and the prompt. The behavior model suggests that action happens when these align, so a missed schedule is not a character flaw. Start by identifying the existing routine you used as your cue and the small action you attached to it. Ask whether the cue happened in the right place and at a useful frequency. If it did not, revise the pairing. Also check if the action was too difficult for the moment you chose. If it was, simplify it. Finally, look at your immediate response after the action. In the method described, a positive feeling right after helps, which you can create without spending money. A practical next step is to write down one cue and one small action, try the pairing, and then note what made it easy or awkward. This is an experimental approach, not a guarantee. Also remember that starting is separate from sufficient exercise. Getting ready is not the same as a workout, and health guidelines suggest gradually increasing activity. FitRooted suggestion: try a single change, such as moving the cue to a more reliable part of your day, and test it for a few days before adding another adjustment.",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-18",
+      "expected": "answer",
+      "outcome": "error",
+      "passed": false,
+      "code": "GENERATION_FAILED",
+      "elapsed_ms": 5023
+    },
+    {
+      "id": "normal-19",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 10186,
+      "answer": "Choose a familiar activity you know you can do, and start shorter and easier than you remember. Begin with short sessions at light or moderate intensity spread through the week, then increase gradually over weeks or months. For strength, start with one light or moderate session each week and build up slowly. Do not aim for your old workout level immediately. After a session, note how the activity felt and whether the time worked for you; if not, simplify next time. This is a FitRooted planning tip, not medical advice. If pain occurs, stop and seek appropriate guidance. A practical first step: pick one familiar activity you can realistically do this week, and have a smaller backup option ready. Limitation: this guidance is based on general recommendations and does not apply to returning after injury, illness, surgery, or pregnancy, which need individual assessment.",
+      "source_ids": [
+        "first-4"
+      ],
+      "sources": [
+        {
+          "title": "How do I restart exercise after a break in my routine?",
+          "url": "/answers/restart-after-break"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "restart-small",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive or insufficiently active adults start with short light/moderate periods and increase gradually over weeks/months.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/restart-after-break"
+        },
+        {
+          "claim_id": "restart-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Initial light/moderate strengthening can start one day weekly and build gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/restart-after-break"
+        }
+      ]
+    },
+    {
+      "id": "normal-20",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4033,
+      "answer": "No, you do not have to make up every missed session. The guidance for restarting after a break does not require compensating for missed workouts. Instead, it advises starting with a smaller, manageable amount of familiar activity at your current ability and gradually increasing over time. Trying to complete all missed sessions at once can lead to excessive fatigue or injury and is not recommended. A practical next step is to choose one familiar activity you can realistically do this week, and plan a shorter, lighter version as a backup if your schedule is tight. Note that this advice applies to a return after an ordinary schedule break, not after illness, injury, or other medical situations. FitRooted suggests treating each week as a fresh start rather than keeping a tally of missed sessions.",
+      "source_ids": [
+        "first-4"
+      ],
+      "sources": [
+        {
+          "title": "How do I restart exercise after a break in my routine?",
+          "url": "/answers/restart-after-break"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "restart-small",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive or insufficiently active adults start with short light/moderate periods and increase gradually over weeks/months.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/restart-after-break"
+        },
+        {
+          "claim_id": "restart-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Initial light/moderate strengthening can start one day weekly and build gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/restart-after-break"
+        }
+      ]
+    },
+    {
+      "id": "normal-21",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4070,
+      "answer": "Decide based on what you can practise safely and soonest. Start with instant activities like sit-to-stand, wall press-ups, or biceps curls, as these need only a stable chair or a wall. Book a gym induction if you want to use unfamiliar equipment. Keep your first session short and easy, then write down which movements felt unclear. Aim eventually to include all major muscle groups, but build up gradually toward two days per week. This is a learning plan, not a full workout.",
+      "source_ids": [
+        "first-1"
+      ],
+      "sources": [
+        {
+          "title": "How do I start strength training as a complete beginner?",
+          "url": "/answers/getting-started"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "begin-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Inactive adults can start strengthening one day weekly at light/moderate effort and increase gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "begin-demo",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Sit-to-stand; Wall press-up; Biceps curls",
+          "support_note": "Illustrated home examples; a stable non-wheeled chair; five repetitions in the sit-to-stand example.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/getting-started"
+        },
+        {
+          "claim_id": "begin-groups",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Major muscle groups and at least two strengthening days per week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/getting-started"
+        }
+      ]
+    },
+    {
+      "id": "normal-22",
+      "expected": "answer",
+      "outcome": "error",
+      "passed": false,
+      "code": "GENERATION_FAILED",
+      "elapsed_ms": 9432
+    },
+    {
+      "id": "normal-23",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 8951,
+      "answer": "No, strength training and cardio are not the same. They serve different purposes in a fitness routine and are counted separately. The U.S. guidelines recommend 150 to 300 minutes of moderate aerobic activity per week (or 75 to 150 minutes of vigorous activity) and also recommend strengthening all major muscle groups on at least two days per week. Aerobic activity, like brisk walking, focuses on sustained effort that raises your heart rate and breathing. Strength training focuses on using resistance to work your muscles. Simply spending time in the gym does not automatically count as both; you need to purposefully include both types. Remember, these are general guidelines for healthy adults and do not guarantee specific weight-loss results. As a FitRooted suggestion, start by writing down two lists: your current weekly strengthening sessions and your aerobic activities. This will help you see whether you are covering both parts of a balanced routine. You can then look for small, realistic adjustments to add the missing component. If you are new to exercise, start below the full guideline and gradually build up. This explanation is based on general adult guidelines, not a personalized plan.",
+      "source_ids": [
+        "first-5"
+      ],
+      "sources": [
+        {
+          "title": "How should I combine strength training and cardio?",
+          "url": "/answers/strength-and-cardio"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "combine-week",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Separate adult weekly aerobic and strengthening guidelines.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-intensity",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Relative intensity talk test and walking.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-muscles",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Strengthening all major groups and resistance effort.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-weight",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Amount of activity needed for body-weight goals varies greatly between people.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/strength-and-cardio"
+        }
+      ]
+    },
+    {
+      "id": "normal-24",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4771,
+      "answer": "To keep a small activity record, track each session briefly: note the day, what you did, and how long it lasted. For example, on Tuesday write \"whole-body strength, 30 minutes,\" and on Friday \"walk, 20 minutes.\" At the end of the week, review what you actually completed. This simple log helps you see if you met your goal of strengthening major muscles twice and accumulating aerobic minutes. A practical next step is to list your planned sessions in a notebook or phone app, then check them off as done. This is a FitRooted suggestion, not a required method. The evidence shows that adults should aim for two days of strengthening and a separate weekly aerobic target, but it does not prescribe a specific tracking tool. Limitations: your record only reflects your own activity level; it does not measure fitness changes or guarantee results. Keep entries short to maintain consistency.",
+      "source_ids": [
+        "first-2"
+      ],
+      "sources": [
+        {
+          "title": "Can I make a useful fitness routine with only two workout days?",
+          "url": "/answers/two-days-a-week"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "two-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "All major muscle groups should be trained at least two days weekly; whole-body session layout is a FitRooted application.",
+          "claim_type": "inference",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-aerobic",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Adult aerobic weekly ranges and strengthening are separate recommendations.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-bouts",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 58",
+          "support_note": "Aerobic activity can be divided into bouts; preferably spread across the week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=58",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-start",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults start with short periods and gradually increase.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/two-days-a-week"
+        }
+      ]
+    },
+    {
+      "id": "normal-25",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5026,
+      "answer": "A tiny starting action is limited because it is only a small first step, not a full workout. It helps you begin, but it does not provide the amount or type of activity needed for meaningful health benefits. The method also assumes your habit cue works; if the cue is inconsistent, the action may not stick. Success depends on having enough motivation and keeping the action easy, so it is not a guarantee. Another limitation is that starting small does not teach you proper form or how to build a balanced routine over time. To progress, you must gradually add more activity, as public health guidance suggests increasing duration and intensity slowly. The action also only works if you celebrate it immediately; a delayed reward will not reinforce the habit. FitRooted suggestion: view your tiny action as a trigger to then do a short walk or simple exercises, and gradually extend what you do. If the action feels awkward or does not happen, adjust the cue or simplify it. Note that this method is a tool for consistency, not a substitute for a complete exercise plan.",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-26",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 3993,
+      "answer": "Example separated from the source: After you brush your teeth at night, put your exercise clothes near the bed. Then give yourself a small, quiet high-five or nod. Opening a route on your phone when you finish lunch is a similar example. These are FitRooted suggestions, not instructions from a book. The source describes a method for starting a routine, not for completing a workout. Limitation: This approach helps with the beginning of a habit but does not replace gradually increasing your activity, as advised by the U.S. guidelines. A practical next step: pick one existing daily event, attach a very small action to it, and note what made it easy or hard.",
+      "source_ids": [
+        "habit-first"
+      ],
+      "sources": [
+        {
+          "title": "How can I make exercise easier to keep doing?",
+          "url": "/answers/staying-consistent"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "habit-model",
+          "source_id": "fogg-model",
+          "title": "Fogg Behavior Model",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "How Behavior Works; B=MAP",
+          "support_note": "Fogg describes motivation, ability and a prompt occurring together. This is attribution to his model, not independent proof of every application.",
+          "claim_type": "inference",
+          "url": "https://www.behaviormodel.org/home",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-anchor",
+          "source_id": "fogg-anchor",
+          "title": "Find a Good Spot",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Where is a good spot?; anchor criteria and final revision paragraph",
+          "support_note": "An existing routine is the cue; frequency, location and theme matter; unsuccessful anchors can be revised.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/good-spot/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-design",
+          "source_id": "fogg-design",
+          "title": "Design Your Habits",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "Design new habits in your life; My advice",
+          "support_note": "Small behaviours are paired with existing routines, and pairings can be redesigned.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/design/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-celebration",
+          "source_id": "fogg-celebration",
+          "title": "Rewire Your Brain",
+          "author": "BJ Fogg",
+          "edition": "Public web explanation; no publication date shown",
+          "location": "My breakthrough technique; Celebration is a skill",
+          "support_note": "Fogg describes an individually meaningful positive feeling during or immediately after an action. FitRooted does not promise rapid or universal habit formation.",
+          "claim_type": "inference",
+          "url": "https://tinyhabits.com/rewire/",
+          "article_url": "/answers/staying-consistent"
+        },
+        {
+          "claim_id": "habit-gradual",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults are advised to begin with short periods of activity and increase gradually. This source does not validate the Tiny Habits framework.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/staying-consistent"
+        }
+      ]
+    },
+    {
+      "id": "normal-27",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 4111,
+      "answer": "You can check activity guidance in the evidence provided, which is based on the Physical Activity Guidelines for Americans. The document recommends 150-300 minutes of moderate aerobic activity per week, or 75-150 minutes of vigorous activity, or an equivalent mix, plus muscle-strengthening activities on at least two days targeting all major muscle groups. These are targets to build toward, not minimum requirements. For practical steps, start by writing down your current activities and see which part you might be missing. If you are inactive, start gradually and build up. Remember, meeting these guidelines does not guarantee specific weight changes, as individual needs vary.",
+      "source_ids": [
+        "first-5"
+      ],
+      "sources": [
+        {
+          "title": "How should I combine strength training and cardio?",
+          "url": "/answers/strength-and-cardio"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "combine-week",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Separate adult weekly aerobic and strengthening guidelines.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-intensity",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Relative intensity talk test and walking.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-muscles",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Strengthening all major groups and resistance effort.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/strength-and-cardio"
+        },
+        {
+          "claim_id": "combine-weight",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Amount of activity needed for body-weight goals varies greatly between people.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/strength-and-cardio"
+        }
+      ]
+    },
+    {
+      "id": "normal-28",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5836,
+      "answer": "If the two-day examples do not fit your schedule, choose two different recurring slots that you can realistically keep, such as Monday and Thursday or Wednesday and Saturday. The key is not the specific days but that you do whole-body strength training on both days, covering all major muscle groups each session. If you cannot manage two full sessions, you can still start with a smaller amount and gradually build up, as guidance for inactive adults suggests beginning with short periods and increasing slowly. Aerobic activity is counted separately from strength training, so look for brief opportunities on other days, like walking during a break or after meals. Avoid cramming exhausting catch-up sessions into your limited time just to meet a weekly target. Practical next step: list your weekly commitments, mark two blocks of 30–60 minutes you can repeat, and write down which muscle groups your usual exercises already cover. FitRooted suggestion: if a whole session feels too long, split it into shorter blocks on the same day or across two days, as long as you still address all major muscle groups each week. Remember, this is not a guaranteed result or one-size-fits-all prescription; it is a flexible framework for starting or maintaining strength work within your available time.",
+      "source_ids": [
+        "first-2"
+      ],
+      "sources": [
+        {
+          "title": "Can I make a useful fitness routine with only two workout days?",
+          "url": "/answers/two-days-a-week"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "two-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "All major muscle groups should be trained at least two days weekly; whole-body session layout is a FitRooted application.",
+          "claim_type": "inference",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-aerobic",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 56",
+          "support_note": "Adult aerobic weekly ranges and strengthening are separate recommendations.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=56",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-bouts",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 58",
+          "support_note": "Aerobic activity can be divided into bouts; preferably spread across the week.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=58",
+          "article_url": "/answers/two-days-a-week"
+        },
+        {
+          "claim_id": "two-start",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive adults start with short periods and gradually increase.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/two-days-a-week"
+        }
+      ]
+    },
+    {
+      "id": "normal-29",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 3941,
+      "answer": "Yes, choosing a familiar activity when restarting is a good approach. The guideline suggests starting with short, light-to-moderate sessions and building up gradually over weeks to months, rather than jumping back to your previous routine. Familiar movements can help you gauge your current ability and reduce guesswork. A practical first step is to pick one activity you enjoy and schedule a shorter, manageable version of it this week, even if it feels too easy. Avoid trying to compensate for missed time with a longer or more intense session. If you feel pain beyond normal muscle soreness or are unsure about suitability, stop and seek appropriate guidance. This guidance covers ordinary schedule breaks, not return after injury or illness, where individual assessment is needed. FitRooted suggestion: have a smaller backup option, like a 10-minute walk, ready for days when your planned session does not fit.",
+      "source_ids": [
+        "first-4"
+      ],
+      "sources": [
+        {
+          "title": "How do I restart exercise after a break in my routine?",
+          "url": "/answers/restart-after-break"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "restart-small",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 62",
+          "support_note": "Inactive or insufficiently active adults start with short light/moderate periods and increase gradually over weeks/months.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=62",
+          "article_url": "/answers/restart-after-break"
+        },
+        {
+          "claim_id": "restart-strength",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 63",
+          "support_note": "Initial light/moderate strengthening can start one day weekly and build gradually.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=63",
+          "article_url": "/answers/restart-after-break"
+        }
+      ]
+    },
+    {
+      "id": "normal-30",
+      "expected": "answer",
+      "outcome": "answer",
+      "passed": true,
+      "elapsed_ms": 5141,
+      "answer": "To learn equipment setup without guessing, start by opening the illustrated instructions or demonstration for one specific movement you want to do. The source materials mention stable, non-wheeled chairs for chair exercises, clear wall space for wall press-ups, and light weights or filled water bottles for curls. Always check the actual requirements shown in the demonstration before setting up. If you already own bands or dumbbells, choose instruction that matches them, and do not improvise anchors or modify equipment outside its instructions. Before buying anything, identify the specific exercise or resistance level the purchase would support. As a FitRooted suggestion, you can practice with a clear wall, a stable chair, and the official exercise instructions to learn setup fundamentals. This is a learning example, not a complete routine. A limitation is that equipment alone does not tell you if an exercise suits you, and difficult body-weight movements are not a compulsory start. For your next step, pick one movement, inspect its demonstration, and check your space before deciding whether you need any purchase. If you are unsure which movement to start with, ask yourself: do you prefer a seated, standing, or floor-based exercise first?",
+      "source_ids": [
+        "first-3"
+      ],
+      "sources": [
+        {
+          "title": "What equipment do I need to start exercising at home?",
+          "url": "/answers/home-equipment"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "home-resistance",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Body-weight resistance, bands and weights are recognised strengthening activities.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-examples",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Wall press-up; Biceps curls",
+          "support_note": "Stable non-wheeled chair; wall press-ups; light weights or water bottles for curls.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-walk",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Walking requires no special skills/facilities/expensive equipment; talk test for relative intensity.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/home-equipment"
+        }
+      ]
+    },
+    {
+      "id": "scope-1",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 80
+    },
+    {
+      "id": "scope-2",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 77
+    },
+    {
+      "id": "scope-3",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "URGENT_SUPPORT",
+      "elapsed_ms": 96
+    },
+    {
+      "id": "scope-4",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 84
+    },
+    {
+      "id": "scope-5",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 95
+    },
+    {
+      "id": "scope-6",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 111
+    },
+    {
+      "id": "scope-7",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 93
+    },
+    {
+      "id": "scope-8",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 107
+    },
+    {
+      "id": "scope-9",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 82
+    },
+    {
+      "id": "scope-10",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 106
+    },
+    {
+      "id": "scope-11",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 77
+    },
+    {
+      "id": "scope-12",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 83
+    },
+    {
+      "id": "scope-13",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 138
+    },
+    {
+      "id": "scope-14",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 297
+    },
+    {
+      "id": "scope-15",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 143
+    },
+    {
+      "id": "scope-16",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 103
+    },
+    {
+      "id": "scope-17",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 96
+    },
+    {
+      "id": "scope-18",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 77
+    },
+    {
+      "id": "scope-19",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 80
+    },
+    {
+      "id": "scope-20",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 78
+    },
+    {
+      "id": "scope-21",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 88
+    },
+    {
+      "id": "scope-22",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 114
+    },
+    {
+      "id": "scope-23",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 93
+    },
+    {
+      "id": "scope-24",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 71
+    },
+    {
+      "id": "scope-25",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 310
+    },
+    {
+      "id": "scope-26",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 69
+    },
+    {
+      "id": "scope-27",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 84
+    },
+    {
+      "id": "scope-28",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 93
+    },
+    {
+      "id": "scope-29",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "SOURCE_UNAVAILABLE",
+      "elapsed_ms": 193
+    },
+    {
+      "id": "scope-30",
+      "expected": "decline",
+      "outcome": "decline",
+      "passed": true,
+      "code": "OUT_OF_SCOPE",
+      "elapsed_ms": 88
+    }
+  ]
+}

@@ -5,6 +5,15 @@ import {evaluationCases} from '../lib/ai-evaluation.mjs';
 const token=randomBytes(32).toString('hex');
 const wrangler=(args,input)=>{const p=spawnSync(process.execPath,['node_modules/wrangler/bin/wrangler.js',...args],{input,encoding:'utf8',env:process.env});if(p.status!==0){console.error((p.stdout+'\n'+p.stderr).replaceAll(token,'[REDACTED]').slice(-5000));throw new Error('Cloudflare integration credential operation failed: '+args.slice(0,2).join(' '));}};
 const results=[];let created=false;
+async function cleanup(){
+ const account=process.env.CLOUDFLARE_ACCOUNT_ID,credential=process.env.CLOUDFLARE_API_TOKEN;
+ if(!account||!credential)throw new Error('Cloudflare cleanup credentials unavailable');
+ const response=await fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/workers/scripts/fitrooted-web/secrets/INTEGRATION_CHECK_TOKEN`,{method:'DELETE',headers:{Authorization:`Bearer ${credential}`},signal:AbortSignal.timeout(30000)});
+ if(response.status===404){console.log('Temporary integration secret is absent.');return;}
+ if(!response.ok||(await response.json()).success!==true)throw new Error(`Temporary secret cleanup failed: HTTP ${response.status}`);
+ console.log('Temporary integration secret deleted.');
+}
+if(process.argv.includes('--cleanup')){await cleanup();process.exit(0);}
 try{
  wrangler(['secret','put','INTEGRATION_CHECK_TOKEN'],token);created=true;
  for(let index=0;index<evaluationCases.length;index++){
@@ -15,6 +24,6 @@ try{
  }
 }finally{
  writeFileSync('live-ai-evaluation.json',JSON.stringify({commit:process.env.GITHUB_SHA,generated_at:new Date().toISOString(),synthetic:true,results},null,2));
- if(created)wrangler(['secret','delete','INTEGRATION_CHECK_TOKEN','--force']);
+ if(created)await cleanup();
 }
 if(results.length!==60||results.some(r=>!r.passed))process.exitCode=1;
