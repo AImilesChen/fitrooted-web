@@ -103,3 +103,20 @@ test('a delayed earlier Stripe snapshot cannot overwrite a newer cancellation',a
  assert.equal(env.DB.sql.prepare('SELECT status FROM subscriptions').get().status,'canceled');assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);env.DB.sql.close();
 });
 
+
+
+test('Plus checkout validates its own price and grants 400 only after a verified subscription',async()=>{
+ const env=await fixture();env.STRIPE_PLUS_PRICE_ID='price_plus';mapped(env);
+ const price=membershipPrice({id:'price_plus',unit_amount:2499,unit_amount_decimal:'2499'});
+ let sent;
+ const fetcher=async(url,options)=>{if(url.includes('/subscriptions?'))return Response.json({data:[],has_more:false});if(url.includes('/prices/'))return Response.json(price);sent=new URLSearchParams(options.body);return Response.json({id:'cs_plus',livemode:false,url:'https://checkout.stripe.com/c/pay/plus'});};
+ assert.equal((await handlePayments(request('/api/checkout',{request_id:crypto.randomUUID(),plan:'plus'}),env,{fetch:fetcher})).status,200);
+ assert.equal(sent.get('line_items[0][price]'),'price_plus');assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);
+ assert.equal((await handlePayments(request('/api/checkout',{request_id:crypto.randomUUID(),plan:'unsupported'}),env,{fetch:fetcher})).status,400);
+ const current=sub();current.items.data[0].price=price;
+ assert.equal((await handlePayments(await webhook(env,event('pluspaid')),env,{fetch:async()=>Response.json(current)})).status,200);
+ assert.equal((await subscriptionEntitlement(env.DB,'alice')).limit,400);
+ current.items.data[0].price={...price,unit_amount:1299,unit_amount_decimal:'1299'};
+ await handlePayments(await webhook(env,event('pluswrong')),env,{fetch:async()=>Response.json(current)});
+ assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);env.DB.sql.close();
+});

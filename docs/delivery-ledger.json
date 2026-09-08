@@ -647,7 +647,7 @@
   "updated_at": "2026-09-08",
   "release_gate": "不得把代码完成记成真实Google/DeepSeek/Stripe沙箱验收通过。",
   "verification_summary": {
-    "local_tests_passed": 128,
+    "local_tests_passed": 129,
     "verified_deploy_commit": "fde9323a37fd7b3190d5d60205cae550a84b6993",
     "verified_deploy_run": 34181144686,
     "d1_migrations_applied": 11,
@@ -659,11 +659,24 @@
       "scope_passed": 30,
       "scope_total": 30,
       "enabled": false,
-      "expanded_evaluation": "94 fixed cases implemented; real expanded evaluation pending",
+      "expanded_evaluation": "Run 34181212036 completed: 65/82 live_pipeline passed; 8/8 source fixtures and 4/4 injected failures passed. AI remains disabled.",
       "quality_review": "Automated outcomes do not constitute independent human or professional approval"
     },
     "stripe": "Owner confirmed sandbox not configured: publish feature pages and non-payment paths first, then configure and test Stripe; keep test and live checkout closed",
     "content": "20 core answers + 3 auxiliary wellness answers; 52 linked evidence records; no independent professional review claimed",
     "pending_commit": "fde9323a37fd7b3190d5d60205cae550a84b6993"
+  },
+  "current_followup": {
+    "date": "2026-09-08",
+    "implemented": [
+      "Standard and Plus server-validated subscription prices and 150/400 entitlement limits",
+      "Chinese wellness top navigation and homepage entry with 3 articles"
+    ],
+    "pending": [
+      "Stripe sandbox configuration and real end-to-end payment/download tests",
+      "AI personal-condition and cross-turn evaluation fixes",
+      "Real signed-in journey acceptance and final content review"
+    ],
+    "migration": "0012_ai_plans.sql; deployment applies before release"
   }
 }
