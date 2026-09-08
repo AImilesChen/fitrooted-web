@@ -5,6 +5,7 @@ import {GoogleLogin} from './member-app';
 import {KnowledgeProvider,useKnowledge} from './knowledge-context';
 import {GuideStore} from './guide-store';
 import StartingPoint from './starting-point';
+import MySpaceMenu from './my-space-menu';
 import HomeStartingGoals from './home-starting-goals';
 import {policyContent,policyDate} from '../lib/policy-content.mjs';
 import AssistantPanel from './assistant-panel';
@@ -50,6 +51,6 @@ else if(['/about'].includes(path))page=<Editorial path={path}/>;
 else if(path==='/login')page=<GoogleLogin/>;
 else if(path==='/404')page=<><I label="404" title="That page is not here"/><B to="/">Back to home</B></>;
 else page=<Unavailable title={path==='/checkout/return'?'Unable to verify an order':path==='/auth/callback'?'Sign-in is not available yet':'Your space is coming soon'}/>;
-return <KnowledgeProvider value={editorial}><a className="skip" href="#main">Skip to content</a><div className="release-status">Free starting points and fitness answers with sources you can check.</div><header><L to="/" className="brand">FitRooted</L><button ref={menuButton} className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-nav"><List size={25}/></button><nav onClick={()=>setMenu(false)} id="primary-nav" className={menu?'open':''}><L to="/knowledge">Knowledge</L><L to="/start">Start Here</L><L to="/guides">Digital Shop</L><L to="/knowledge/chinese-wellness">Chinese Wellness</L><L to="/ai">AI Assistant</L><L to="/pricing">AI Plans</L></nav><AccountLink/></header><main id="main" tabIndex={-1}>{path==='/'?page:<div className="page">{page}</div>}</main><Footer/>{['/','/start','/ai','/knowledge','/search'].includes(path)||path.startsWith('/answers/')||path.startsWith('/knowledge/')?<AssistantPanel contextSlug={path.startsWith('/answers/')?path.split('/').pop():''}/>:null}</KnowledgeProvider>;
+return <KnowledgeProvider value={editorial}><a className="skip" href="#main">Skip to content</a><div className="release-status">Free starting points and fitness answers with sources you can check.</div><header><L to="/" className="brand">FitRooted</L><button ref={menuButton} className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-nav"><List size={25}/></button><nav onClick={e=>{if(e.target.closest('a'))setMenu(false);}} id="primary-nav" className={menu?'open':''}><L to="/knowledge">Knowledge</L><L to="/start">Start Here</L><L to="/guides">Digital Shop</L><L to="/knowledge/chinese-wellness">Chinese Wellness</L><L to="/ai">AI Assistant</L><L to="/pricing">AI Plans</L><MySpaceMenu/></nav><AccountLink/></header><main id="main" tabIndex={-1}>{path==='/'?page:<div className="page">{page}</div>}</main><Footer/>{['/','/start','/ai','/knowledge','/search'].includes(path)||path.startsWith('/answers/')||path.startsWith('/knowledge/')?<AssistantPanel contextSlug={path.startsWith('/answers/')?path.split('/').pop():''}/>:null}</KnowledgeProvider>;
 }
 
