@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {routeMap,isPrivate} from '../lib/routes.mjs';
 const base=process.env.TEST_URL||'http://127.0.0.1:4175';
 const checks=[];
@@ -16,7 +17,7 @@ const unsigned=await fetch(base+'/api/payments/webhook',{method:'POST'});const u
 assert.equal((await fetch(base+'/preview/states')).status,200);
 assert.equal((await fetch(base+'/api/auth/google',{method:'POST',body:'{}',headers:{'content-type':'application/json'}})).status,403);
 const auth=await fetch(base+'/api/auth/google',{method:'POST',body:'{}',headers:{'content-type':'application/json',origin:base}});assert.equal(auth.status,capabilities.google?200:503);if(capabilities.google)assert.equal(new URL((await auth.json()).url).origin,'https://accounts.google.com');
-assert.equal(capabilities.payments,false);assert.equal(typeof capabilities.google,'boolean');
+assert.equal(capabilities.payments,JSON.parse(readFileSync(new URL('../wrangler.jsonc',import.meta.url),'utf8')).vars.STRIPE_TEST_ENABLED==='true');assert.equal(typeof capabilities.google,'boolean');
 const pdf=await fetch(base+'/downloads/fitrooted-starter-sample.pdf');assert.equal(pdf.status,200);assert.match(pdf.headers.get('content-type'),/pdf/);
 const sitemap=await (await fetch(base+'/sitemap.xml')).text();assert.ok(!sitemap.includes('<loc>'));
 console.log(JSON.stringify({result:'PASS',routes:checks.length,checks:['HTTP statuses','private redirects','unknown 404','alias 308','noindex','search validation','no draft retrieval','no fake writes','empty sitemap']},null,2));
