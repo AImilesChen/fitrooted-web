@@ -18,7 +18,7 @@ export default function EditorialAdmin({path='/admin/content'}){
  async function saveDraft(event){event.preventDefault();let parsed;try{parsed=JSON.parse(body);}catch{setError('The draft must contain valid article JSON.');return;}await write('/api/editorial/draft',{slug,base_revision:revision,article:parsed},'New draft revision saved. The public article has not changed.');}
  return <section>
   <h1>Editorial workspace</h1><p>Draft → source review → publish. Published revisions are immutable; save a new draft to edit or restore earlier wording. Review here is an editorial check, not independent professional approval.</p>
-  <nav aria-label="Editorial sections"><Link href="/admin/content">Articles</Link> · <Link href="/admin/sources">Sources</Link> · <Link href="/admin/support">Feedback</Link></nav>
+  <nav aria-label="Editorial sections"><Link href="/app">My space</Link> · <Link href="/admin/content">Articles</Link> · <Link href="/admin/sources">Sources</Link> · <Link href="/admin/support">Feedback</Link> · <Link href="/admin/orders">Orders</Link></nav>
   {error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
   <p>{data.articles.filter(item=>!item.publication_issues.length).length} available articles · {data.knowledge_records.filter(item=>item.public_eligible).length} evidence-linked records · no independent professional review claimed.</p>
   {path==='/admin/sources'?<>

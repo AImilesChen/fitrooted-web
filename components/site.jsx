@@ -42,7 +42,7 @@ else if(path.startsWith('/knowledge')||path==='/search')page=<KnowledgeLibrary p
 else if(path.startsWith('/answers/'))page=<AnswerPage path={path}/>;
 else if(path.startsWith('/guides'))page=<GuideStore detail={path!=='/guides'}/>;
 else if(path==='/ai')page=<Ai/>;
-else if(path==='/pricing')page=<><I label="AI MEMBERSHIP · PLANNED PRICING" title="Keep asking. Keep learning.">Choose an AI allowance for your knowledge-library questions. Public articles are free. Downloadable guides are sold separately in Digital Shop.</I><Prices/><Faq/></>;
+else if(path==='/pricing')page=<><I label="AI MEMBERSHIP" title="Keep asking. Keep learning.">Choose an AI allowance for your knowledge-library questions. Public articles are free. Downloadable guides are sold separately in Digital Shop.</I><Prices/><Faq/></>;
 else if(path==='/contact'||path==='/withdraw')page=<Contact withdraw={path==='/withdraw'}/>;
 else if(policies[path])page=<Policy path={path}/>;
 else if(path==='/methodology')page=<ReadingMethodology/>;
