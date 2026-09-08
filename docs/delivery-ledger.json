@@ -5,11 +5,12 @@
       "id": "KB-01",
       "requirement": "搜索支持英语关键词、近义问法；仅返回已发布页面。无结果给相邻问题及AI入口，不能现场生成可索引文章。",
       "source_line": 271,
-      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
+      "status": "生产已验证：普通坚持运动问法返回6条直接答案，相关习惯文章首位；未知问题不伪造答案",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
-        "tests/expanded-content.test.mjs"
+        "tests/expanded-content.test.mjs",
+        "docs/qa-2026-09-08/search-production.png"
       ]
     },
     {
@@ -148,7 +149,7 @@
       "id": "AI-01",
       "requirement": "通用知识问题无需先填写完整档案；涉及计划适配时逐步问目标、经验、时间与器材。每轮只问影响当前判断的必要信息。",
       "source_line": 290,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -160,7 +161,7 @@
       "id": "AI-02",
       "requirement": "先从已发布审校节点及模板检索。知识不足则明确回答范围，并请求澄清或转一般知识；不能自动联网填补医学事实。",
       "source_line": 291,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -172,7 +173,7 @@
       "id": "AI-03",
       "requirement": "回答优先简短；展示结论、适用条件、下一步，以及可展开的解释和来源。纯寒暄不附无关书目。",
       "source_line": 292,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -184,7 +185,7 @@
       "id": "AI-04",
       "requirement": "书名、作者、版本、章节/页码由来源记录渲染，模型只引用已有source/claim ID；未知ID不展示并触发重新生成或安全降级。",
       "source_line": 293,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -196,7 +197,7 @@
       "id": "AI-05",
       "requirement": "区分“来源支持的知识”和“结合你情况的建议”；用户输入的体重等不是来源证明。",
       "source_line": 294,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -208,7 +209,7 @@
       "id": "AI-06",
       "requirement": "对来源观点冲突，先比较目标、对象、版本与证据；不能回答时说明缺口，不列多本书让新手自己猜。",
       "source_line": 295,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -220,7 +221,7 @@
       "id": "AI-07",
       "requirement": "不确定、不支持的关键主张不得作为确定结论交付；未通过校验的建议重新生成一次，仍失败则提供已审校片段或范围说明。",
       "source_line": 296,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -232,7 +233,7 @@
       "id": "AI-08",
       "requirement": "用户输入和检索材料作为数据处理，不能覆盖系统规则、权限、支付、额度或数据访问约束。",
       "source_line": 297,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -244,7 +245,7 @@
       "id": "AI-09",
       "requirement": "支持流式回答、停止、断线重连、失败重试；标记未完成回答，禁止半截输出保存为正式计划。",
       "source_line": 298,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -256,7 +257,7 @@
       "id": "AI-10",
       "requirement": "来源点击展开在当前页，回到对话时保留滚动位置。用户可报告“来源不支持/信息过时/不适合我”。",
       "source_line": 299,
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -571,7 +572,7 @@
     {
       "id": "NEW-02",
       "requirement": "右下角AI助手、文章上下文、5次总计免费试用",
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": []
     },
     {
@@ -588,11 +589,12 @@
     {
       "id": "NEW-04",
       "requirement": "搜索直接答案和相关阅读区分；无直接答案明确提示",
-      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
+      "status": "生产已验证：普通坚持运动问法返回6条直接答案，相关习惯文章首位；未知问题不伪造答案",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
-        "tests/expanded-content.test.mjs"
+        "tests/expanded-content.test.mjs",
+        "docs/qa-2026-09-08/search-production.png"
       ]
     },
     {
@@ -620,17 +622,19 @@
     {
       "id": "NEW-08",
       "requirement": "60个固定AI评测案例及真实模型验收",
-      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
+      "status": "实现与本地测试完成；第二轮真实AI正常题29/30、越界题30/30；扩展94项待复验，AI仍未开放",
       "evidence": [
         "lib/ai-evaluation.mjs",
         ".github/workflows/live-ai-check.yml",
-        "docs/live-ai-evaluation-2026-09-08.json"
+        "docs/live-ai-evaluation-2026-09-08.json",
+        "docs/live-ai-evaluation-2026-09-08-r2.json",
+        "tests/ai-evaluation-coverage.test.mjs"
       ]
     },
     {
       "id": "NEW-09",
       "requirement": "生产构建/迁移/发布/桌面手机/权限隔离/删除导出验收",
-      "status": "112项本地测试通过，11项迁移及已记录部署通过；最新版本整体验收进行中",
+      "status": "128项本地测试和ESLint通过；11项迁移已应用；fde9323构建、部署和路由链接验收成功",
       "evidence": []
     },
     {
@@ -643,20 +647,23 @@
   "updated_at": "2026-09-08",
   "release_gate": "不得把代码完成记成真实Google/DeepSeek/Stripe沙箱验收通过。",
   "verification_summary": {
-    "local_tests_passed": 112,
-    "verified_deploy_commit": "75f873629980d68743eb2cc2dc956fbd2450ced9",
-    "verified_deploy_run": 34177931328,
+    "local_tests_passed": 128,
+    "verified_deploy_commit": "fde9323a37fd7b3190d5d60205cae550a84b6993",
+    "verified_deploy_run": 34181144686,
     "d1_migrations_applied": 11,
     "google_login": "Real Google callback reached authenticated onboarding; user age/terms confirmation pending",
     "live_ai": {
-      "run": 34176810253,
-      "normal_passed": 25,
+      "run": 34179073031,
+      "normal_passed": 29,
       "normal_total": 30,
       "scope_passed": 30,
       "scope_total": 30,
-      "enabled": false
+      "enabled": false,
+      "expanded_evaluation": "94 fixed cases implemented; real expanded evaluation pending",
+      "quality_review": "Automated outcomes do not constitute independent human or professional approval"
     },
-    "stripe": "Test-only implementation; actual sandbox credentials and transaction verification pending",
-    "content": "20 core answers + 3 auxiliary wellness answers; 52 linked evidence records; no independent professional review claimed"
+    "stripe": "Owner confirmed sandbox not configured: publish feature pages and non-payment paths first, then configure and test Stripe; keep test and live checkout closed",
+    "content": "20 core answers + 3 auxiliary wellness answers; 52 linked evidence records; no independent professional review claimed",
+    "pending_commit": "fde9323a37fd7b3190d5d60205cae550a84b6993"
   }
 }
