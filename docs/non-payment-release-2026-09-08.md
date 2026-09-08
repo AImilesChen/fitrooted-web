@@ -16,3 +16,6 @@ Historical full AI run 34207366325: 77/82 live cases plus 8/8 source fixtures an
 
 ## Next: Stripe sandbox
 Configure two subscription prices and the separate PDF price, then test successful/failed/cancelled checkout, webhook idempotency,150/400 allowances, owned downloads and refund revocation. Keep live charges closed until this completes. Mid-cycle tier changes/proration are not implemented; do not enable that option in a billing portal. Book/PPT cards and physical products remain explicitly deferred.
+
+## Deployment receipt
+Release9ef149cd5b520222867bcdfffaf8b030435a5d61: build34219507778 and deploy34219507757 both success. Production HTTPS capabilities confirmed google=true, ai=true, payments=false.

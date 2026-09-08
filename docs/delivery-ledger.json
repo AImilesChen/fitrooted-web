@@ -648,13 +648,13 @@
   "release_gate": "不得把代码完成记成真实Google/DeepSeek/Stripe沙箱验收通过。",
   "verification_summary": {
     "local_tests_passed": 135,
-    "verified_deploy_commit": "a24c4c70fe6a286cb7c828d41a6c6bb6f0628c14",
-    "verified_deploy_run": 34218841278,
+    "verified_deploy_commit": "9ef149cd5b520222867bcdfffaf8b030435a5d61",
+    "verified_deploy_run": 34219507757,
     "d1_migrations_applied": 12,
     "google_login": "Owner personally confirmed onboarding; authenticated plan creation, linked activity, weekly reflection and cleanup verified in production",
     "live_ai": {
       "enabled": true,
-      "release_enable_pending": true,
+      "release_enable_pending": false,
       "evaluations": [
         {
           "run": 34207366325,
@@ -684,7 +684,7 @@
       ],
       "followup_run": 34218945524,
       "quality_review": "Assistant reviewed synthetic outputs and repaired specific issues. Not independent professional review; partial runs are not full-suite passes.",
-      "followup_result": "Both parse cases passed; activation is included in this release and must be checked in production capabilities."
+      "followup_result": "Both parse cases passed. Production capabilities confirmed google=true, ai=true, payments=false after successful build/deployment."
     },
     "stripe": "Owner confirmed sandbox not configured: publish feature pages and non-payment paths first, then configure and test Stripe; keep test and live checkout closed",
     "content": "20 core answers + 3 auxiliary wellness answers; 52 linked evidence records; no independent professional review claimed",
@@ -706,7 +706,6 @@
       "Real manual plan/log/reflection production journey and synthetic record cleanup"
     ],
     "pending": [
-      "Verify AI activation after this release",
       "Stripe sandbox configuration and subscription/PDF purchase-download-refund tests deferred by owner",
       "Independent professional content review not claimed"
     ],
