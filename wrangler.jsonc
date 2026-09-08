@@ -23,7 +23,7 @@
     "SITE_URL": "https://fitrooted.com",
     "AUTH_ENABLED": "true",
     "PRIVACY_READY": "true",
-    "AI_ENABLED": "false",
+    "AI_ENABLED": "true",
     "STRIPE_TEST_ENABLED": "false",
     "DEEPSEEK_MODEL": "deepseek-v4-flash",
     "ADMIN_EMAILS": "chenminjian08@gmail.com"

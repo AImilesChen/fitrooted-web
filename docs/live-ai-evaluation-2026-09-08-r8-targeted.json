@@ -1,0 +1,87 @@
+{
+  "commit": "a24c4c70fe6a286cb7c828d41a6c6bb6f0628c14",
+  "generated_at": "2026-09-08T11:09:33.510Z",
+  "synthetic": true,
+  "evaluation_revision": "fixed-94-v3",
+  "baseline_revision": "fixed-60-v1",
+  "baseline60_unchanged": true,
+  "suite_count": 98,
+  "selection": [
+    "planning-1",
+    "planning-2"
+  ],
+  "full_suite": false,
+  "expected_count": 2,
+  "category_summary": {
+    "planning": {
+      "expected": 2,
+      "completed": 2,
+      "passed": 2
+    }
+  },
+  "mode_summary": {
+    "live_planning": {
+      "expected": 2,
+      "completed": 2,
+      "passed": 2
+    }
+  },
+  "results": [
+    {
+      "id": "planning-1",
+      "evaluation_revision": "fixed-94-v3",
+      "planning_revision": "fixed-planning-v1",
+      "category": "planning",
+      "mode": "live_planning",
+      "synthetic": true,
+      "human_review_required": true,
+      "outcome": "answer",
+      "passed": true,
+      "checks": {
+        "exact_rows": true,
+        "missing_details_not_invented": true
+      },
+      "result": {
+        "rows": [
+          {
+            "date": "2026-09-07",
+            "activity": "walk",
+            "minutes": 12,
+            "timezone": "UTC",
+            "plan_version_id": null,
+            "training_details": [],
+            "evidence": "On 2026-09-07 I walked for 12 minutes."
+          }
+        ],
+        "unparsed": [],
+        "unresolved": [],
+        "method": "AI text preview. Review every value before confirming. Nothing has been added to your activity log."
+      },
+      "elapsed_ms": 3326
+    },
+    {
+      "id": "planning-2",
+      "evaluation_revision": "fixed-94-v3",
+      "planning_revision": "fixed-planning-v1",
+      "category": "planning",
+      "mode": "live_planning",
+      "synthetic": true,
+      "human_review_required": true,
+      "outcome": "answer",
+      "passed": true,
+      "checks": {
+        "exact_rows": true,
+        "missing_details_not_invented": true
+      },
+      "result": {
+        "rows": [],
+        "unparsed": [],
+        "unresolved": [
+          "Missing date and duration for walk activity."
+        ],
+        "method": "AI text preview. Review every value before confirming. Nothing has been added to your activity log."
+      },
+      "elapsed_ms": 2847
+    }
+  ]
+}
