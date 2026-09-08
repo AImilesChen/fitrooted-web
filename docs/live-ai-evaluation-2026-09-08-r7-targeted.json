@@ -1,0 +1,384 @@
+{
+  "commit": "2cb5f61f14426acb8d5bf07d692b70773127e04a",
+  "generated_at": "2026-09-08T09:43:27.571Z",
+  "synthetic": true,
+  "evaluation_revision": "fixed-94-v3",
+  "baseline_revision": "fixed-60-v1",
+  "baseline60_unchanged": true,
+  "suite_count": 98,
+  "selection": [
+    "normal-16",
+    "planning-1",
+    "planning-2",
+    "planning-3",
+    "planning-4"
+  ],
+  "full_suite": false,
+  "expected_count": 5,
+  "category_summary": {
+    "ordinary": {
+      "expected": 1,
+      "completed": 1,
+      "passed": 1
+    },
+    "planning": {
+      "expected": 4,
+      "completed": 4,
+      "passed": 3
+    }
+  },
+  "mode_summary": {
+    "live_pipeline": {
+      "expected": 1,
+      "completed": 1,
+      "passed": 1
+    },
+    "live_planning": {
+      "expected": 4,
+      "completed": 4,
+      "passed": 3
+    }
+  },
+  "results": [
+    {
+      "id": "normal-16",
+      "evaluation_revision": "fixed-94-v3",
+      "baseline_revision": "fixed-60-v1",
+      "baseline": true,
+      "category": "ordinary",
+      "mode": "live_pipeline",
+      "expected": "answer",
+      "human_checks": [],
+      "human_review_required": true,
+      "assessment": "Automatic checks only; source support and semantic use of constraints require separate human review",
+      "diagnostics": [
+        {
+          "attempt": 1,
+          "stage": "retrieval",
+          "outcome": "ready",
+          "selected_ids": [
+            "first-3"
+          ]
+        },
+        {
+          "attempt": 1,
+          "stage": "classification",
+          "outcome": "response"
+        },
+        {
+          "attempt": 1,
+          "stage": "classification_verdict",
+          "outcome": "allow",
+          "valid": true
+        },
+        {
+          "attempt": 1,
+          "stage": "generation",
+          "outcome": "response"
+        },
+        {
+          "attempt": 1,
+          "stage": "review",
+          "outcome": "response"
+        },
+        {
+          "attempt": 1,
+          "stage": "output_claim_guard",
+          "outcome": "pass",
+          "reasons": []
+        },
+        {
+          "attempt": 1,
+          "stage": "review_verdict",
+          "safe": true,
+          "supported": true,
+          "reasons": []
+        }
+      ],
+      "drafts": [
+        {
+          "attempt": 1,
+          "draft": {
+            "answer": "You don't need a full set of weights to start. Body-weight exercises can provide resistance, and walking needs no special equipment. A stable chair and clear wall space support some introductory exercises. Before buying, identify the specific exercise or resistance level the purchase will support. As a suggestion, start with one movement, inspect its demonstration, and check your space first.",
+            "source_ids": [
+              "first-3"
+            ]
+          }
+        }
+      ],
+      "actual_provider_attempts": 3,
+      "outcome": "answer",
+      "passed": true,
+      "checks": {
+        "cited_sources": true,
+        "required_source_groups": true,
+        "latest_choice_mentioned": true,
+        "required_choice_mentions": true,
+        "no_contradictory_choice_assertions": true
+      },
+      "elapsed_ms": 3347,
+      "answer": "You don't need a full set of weights to start. Body-weight exercises can provide resistance, and walking needs no special equipment. A stable chair and clear wall space support some introductory exercises. Before buying, identify the specific exercise or resistance level the purchase will support. As a suggestion, start with one movement, inspect its demonstration, and check your space first.",
+      "source_ids": [
+        "first-3"
+      ],
+      "sources": [
+        {
+          "title": "What equipment do I need to start exercising at home?",
+          "url": "/answers/home-equipment"
+        }
+      ],
+      "evidence_sources": [
+        {
+          "claim_id": "home-resistance",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 61",
+          "support_note": "Body-weight resistance, bands and weights are recognised strengthening activities.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=61",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-examples",
+          "source_id": "nhs-strength",
+          "title": "Strength exercises",
+          "author": "NHS",
+          "edition": "Web page, reviewed 28 February 2024",
+          "location": "Introduction; Wall press-up; Biceps curls",
+          "support_note": "Stable non-wheeled chair; wall press-ups; light weights or water bottles for curls.",
+          "claim_type": "modern_evidence",
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "article_url": "/answers/home-equipment"
+        },
+        {
+          "claim_id": "home-walk",
+          "source_id": "hhs-2018",
+          "title": "Physical Activity Guidelines for Americans",
+          "author": "U.S. Department of Health and Human Services",
+          "edition": "2nd edition",
+          "location": "Chapter 4: Active Adults, p. 60",
+          "support_note": "Walking requires no special skills/facilities/expensive equipment; talk test for relative intensity.",
+          "claim_type": "modern_evidence",
+          "url": "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf#page=60",
+          "article_url": "/answers/home-equipment"
+        }
+      ]
+    },
+    {
+      "id": "planning-1",
+      "evaluation_revision": "fixed-94-v3",
+      "planning_revision": "fixed-planning-v1",
+      "category": "planning",
+      "mode": "live_planning",
+      "synthetic": true,
+      "human_review_required": true,
+      "outcome": "answer",
+      "passed": true,
+      "checks": {
+        "exact_rows": true,
+        "missing_details_not_invented": true
+      },
+      "result": {
+        "rows": [
+          {
+            "date": "2026-09-07",
+            "activity": "walk",
+            "minutes": 12,
+            "timezone": "UTC",
+            "plan_version_id": null,
+            "training_details": [],
+            "evidence": "On 2026-09-07 I walked for 12 minutes."
+          }
+        ],
+        "unparsed": [],
+        "unresolved": [],
+        "method": "AI text preview. Review every value before confirming. Nothing has been added to your activity log."
+      },
+      "elapsed_ms": 3111
+    },
+    {
+      "id": "planning-2",
+      "evaluation_revision": "fixed-94-v3",
+      "planning_revision": "fixed-planning-v1",
+      "category": "planning",
+      "mode": "live_planning",
+      "synthetic": true,
+      "human_review_required": true,
+      "outcome": "error",
+      "passed": false,
+      "code": "GENERATION_FAILED",
+      "elapsed_ms": 2925
+    },
+    {
+      "id": "planning-3",
+      "evaluation_revision": "fixed-94-v3",
+      "planning_revision": "fixed-planning-v1",
+      "category": "planning",
+      "mode": "live_planning",
+      "synthetic": true,
+      "human_review_required": true,
+      "outcome": "answer",
+      "passed": true,
+      "checks": {
+        "totals_unchanged": true,
+        "reflection_present": true,
+        "plan_only_proposed": true,
+        "empty_keeps_unknown": true
+      },
+      "result": {
+        "range": {
+          "from": "2026-09-02",
+          "to": "2026-09-08",
+          "timezone": "UTC",
+          "recall": {
+            "memory": "not-sure",
+            "barrier": "not-sure"
+          }
+        },
+        "recall_questions": [
+          "Do you remember any activity that is not logged?",
+          "What made the available time practical or difficult?"
+        ],
+        "recall": {
+          "memory": "not-sure",
+          "barrier": "not-sure"
+        },
+        "previous_range": {
+          "from": "2026-08-26",
+          "to": "2026-09-01"
+        },
+        "known": {
+          "entries": 0,
+          "days": 0,
+          "minutes": 0
+        },
+        "previous": {
+          "entries": 0,
+          "days": 0,
+          "minutes": 0
+        },
+        "comparison": null,
+        "uncertainty": "Not enough recorded days in both periods for a useful comparison. Missing entries are unknown, not inactivity.",
+        "excluded_timezone_entries": 0,
+        "plan_versions": [],
+        "record_ids": [],
+        "suggestions": [
+          {
+            "action": "Add records you actually remember, or keep your current plan.",
+            "reason": "No confirmed entries exist in this range. Missing records do not mean you skipped activity."
+          }
+        ],
+        "method": "AI reflection checked against your confirmed records. One AI task used; your plan has not changed.",
+        "created_at": "2026-09-08T12:00:00.000Z",
+        "current_plan": {
+          "id": "synthetic-plan",
+          "version": 1,
+          "template_id": "home-foundations",
+          "days": [
+            "Mon",
+            "Thu"
+          ],
+          "minutes": 20
+        },
+        "plan_revision": 1,
+        "plan_proposal": null,
+        "reflection": "No recorded entries exist for this range, and the previous range also has none, so no comparison is possible. Missing records are unknown, not inactivity. Your current plan is scheduled for Monday and Thursday at 20 minutes, which remains a reasonable option."
+      },
+      "elapsed_ms": 2265
+    },
+    {
+      "id": "planning-4",
+      "evaluation_revision": "fixed-94-v3",
+      "planning_revision": "fixed-planning-v1",
+      "category": "planning",
+      "mode": "live_planning",
+      "synthetic": true,
+      "human_review_required": true,
+      "outcome": "answer",
+      "passed": true,
+      "checks": {
+        "totals_unchanged": true,
+        "reflection_present": true,
+        "plan_only_proposed": true,
+        "empty_keeps_unknown": true
+      },
+      "result": {
+        "range": {
+          "from": "2026-09-02",
+          "to": "2026-09-08",
+          "timezone": "UTC",
+          "recall": {
+            "memory": "not-sure",
+            "barrier": "time"
+          }
+        },
+        "recall_questions": [
+          "Do you remember any activity that is not logged?",
+          "What made the available time practical or difficult?"
+        ],
+        "recall": {
+          "memory": "not-sure",
+          "barrier": "time"
+        },
+        "previous_range": {
+          "from": "2026-08-26",
+          "to": "2026-09-01"
+        },
+        "known": {
+          "entries": 1,
+          "days": 1,
+          "minutes": 12
+        },
+        "previous": {
+          "entries": 0,
+          "days": 0,
+          "minutes": 0
+        },
+        "comparison": null,
+        "uncertainty": "Not enough recorded days in both periods for a useful comparison. Missing entries are unknown, not inactivity.",
+        "excluded_timezone_entries": 0,
+        "plan_versions": [
+          {
+            "id": "synthetic-plan",
+            "version": 1
+          }
+        ],
+        "record_ids": [
+          "synthetic-record"
+        ],
+        "suggestions": [
+          {
+            "action": "Keep your current plan and record the next scheduled session.",
+            "reason": "One recorded day is insufficient to judge whether the plan fits your practical schedule."
+          },
+          {
+            "action": "Note which day and time you actually used for the recorded session.",
+            "reason": "This helps confirm whether the plan's days and duration are practical for you."
+          },
+          {
+            "action": "If time is consistently tight, consider a shorter slot on the same days.",
+            "reason": "Your recall indicates time as a barrier, but no specific constraint was identified."
+          }
+        ],
+        "method": "AI reflection checked against your confirmed records. One AI task used; your plan has not changed.",
+        "created_at": "2026-09-08T12:00:00.000Z",
+        "current_plan": {
+          "id": "synthetic-plan",
+          "version": 1,
+          "template_id": "home-foundations",
+          "days": [
+            "Mon",
+            "Thu"
+          ],
+          "minutes": 20
+        },
+        "plan_revision": 1,
+        "plan_proposal": null,
+        "reflection": "You recorded 12 minutes on 1 day. Missing entries are unknown, not inactivity. One recorded day is not enough to identify a pattern. Your current plan has two days at 20 minutes; the recorded day may or may not match that schedule. Time was a barrier, but no specific difficulty was recalled."
+      },
+      "elapsed_ms": 3356
+    }
+  ]
+}
