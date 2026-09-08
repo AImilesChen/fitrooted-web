@@ -20,8 +20,20 @@ async function webhook(env,event,seconds=Math.floor(Date.now()/1000),bodyOverrid
  return new Request('https://fitrooted.com/api/payments/webhook',{method:'POST',headers:{'stripe-signature':`t=${seconds},v1=${signature}`},body});
 }
 const membershipPrice=(overrides={})=>({id:'price_fixture',livemode:false,active:true,type:'recurring',currency:'usd',unit_amount:1299,unit_amount_decimal:'1299',billing_scheme:'per_unit',recurring:{interval:'month',interval_count:1,usage_type:'licensed'},...overrides});
-function sub(overrides={}){const now=Math.floor(Date.now()/1000);return {id:'sub_fixture',livemode:false,customer:'cus_alice',metadata:{fitrooted_user_id:'alice'},status:'active',cancel_at_period_end:false,items:{data:[{quantity:1,current_period_start:now-60,current_period_end:now+86400*30,price:membershipPrice()}],has_more:false},latest_invoice:{id:'in_fixture',livemode:false,status:'paid',paid:true},...overrides};}
+function sub(overrides={}){const now=Math.floor(Date.now()/1000);return {id:'sub_fixture',livemode:false,customer:'cus_alice',metadata:{fitrooted_user_id:'alice'},status:'active',cancel_at_period_end:false,items:{data:[{quantity:1,current_period_start:now-60,current_period_end:now+86400*30,price:membershipPrice()}],has_more:false},latest_invoice:{id:'in_fixture',livemode:false,status:'paid'},...overrides};}
 const event=(id,type='customer.subscription.updated',object={id:'sub_fixture'})=>({id:'evt_'+id,livemode:false,type,data:{object}});
+test('completed checkout clears only its own pending lock while Basil invoices grant access without the removed paid field',async()=>{
+ const env=await fixture();mapped(env);const expiry=Math.floor(Date.now()/1000)+3600;
+ env.DB.sql.prepare('INSERT INTO payment_checkouts(user_id,request_key,expires_at,plan_code) VALUES(?,?,?,?)').run('alice','request-one',expiry,'standard');
+ const completed={id:'cs_fixture',status:'complete',customer:'cus_alice',subscription:'sub_fixture',expires_at:expiry-1};
+ const deps={fetch:async()=>Response.json(sub())};
+ assert.equal((await handlePayments(await webhook(env,event('oldcheckout','checkout.session.completed',completed)),env,deps)).status,200);
+ assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM payment_checkouts').get().n,1);
+ assert.equal((await subscriptionEntitlement(env.DB,'alice')).limit,150);
+ completed.expires_at=expiry;
+ assert.equal((await handlePayments(await webhook(env,event('thischeckout','checkout.session.completed',completed)),env,deps)).status,200);
+ assert.equal(env.DB.sql.prepare('SELECT COUNT(*) AS n FROM payment_checkouts').get().n,0);env.DB.sql.close();
+});
 const incompatiblePrices=[
  ['wrong amount',{unit_amount:1999,unit_amount_decimal:'1999'}],
  ['missing amount',{unit_amount:null}],
