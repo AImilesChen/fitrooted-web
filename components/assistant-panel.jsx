@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
+import SourceReferences from './source-references';
 import {ChatCircleDots,X,ArrowRight} from '@phosphor-icons/react';
 import './assistant-panel.css';
 import {ArticleFeedback} from './editorial-admin';
@@ -9,7 +10,7 @@ import {readChatStream} from '../lib/chat-stream.mjs';
 import {CONTEXT_KEY,readStartingContext,keepStartingContext} from '../lib/starting-context.mjs';
 
 function analyticsSafeOpen(slug){if(!window.__fitrootedAnalytics)return false;const url=new URL('/ai',window.location.origin);url.searchParams.set('ask','1');if(/^[a-z0-9-]{1,80}$/.test(slug||''))url.searchParams.set('article',slug);window.location.assign(url.href);return true;}
-function SourceLinks({sources=[]}){return <ul className="fr-ai-sources">{sources.map((s,i)=>{const safe=typeof s.url==='string'&&(/^\/(?!\/)/.test(s.url)||/^https:\/\//.test(s.url));return safe?<li key={i}><details><summary>{s.title||'Check source'}</summary>{s.author&&<p>{s.author} · {s.edition}</p>}{s.location&&<p>Location: {s.location}</p>}{s.support_note&&<p>Supports: {s.support_note}</p>}<a href={s.url} target="_blank" rel="noreferrer">Open source in a new tab ↗</a></details></li>:null;})}</ul>;}
+function SourceLinks({sources=[]}){return <SourceReferences items={sources} className="fr-ai-sources"/>;}
 
 export default function AssistantPanel({contextSlug=''}){
  const [open,setOpen]=useState(false),[slug,setSlug]=useState(contextSlug),[member,setMember]=useState(null),[caps,setCaps]=useState(null),[loading,setLoading]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[question,setQuestion]=useState(''),[consent,setConsent]=useState(false),[messages,setMessages]=useState([]),[retry,setRetry]=useState(null),[streamText,setStreamText]=useState('');

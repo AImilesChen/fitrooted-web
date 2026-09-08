@@ -6,11 +6,12 @@ import {PdfCommerce} from './pdf-commerce';
 import PreferenceSuggestion from './preference-suggestion';
 import PlanningWorkspace from './planning-workspace';
 import Link from 'next/link';
+import SourceReferences from './source-references';
 import {useRouter} from 'next/navigation';
 import {readChatStream} from '../lib/chat-stream.mjs';
 import {CONSENT_VERSION} from '../lib/member-domain.mjs';
 const nav=[['/app','Overview'],['/app/chat','Ask AI'],['/app/profile','Preferences'],['/app/plan','My plan'],['/app/logs','Activity log'],['/app/reviews/example','Weekly review'],['/account/downloads','Downloads'],['/account/billing','Membership'],['/account/settings','Privacy & account']];
-function Sources({items=[]}){return <ul>{items.map((s,i)=>typeof s.url==='string'&&(/^\/(?!\/)/.test(s.url)||/^https:\/\//.test(s.url))?<li key={i}><a href={s.url} target={s.url.startsWith('https:')?'_blank':undefined} rel="noreferrer">{s.title||'Check source'} ↗</a></li>:null)}</ul>;}
+function Sources({items=[]}){return <SourceReferences items={items}/>;}
 const dateLabel=value=>{const date=new Date(typeof value==='number'?value*1000:value);return Number.isFinite(date.getTime())?date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not available';};
 const quotaLabel=data=>data.entitlement?.active?`${data.ai_remaining??data.entitlement.remaining??0} answers remaining in your ${data.payment_test?'test ':''}subscription period`:`${data.trial_remaining} of 5 free answers remaining · no monthly reset`;
 export function GoogleLogin(){
