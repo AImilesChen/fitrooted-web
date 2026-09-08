@@ -12,6 +12,10 @@ test('supported everyday tasks retain a useful first answer across ordinary phra
   ['I want to exercise but never stick with it','staying-consistent'],
   ['I lack motivation to exercise','staying-consistent'],
   ['I keep giving up on exercise','staying-consistent'],
+  ['I struggle to keep exercising','staying-consistent'],
+  ['I am struggling to stay consistent with workouts','staying-consistent'],
+  ['How can I make keeping an exercise habit easier?','staying-consistent'],
+  ['It is hard to stick with my workout routine','staying-consistent'],
   ['How can I compare food labels?','food-labels'],
   ['What is qigong?','qigong-basics'],
  ])assert.equal(publicSearch(knowledgeNodes,sources,question)[0]?.slug,expected,question);
@@ -27,6 +31,9 @@ test('unsupported substantive requests do not become answers through a shared ge
   'Can you compare local fitness club prices?',
   'Which exercise music headphones are waterproof?',
   'How many calories should I eat?',
+  'I struggle to breathe when exercising',
+  'How can I keep exercising with knee pain?',
+  'It is hard to find waterproof exercise headphones',
  ])assert.deepEqual(publicSearch(knowledgeNodes,sources,question),[],question);
 });
 test('weak related reading is distinct from direct results and respects publication withdrawal',()=>{

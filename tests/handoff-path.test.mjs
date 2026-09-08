@@ -11,6 +11,13 @@ test('starting draft only includes validated general choices and expires before 
  keepStartingContext(storage,question,'getting-started');assert.equal(readStartingContext(storage).question,question);assert.equal(readStartingContext(storage,Date.now()+3600001),null);assert.equal(saved,null);
  assert.equal(contextQuestion({...values,audience:'outside'}),'');
 });
+test('search handoff preserves an editable question without inventing an article or an unbounded lifetime',()=>{
+ let saved;const storage={setItem:(_,v)=>saved=v,getItem:()=>saved,removeItem:()=>saved=null};
+ keepStartingContext(storage,'How can I keep a routine?','');assert.equal(readStartingContext(storage).slug,'');assert.equal(readStartingContext(storage).question,'How can I keep a routine?');
+ saved=JSON.stringify({question:'Question',slug:'',expires:'tomorrow'});assert.equal(readStartingContext(storage),null);
+ keepStartingContext(storage,'Question','../../account');assert.equal(readStartingContext(storage),null);
+});
+
 test('verified stream completes with full source data; failed requests never leak answer chunks',async()=>{
  const completed={answer:'A checked answer.',sources:[{url:'/answers/getting-started'}]};let chunks='';const good=await readChatStream(checkedChatStream(async()=>Response.json(completed)),text=>chunks+=text);assert.equal(good.ok,true);assert.equal(chunks,completed.answer);assert.deepEqual(good.data.sources,completed.sources);
  let leaked=false;const bad=await readChatStream(checkedChatStream(async()=>Response.json({code:'OUT_OF_SCOPE'},{status:422})),()=>leaked=true);assert.equal(bad.ok,false);assert.equal(bad.status,422);assert.equal(leaked,false);
