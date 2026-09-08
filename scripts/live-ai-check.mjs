@@ -3,10 +3,10 @@ import {randomBytes} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
 import {evaluationCases} from '../lib/ai-evaluation.mjs';
 const token=randomBytes(32).toString('hex');
-const wrangler=(args,input)=>{const p=spawnSync(process.execPath,['node_modules/wrangler/bin/wrangler.js',...args],{input,encoding:'utf8',env:process.env});if(p.status!==0)throw new Error('Cloudflare integration credential operation failed');};
-const results=[];
+const wrangler=(args,input)=>{const p=spawnSync(process.execPath,['node_modules/wrangler/bin/wrangler.js',...args],{input,encoding:'utf8',env:process.env});if(p.status!==0){console.error((p.stdout+'\n'+p.stderr).replaceAll(token,'[REDACTED]').slice(-5000));throw new Error('Cloudflare integration credential operation failed: '+args.slice(0,2).join(' '));}};
+const results=[];let created=false;
 try{
- wrangler(['secret','put','INTEGRATION_CHECK_TOKEN'],token);
+ wrangler(['secret','put','INTEGRATION_CHECK_TOKEN'],token);created=true;
  for(let index=0;index<evaluationCases.length;index++){
   const response=await fetch('https://fitrooted-web.chenminjian08.workers.dev/api/internal/integration-check',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({index}),signal:AbortSignal.timeout(250000)});
   if(!response.ok)throw new Error(`Integration endpoint HTTP ${response.status}`);
@@ -15,6 +15,6 @@ try{
  }
 }finally{
  writeFileSync('live-ai-evaluation.json',JSON.stringify({commit:process.env.GITHUB_SHA,generated_at:new Date().toISOString(),synthetic:true,results},null,2));
- wrangler(['secret','delete','INTEGRATION_CHECK_TOKEN','--force']);
+ if(created)wrangler(['secret','delete','INTEGRATION_CHECK_TOKEN','--force']);
 }
 if(results.length!==60||results.some(r=>!r.passed))process.exitCode=1;
