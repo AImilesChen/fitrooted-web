@@ -1,5 +1,7 @@
 # Stripe sandbox checkout verification — 2026-09-08
 
+Update after owner feedback: both sandbox purchase switches are reopened for continued user testing. Keep them enabled until the user requests a change. The closure described below records the earlier test cleanup, not the current availability. Live payments remain disabled; the site shows explicit sandbox notices.
+
 Environment: fitrooted.com, FitRooted sandbox account. Hosted Checkout was temporarily enabled for this verification; both purchase switches are restored to false in this change. No live keys, real cards or real money were used. Owner account's five free AI tasks were not consumed.
 
 ## Actual website / Stripe sandbox results
