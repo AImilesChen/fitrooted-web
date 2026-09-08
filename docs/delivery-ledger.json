@@ -5,7 +5,7 @@
       "id": "KB-01",
       "requirement": "搜索支持英语关键词、近义问法；仅返回已发布页面。无结果给相邻问题及AI入口，不能现场生成可索引文章。",
       "source_line": 271,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -16,7 +16,7 @@
       "id": "KB-02",
       "requirement": "答案结构固定为Quick answer、Who this applies to、Why、What to do next、Sources、Related questions。",
       "source_line": 272,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -27,7 +27,7 @@
       "id": "KB-03",
       "requirement": "每条重要事实与建议关联具体来源，不仅文末堆书目。页码不存在时显示章节/电子定位及“页码未提供”。",
       "source_line": 273,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -38,7 +38,7 @@
       "id": "KB-04",
       "requirement": "争议问题给出有条件的判断；不能为了“一个明确答案”抹去真实不确定性。",
       "source_line": 274,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -49,7 +49,7 @@
       "id": "KB-05",
       "requirement": "公开答案不在关键结论处截断迫使付费；付费CTA提供个人适配或完整执行资料。",
       "source_line": 275,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -60,7 +60,7 @@
       "id": "KB-06",
       "requirement": "来源不可用或审校被撤回时，停止AI检索该版本；公开页进入更新状态或撤回，不继续展示未经审校建议。",
       "source_line": 276,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -71,7 +71,7 @@
       "id": "PD-01",
       "requirement": "详情页必须有适用/不适用对象、目录、文件格式、语言、页数、版本、发布日期、样章、售价、支持/退款入口。未有真实文件时不能填虚假页数。",
       "source_line": 280,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -82,7 +82,7 @@
       "id": "PD-02",
       "requirement": "首版要求登录后结账；保留商品与返回路径。登录失败可以重试，不丢购物意图。",
       "source_line": 281,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -93,7 +93,7 @@
       "id": "PD-03",
       "requirement": "服务器创建订单与支付会话。前端成功页只显示处理中；以验证后的支付通知或服务端查询为准开通权益。",
       "source_line": 282,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -104,7 +104,7 @@
       "id": "PD-04",
       "requirement": "支付失败/取消不生成下载权益，可重新结账；支付成功通知延迟时可“检查订单状态”并显示支持入口。",
       "source_line": 283,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -115,7 +115,7 @@
       "id": "PD-05",
       "requirement": "已购账户通过短期签名链接下载私有文件。链接到期可重新申请，不重新购买。",
       "source_line": 284,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -126,7 +126,7 @@
       "id": "PD-06",
       "requirement": "全额退款/撤销后停止新增下载授权，保留必要订单状态。已下载文件无法从用户设备收回，不承诺可收回。",
       "source_line": 285,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -137,7 +137,7 @@
       "id": "PD-07",
       "requirement": "购买页不绑定AI，不添加隐藏订阅。数字交付与退款具体政策在市场、主体和支付提供方确定后审定。",
       "source_line": 286,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/pdf-commerce.mjs",
         "tests/pdf-commerce.test.mjs",
@@ -148,7 +148,7 @@
       "id": "AI-01",
       "requirement": "通用知识问题无需先填写完整档案；涉及计划适配时逐步问目标、经验、时间与器材。每轮只问影响当前判断的必要信息。",
       "source_line": 290,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -160,7 +160,7 @@
       "id": "AI-02",
       "requirement": "先从已发布审校节点及模板检索。知识不足则明确回答范围，并请求澄清或转一般知识；不能自动联网填补医学事实。",
       "source_line": 291,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -172,7 +172,7 @@
       "id": "AI-03",
       "requirement": "回答优先简短；展示结论、适用条件、下一步，以及可展开的解释和来源。纯寒暄不附无关书目。",
       "source_line": 292,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -184,7 +184,7 @@
       "id": "AI-04",
       "requirement": "书名、作者、版本、章节/页码由来源记录渲染，模型只引用已有source/claim ID；未知ID不展示并触发重新生成或安全降级。",
       "source_line": 293,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -196,7 +196,7 @@
       "id": "AI-05",
       "requirement": "区分“来源支持的知识”和“结合你情况的建议”；用户输入的体重等不是来源证明。",
       "source_line": 294,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -208,7 +208,7 @@
       "id": "AI-06",
       "requirement": "对来源观点冲突，先比较目标、对象、版本与证据；不能回答时说明缺口，不列多本书让新手自己猜。",
       "source_line": 295,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -220,7 +220,7 @@
       "id": "AI-07",
       "requirement": "不确定、不支持的关键主张不得作为确定结论交付；未通过校验的建议重新生成一次，仍失败则提供已审校片段或范围说明。",
       "source_line": 296,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -232,7 +232,7 @@
       "id": "AI-08",
       "requirement": "用户输入和检索材料作为数据处理，不能覆盖系统规则、权限、支付、额度或数据访问约束。",
       "source_line": 297,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -244,7 +244,7 @@
       "id": "AI-09",
       "requirement": "支持流式回答、停止、断线重连、失败重试；标记未完成回答，禁止半截输出保存为正式计划。",
       "source_line": 298,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -256,7 +256,7 @@
       "id": "AI-10",
       "requirement": "来源点击展开在当前页，回到对话时保留滚动位置。用户可报告“来源不支持/信息过时/不适合我”。",
       "source_line": 299,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/deepseek.mjs",
         "lib/member-api.mjs",
@@ -268,7 +268,7 @@
       "id": "ME-01",
       "requirement": "档案为用户可见的结构化数据；新事实从聊天提取后显示确认卡，确认才写入。更正要保留时间和来源，用户主动填写优先于模型推断。",
       "source_line": 303,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -280,7 +280,7 @@
       "id": "ME-02",
       "requirement": "用户不提供敏感信息也能阅读和进行一般问答。体重、围度、饮食记录按任务选填；不索取不必要的诊断、药物、地址等信息。",
       "source_line": 304,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -293,7 +293,7 @@
       "id": "ME-03",
       "requirement": "计划只能基于审校模板及允许的替代规则。模型输出建议版本，与原计划比较后由用户确认；未确认不覆盖。",
       "source_line": 305,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -305,7 +305,7 @@
       "id": "ME-04",
       "requirement": "历史记录关联实际使用的计划版本。修改未来安排不会改写过去训练。",
       "source_line": 306,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -317,7 +317,7 @@
       "id": "ME-05",
       "requirement": "手动记录是主路径；文本粘贴解析为预览，用户确认日期、单位、动作、组次/重量后保存。解析失败可手填。",
       "source_line": 307,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -329,7 +329,7 @@
       "id": "ME-06",
       "requirement": "复盘读取用户选定起止日期、时区、计划版本及已确认记录。缺失不视为未执行，先说明缺少记录。",
       "source_line": 308,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -341,7 +341,7 @@
       "id": "ME-07",
       "requirement": "复盘输出已知事实、趋势/不确定性、最多3项下一步建议；涉及新计划须再次确认。每周不为新鲜感大幅重写计划。",
       "source_line": 309,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -353,7 +353,7 @@
       "id": "ME-08",
       "requirement": "缺记录时提供简短回顾问答，不声称已分析趋势；没有个体证据时不确定归因平台期。",
       "source_line": 310,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -365,7 +365,7 @@
       "id": "ME-10",
       "requirement": "跨周复盘必须显示所用日期范围、执行摘要、相对上次的变化和建议理由；数据不足明确说明。建议最多3项，可保持原计划；任何计划变更需用户确认，不能为制造付费感自动改计划。",
       "source_line": 311,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -377,7 +377,7 @@
       "id": "ME-09",
       "requirement": "聊天摘要只作导航和检索辅助；关键事实以用户确认数据为准。跨对话显示当前采用的档案版本。",
       "source_line": 312,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -389,7 +389,7 @@
       "id": "ME-11",
       "requirement": "用户删改记录后相关摘要与复盘标为过时；后续生成不再使用已删除记录。导出/删除不受是否订阅限制。",
       "source_line": 313,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/member-planning.mjs",
         "lib/member-planning-ai.mjs",
@@ -401,7 +401,7 @@
       "id": "AC-01",
       "requirement": "建议邮箱验证登录，具体认证提供方由工程确定；验证过期可重发，账户枚举提示保持中性。",
       "source_line": 317,
-      "status": "代码已实现，待整体验收",
+      "status": "真实Google登录成功；本人年龄与条款确认待完成",
       "evidence": [
         "lib/google-auth.mjs",
         "lib/account-deletion.mjs",
@@ -426,7 +426,7 @@
       "id": "AC-03",
       "requirement": "Billing显示套餐、金额币种、当前周期、额度余量、下次续费/到期日、取消与订单记录。",
       "source_line": 319,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/google-auth.mjs",
         "lib/account-deletion.mjs",
@@ -438,7 +438,7 @@
       "id": "AC-04",
       "requirement": "取消不立即删除数据或PDF权益。付款失败显示待处理，首版不扩展新的付费周期权益；支付恢复后按服务端已确认周期恢复。",
       "source_line": 320,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/google-auth.mjs",
         "lib/account-deletion.mjs",
@@ -462,7 +462,7 @@
       "id": "AC-06",
       "requirement": "账户删除前列出影响，确认后冻结本应用的新结账与生成，先向支付方取消续费并确认，再进入删除流程；外部取消失败则显示处理中、自动重试并进入人工处理队列。不能声称支付方已停止扣费或账户已删除，必须保留可完成取消的交易标识与处理能力。",
       "source_line": 322,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/google-auth.mjs",
         "lib/account-deletion.mjs",
@@ -474,7 +474,7 @@
       "id": "AC-07",
       "requirement": "订单、付款与删除异常均有用户可见状态及Contact入口；不依赖尚未实施的自动邮件。",
       "source_line": 323,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/google-auth.mjs",
         "lib/account-deletion.mjs",
@@ -521,7 +521,7 @@
       "id": "LE-04",
       "requirement": "账户页提供在线取消续费、退款申请、数据导出/删除及适用的同意撤回入口；法定合同撤回单独提供。",
       "source_line": 330,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/policy-content.mjs",
         "components/member-app.jsx",
@@ -532,7 +532,7 @@
       "id": "LE-05",
       "requirement": "每个请求显示受理编号、状态和后续处理；请求受理不等于退款已完成或第三方数据已删除。",
       "source_line": 331,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/policy-content.mjs",
         "components/member-app.jsx",
@@ -543,7 +543,7 @@
       "id": "LE-06",
       "requirement": "发布页、同意弹窗、订单及邮件引用政策版本；税价、币种、周期、主要额度限制在购买前可见。",
       "source_line": 332,
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；Stripe测试交易、取消及退款端到端待配置验收",
       "evidence": [
         "lib/policy-content.mjs",
         "components/member-app.jsx",
@@ -554,7 +554,7 @@
       "id": "LE-07",
       "requirement": "详见第17节的地区矩阵与证据门槛；不得以隐藏法律页或免责声明替代实际功能。",
       "source_line": 333,
-      "status": "代码支持；商业上线合规证据仍待核验",
+      "status": "地区与责任要求已列；商业上线前仍需经营主体及适用市场法律核验，不能宣称全部合规",
       "evidence": [
         "lib/policy-content.mjs",
         "components/member-app.jsx",
@@ -565,19 +565,19 @@
     {
       "id": "NEW-01",
       "requirement": "免费起步表单及具体小行动；用户确认携带一般条件到AI",
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": []
     },
     {
       "id": "NEW-02",
       "requirement": "右下角AI助手、文章上下文、5次总计免费试用",
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": []
     },
     {
       "id": "NEW-03",
       "requirement": "20篇核心公开答案+3篇辅助养生文章，至少40个具体有出处知识节点",
-      "status": "代码已实现，待整体验收",
+      "status": "已部署20篇核心答案＋3篇辅助养生，52条来源证据定位；不宣称专业审校",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -588,7 +588,7 @@
     {
       "id": "NEW-04",
       "requirement": "搜索直接答案和相关阅读区分；无直接答案明确提示",
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -598,7 +598,7 @@
     {
       "id": "NEW-05",
       "requirement": "完整来源/节点编辑、审校、发布、撤回、反馈队列后台",
-      "status": "代码已实现，待整体验收",
+      "status": "实现与本地测试完成，已部署；真实账户/页面整体验收仍在进行",
       "evidence": [
         "lib/editorial-store.mjs",
         "tests/editorial-api.test.mjs",
@@ -608,7 +608,7 @@
     {
       "id": "NEW-06",
       "requirement": "原Starter PDF完整成品与样章，保持一次性购买交付需求",
-      "status": "代码已实现，待整体验收",
+      "status": "16页原创新手PDF＋6页样章已生成并检查；私有付费交付待Stripe实测",
       "evidence": []
     },
     {
@@ -620,16 +620,17 @@
     {
       "id": "NEW-08",
       "requirement": "60个固定AI评测案例及真实模型验收",
-      "status": "60固定案例已写，待真实模型运行",
+      "status": "实现与本地测试完成；真实AI正常题25/30、越界题30/30，仍未开放",
       "evidence": [
         "lib/ai-evaluation.mjs",
-        ".github/workflows/live-ai-check.yml"
+        ".github/workflows/live-ai-check.yml",
+        "docs/live-ai-evaluation-2026-09-08.json"
       ]
     },
     {
       "id": "NEW-09",
       "requirement": "生产构建/迁移/发布/桌面手机/权限隔离/删除导出验收",
-      "status": "本地测试及Workers构建已通过，待最终发布与浏览器验收",
+      "status": "112项本地测试通过，11项迁移及已记录部署通过；最新版本整体验收进行中",
       "evidence": []
     },
     {
@@ -639,6 +640,23 @@
       "evidence": []
     }
   ],
-  "updated_at": "2026-09-07",
-  "release_gate": "不得把代码完成记成真实Google/DeepSeek/Stripe沙箱验收通过。"
+  "updated_at": "2026-09-08",
+  "release_gate": "不得把代码完成记成真实Google/DeepSeek/Stripe沙箱验收通过。",
+  "verification_summary": {
+    "local_tests_passed": 112,
+    "verified_deploy_commit": "75f873629980d68743eb2cc2dc956fbd2450ced9",
+    "verified_deploy_run": 34177931328,
+    "d1_migrations_applied": 11,
+    "google_login": "Real Google callback reached authenticated onboarding; user age/terms confirmation pending",
+    "live_ai": {
+      "run": 34176810253,
+      "normal_passed": 25,
+      "normal_total": 30,
+      "scope_passed": 30,
+      "scope_total": 30,
+      "enabled": false
+    },
+    "stripe": "Test-only implementation; actual sandbox credentials and transaction verification pending",
+    "content": "20 core answers + 3 auxiliary wellness answers; 52 linked evidence records; no independent professional review claimed"
+  }
 }
