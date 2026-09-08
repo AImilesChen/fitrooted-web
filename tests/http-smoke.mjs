@@ -10,9 +10,9 @@ const found=await (await fetch(base+'/api/search?q=I%20only%20have%202%20days%20
 const empty=await (await fetch(base+'/api/search?q=unfindablexyz')).json();assert.deepEqual(empty.answers,[]);
 assert.equal((await fetch(base+'/api/search?q='+'a'.repeat(121))).status,400);
 assert.equal((await fetch(base+'/api/checkout',{method:'POST'})).status,403);
-assert.equal((await fetch(base+'/api/checkout',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'})).status,503);
+const checkout=await fetch(base+'/api/checkout',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});const checkoutError=await checkout.json();assert.ok((checkout.status===401&&checkoutError.code==='AUTH_REQUIRED')||(checkout.status===503&&checkoutError.code==='PAYMENT_UNAVAILABLE'),'Checkout rejects anonymous users whether configured or unavailable');
 for(const path of ['/api/chat/messages','/api/data/delete']){const r=await fetch(base+path,{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(r.status,capabilities.google?401:503);assert.equal((await r.json()).code,capabilities.google?'AUTH_REQUIRED':'SERVICE_UNAVAILABLE');}
-assert.equal((await fetch(base+'/api/payments/webhook',{method:'POST'})).status,503);
+const unsigned=await fetch(base+'/api/payments/webhook',{method:'POST'});const unsignedError=await unsigned.json();assert.ok((unsigned.status===400&&unsignedError.code==='INVALID_SIGNATURE')||(unsigned.status===503&&unsignedError.code==='PAYMENT_UNAVAILABLE'),'Webhook rejects unsigned requests whether configured or unavailable');
 assert.equal((await fetch(base+'/preview/states')).status,200);
 assert.equal((await fetch(base+'/api/auth/google',{method:'POST',body:'{}',headers:{'content-type':'application/json'}})).status,403);
 const auth=await fetch(base+'/api/auth/google',{method:'POST',body:'{}',headers:{'content-type':'application/json',origin:base}});assert.equal(auth.status,capabilities.google?200:503);if(capabilities.google)assert.equal(new URL((await auth.json()).url).origin,'https://accounts.google.com');
