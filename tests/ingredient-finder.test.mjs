@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseIngredients,findByIngredients,ingredientQuestion} from '../lib/ingredient-finder.mjs';
+import {parseIngredients,findByIngredients,findByName,ingredientQuestion} from '../lib/ingredient-finder.mjs';
 import {catalogRecipes} from '../lib/wellness-meals.mjs';
 import {recipeContext} from '../lib/recipe-context.mjs';
 test('ingredient recognition handles English and Chinese without substring false positives',()=>{
@@ -21,4 +21,14 @@ test('AI cooking context comes from catalogue, remains scoped and retains known 
  const context=recipeContext(q,[],'wellness-meal-prep');assert.ok(context.some(r=>r.id==='cucumber-vinegar-salad'));assert.ok(context.every(r=>r.steps.length>=3));
  assert.equal(recipeContext(q,[],'other').length,0);assert.equal(recipeContext('invented-recipe',[],'wellness-meal-prep').length,0);
  assert.ok(recipeContext('How many portions?',[{question:q}],'wellness-meal-prep').length>0);
+});
+
+test('dish-name search covers the catalogue without broadening a title into ingredient matches',()=>{
+ const options={cuisine:'all',maxTime:10000};
+ assert.equal(findByName(catalogRecipes,'',options).length,catalogRecipes.length);
+ assert.ok(findByName(catalogRecipes,'蒸鸡',options).some(x=>x.recipe.id==='mushroom-steamed-chicken'));
+ assert.ok(findByName(catalogRecipes,'STEAMED CHICKEN',options).some(x=>x.recipe.id==='mushroom-steamed-chicken'));
+ assert.equal(findByName(catalogRecipes,'unknown dish xyz',options).length,0);
+ assert.ok(findByName(catalogRecipes,'soup',options).every(x=>x.recipe.title.toLowerCase().includes('soup')||x.recipe.id.includes('soup')));
+ assert.equal(findByName(catalogRecipes,'steamed chicken',{...options,avoid:['chicken']}).length,0);
 });

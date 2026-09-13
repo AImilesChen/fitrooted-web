@@ -11,3 +11,5 @@
 @media(max-width:600px){.ingredient-search-row{flex-direction:column}.ingredient-pantry{grid-template-columns:1fr}.ingredient-finder{padding:20px}.meal-extras{padding:16px}}
 
 .ingredient-result .meal-card .wv-photo{height:220px}.meal-filters>label{min-width:0;flex:1 1 180px}.meal-filters select{width:100%}@media(max-width:600px){.ingredient-finder~.meal-cards{grid-template-columns:1fr}.ingredient-result .meal-card .wv-photo{height:210px}}
+
+.recipe-search-modes,.recipe-category-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px}.recipe-search-modes button,.recipe-category-buttons button{padding:12px 16px;border:1px solid #9eb9ab;background:white;color:#084f3e;cursor:pointer;font:inherit}.recipe-search-modes button[aria-pressed=true],.recipe-category-buttons button[aria-pressed=true]{background:#084f3e;color:white}.recipe-category-buttons button span{font-size:.85em}.recipe-search-modes button:focus-visible,.recipe-category-buttons button:focus-visible{outline:3px solid #b7e431;outline-offset:3px}
