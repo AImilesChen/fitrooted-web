@@ -1,0 +1,1468 @@
+[
+  {
+    "id": "garlic-spinach",
+    "title": "Garlic stir-fried spinach",
+    "chinese": "蒜蓉菠菜",
+    "category": "Vegetable sides",
+    "protein": "vegetables",
+    "time": 12,
+    "prepTime": 5,
+    "method": "Quick stir-fry",
+    "items": [
+      [
+        "spinach",
+        200.0
+      ],
+      [
+        "garlic",
+        5.0
+      ],
+      [
+        "oil",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        4.0
+      ]
+    ],
+    "steps": [
+      "Wash spinach in several changes of water, drain well and trim thick stems. Finely slice garlic.",
+      "Heat oil over medium heat in a wide pan. Add garlic and stir for 20 seconds without browning.",
+      "Add spinach in two batches, turning with tongs. Cook for 3–5 minutes until all leaves are wilted and hot; add a spoonful of water if the pan dries.",
+      "Add soy sauce, toss briefly and serve. Cook extra servings in batches so the leaves cook evenly."
+    ],
+    "visual": "A small plate of wilted dark green spinach leaves with lightly cooked sliced garlic, no rice",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "garlic-spinach"
+  },
+  {
+    "id": "hand-torn-cabbage",
+    "title": "Hand-torn cabbage",
+    "chinese": "手撕白菜",
+    "category": "Vegetable sides",
+    "protein": "vegetables",
+    "time": 15,
+    "prepTime": 5,
+    "method": "Cabbage stir-fry",
+    "items": [
+      [
+        "cabbage",
+        250.0
+      ],
+      [
+        "garlic",
+        5.0
+      ],
+      [
+        "oil",
+        6.0
+      ],
+      [
+        "vinegar",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Wash cabbage, tear leaves into bite-size pieces and slice thick white stems thinly. Slice garlic.",
+      "Warm oil in a wide pan over medium-high heat. Cook stems for 2–3 minutes with two tablespoons water.",
+      "Add garlic and leaves; stir-fry for 3–4 minutes until stems are tender and leaves wilted.",
+      "Add vinegar and soy sauce around the edge of the pan. Toss for a minute and serve hot."
+    ],
+    "visual": "Torn Chinese cabbage with pale white stems and soft pale green leaves, light glossy dressing",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "hand-torn-cabbage"
+  },
+  {
+    "id": "vinegar-potato-shreds",
+    "title": "Vinegar potato shreds",
+    "chinese": "醋溜土豆丝",
+    "category": "Vegetable sides",
+    "protein": "vegetables",
+    "time": 20,
+    "prepTime": 10,
+    "method": "Shredded potato stir-fry",
+    "items": [
+      [
+        "potato",
+        200.0
+      ],
+      [
+        "garlic",
+        5.0
+      ],
+      [
+        "oil",
+        6.0
+      ],
+      [
+        "vinegar",
+        8.0
+      ],
+      [
+        "spring-onion",
+        10.0
+      ]
+    ],
+    "steps": [
+      "Peel and weigh potato. Cut into very thin matchsticks, rinse briefly in cold water and drain thoroughly. Mince garlic and slice spring onion.",
+      "Warm oil in a wide pan over medium heat; add garlic for 20 seconds.",
+      "Add potato and stir-fry for 5–7 minutes with a splash of water as needed, until cooked through with no hard raw centre.",
+      "Stir in vinegar and spring onion, cook another minute and serve. Thin, evenly cut strips cook most reliably."
+    ],
+    "visual": "Thin pale yellow potato matchsticks with green scallion rings, no peppers or rice",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "vinegar-potato-shreds"
+  },
+  {
+    "id": "celery-tofu-stir-fry",
+    "title": "Celery and tofu stir-fry",
+    "chinese": "芹菜炒豆腐",
+    "category": "Hot dishes",
+    "protein": "tofu",
+    "time": 20,
+    "prepTime": 8,
+    "method": "Celery tofu stir-fry",
+    "items": [
+      [
+        "celery",
+        150.0
+      ],
+      [
+        "tofu",
+        180.0
+      ],
+      [
+        "garlic",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ],
+      [
+        "oil",
+        6.0
+      ]
+    ],
+    "steps": [
+      "Wash celery, pull off tough strings and slice diagonally. Prepare firm tofu following its package and weigh the steamed edible portion; pat dry and slice.",
+      "Heat oil in a non-stick pan over medium heat. Cook tofu 3 minutes on each side until lightly coloured.",
+      "Add minced garlic, celery and two tablespoons water. Cover for 3 minutes, then uncover and stir until celery is tender.",
+      "Add soy sauce and heat until tofu is steaming hot. Turn gently to keep the slices intact."
+    ],
+    "visual": "White firm tofu batons lightly golden with diagonal pale green celery slices",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "celery-tofu-stir-fry"
+  },
+  {
+    "id": "sesame-spinach-salad",
+    "title": "Sesame spinach salad",
+    "chinese": "芝麻拌菠菜",
+    "category": "Cold dishes",
+    "protein": "vegetables",
+    "time": 20,
+    "prepTime": 8,
+    "method": "Blanched vegetable salad",
+    "items": [
+      [
+        "spinach",
+        200.0
+      ],
+      [
+        "sesame",
+        5.0
+      ],
+      [
+        "vinegar",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        4.0
+      ]
+    ],
+    "steps": [
+      "Wash spinach thoroughly. Bring a saucepan of water to a boil.",
+      "Blanch spinach for 1–2 minutes until wilted, then drain and cool briefly under clean cold running water. Squeeze gently and chop.",
+      "Toast sesame in a dry pan on low heat for 1–2 minutes, shaking until fragrant; do not burn. Mix with vinegar and soy sauce.",
+      "Toss spinach with dressing and serve promptly or refrigerate. Use clean utensils separate from raw meat."
+    ],
+    "visual": "Chopped dark green cooked spinach mound sprinkled with pale toasted sesame seeds",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "sesame-spinach-salad"
+  },
+  {
+    "id": "steamed-garlic-aubergine",
+    "title": "Garlic steamed aubergine",
+    "chinese": "蒜蓉蒸茄子",
+    "category": "Vegetable sides",
+    "protein": "vegetables",
+    "time": 25,
+    "prepTime": 8,
+    "method": "Steamed aubergine",
+    "items": [
+      [
+        "aubergine",
+        250.0
+      ],
+      [
+        "garlic",
+        6.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "vinegar",
+        5.0
+      ],
+      [
+        "oil",
+        4.0
+      ]
+    ],
+    "steps": [
+      "Wash aubergine and cut lengthwise into fingers about 2 cm thick. Mince garlic.",
+      "Arrange aubergine in one layer on a heatproof plate. Steam over boiling water for 12–15 minutes until completely tender.",
+      "Warm oil in a small pan over low heat and cook garlic for 30 seconds. Add soy sauce, vinegar and a tablespoon of water; bring to a brief simmer.",
+      "Lift the plate with oven gloves and spoon over the warm dressing. Serve the aubergine itself; accompaniments are separate choices."
+    ],
+    "visual": "Tender steamed aubergine fingers with purple skin and minced garlic dressing, no rice",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "steamed-garlic-aubergine"
+  },
+  {
+    "id": "scallion-tofu",
+    "title": "Scallion tofu",
+    "chinese": "小葱拌豆腐",
+    "category": "Cold dishes",
+    "protein": "tofu",
+    "time": 15,
+    "prepTime": 7,
+    "method": "Tofu salad",
+    "items": [
+      [
+        "tofu",
+        200.0
+      ],
+      [
+        "spring-onion",
+        20.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ],
+      [
+        "sesame",
+        3.0
+      ]
+    ],
+    "steps": [
+      "Prepare tofu following package instructions, weigh the steamed portion and cut into 2 cm cubes using clean utensils.",
+      "Spread on a clean shallow plate to cool briefly. Wash spring onion thoroughly and slice finely.",
+      "Mix soy sauce with one teaspoon of drinking water. Spoon over tofu and scatter spring onion and sesame.",
+      "Serve promptly, or cover and refrigerate. Follow the tofu package storage instructions."
+    ],
+    "visual": "Plain white tofu cubes with chopped green scallion and a few sesame seeds in a shallow white plate",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "scallion-tofu"
+  },
+  {
+    "id": "stir-fried-beansprouts",
+    "title": "Garlic bean sprouts",
+    "chinese": "蒜香炒豆芽",
+    "category": "Vegetable sides",
+    "protein": "vegetables",
+    "time": 15,
+    "prepTime": 5,
+    "method": "Bean sprout stir-fry",
+    "items": [
+      [
+        "beansprouts",
+        200.0
+      ],
+      [
+        "carrot",
+        50.0
+      ],
+      [
+        "garlic",
+        5.0
+      ],
+      [
+        "oil",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Rinse bean sprouts under running water. Wash carrot and cut into fine shreds. Mince garlic.",
+      "Heat oil over medium-high heat; stir carrot and garlic for 1–2 minutes.",
+      "Add bean sprouts and stir-fry for 4–5 minutes until thoroughly hot and cooked, following any longer package instructions. Do not use raw sprouts as garnish.",
+      "Add soy sauce, toss for another minute and serve immediately."
+    ],
+    "visual": "Cooked pale bean sprouts with thin orange carrot shreds, glossy light sauce",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "side",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "stir-fried-beansprouts"
+  },
+  {
+    "id": "radish-pork-soup",
+    "title": "White radish and pork soup",
+    "chinese": "萝卜瘦肉汤",
+    "category": "Soups",
+    "protein": "pork",
+    "time": 40,
+    "prepTime": 10,
+    "method": "Radish soup",
+    "items": [
+      [
+        "radish",
+        200.0
+      ],
+      [
+        "pork",
+        120.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Peel radish and slice into 1 cm pieces. Cut lean pork into thin strips on a separate board; slice ginger.",
+      "Simmer radish and ginger in 450 ml water per serving for 20 minutes until radish is tender.",
+      "Add pork, separate the strips with a spoon and simmer for 8–10 minutes. Check pork is cooked through using the meat temperature guidance below.",
+      "Stir in soy sauce and serve hot. Add hot water if the broth reduces too far."
+    ],
+    "visual": "Clear soup with translucent white radish slices and cooked pale pork strips, ginger, no noodles",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "radish-pork-soup"
+  },
+  {
+    "id": "chicken-sweetcorn-soup",
+    "title": "Chicken and sweetcorn soup",
+    "chinese": "鸡蓉玉米羹",
+    "category": "Soups",
+    "protein": "chicken",
+    "time": 25,
+    "prepTime": 10,
+    "method": "Chicken corn soup",
+    "items": [
+      [
+        "chicken",
+        100.0
+      ],
+      [
+        "sweetcorn",
+        120.0
+      ],
+      [
+        "egg",
+        50.0
+      ],
+      [
+        "spring-onion",
+        10.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Finely chop chicken on a separate board. Drain sweetcorn and roughly crush half with a fork. Beat egg and slice washed spring onion.",
+      "Bring 350 ml water per serving to a simmer. Add chicken and corn; stir to separate the meat and simmer 8–10 minutes until chicken is safely cooked.",
+      "Pour egg slowly into the simmering soup while stirring gently. Simmer until all ribbons are fully set.",
+      "Add soy sauce and spring onion and heat through. Serve hot; the crushed corn thickens the broth without starch."
+    ],
+    "visual": "Pale golden soup with cooked shredded chicken, corn kernels and fully set egg ribbons",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "chicken-sweetcorn-soup"
+  },
+  {
+    "id": "fish-tofu-soup",
+    "title": "Fish and tofu soup",
+    "chinese": "鱼片豆腐汤",
+    "category": "Soups",
+    "protein": "fish",
+    "time": 25,
+    "prepTime": 10,
+    "method": "Fish tofu soup",
+    "items": [
+      [
+        "fish",
+        140.0
+      ],
+      [
+        "tofu",
+        120.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "spring-onion",
+        10.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Check boneless cod carefully for bones and cut into 3 cm pieces. Prepare tofu according to the package, weigh steamed portion and cube. Slice ginger and washed spring onion.",
+      "Simmer ginger in 400 ml water per serving for 5 minutes. Add tofu and bring back to a simmer.",
+      "Slide in fish and simmer gently for 6–10 minutes, until opaque and flaking and the centre reaches the safe temperature below. Avoid vigorous stirring.",
+      "Add soy sauce and spring onion and heat for another minute. Check for remaining bones when eating."
+    ],
+    "visual": "Clear ginger broth with white cooked cod chunks and tofu cubes, green scallion",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "fish-tofu-soup"
+  },
+  {
+    "id": "shrimp-tofu-pot",
+    "title": "Prawn and tofu pot",
+    "chinese": "虾仁豆腐煲",
+    "category": "Hot dishes",
+    "protein": "prawns",
+    "time": 25,
+    "prepTime": 10,
+    "method": "Gentle braise",
+    "items": [
+      [
+        "prawns",
+        120.0
+      ],
+      [
+        "tofu",
+        180.0
+      ],
+      [
+        "tomato",
+        100.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        5.0
+      ],
+      [
+        "oil",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Peel and clean prawns, weighing the raw edible portion. Prepare tofu following the package and weigh its steamed portion. Cube tofu and dice washed tomato.",
+      "Warm oil in a lidded pan; cook sliced ginger and tomato for 3–4 minutes. Add 100 ml water per serving and soy sauce.",
+      "Add tofu and simmer 5 minutes. Add prawns, turn gently and simmer until opaque and safely cooked through.",
+      "Remove from heat while a little sauce remains. Serve in a shallow bowl; do not crowd the pan for extra portions."
+    ],
+    "visual": "Pink cooked prawns and white tofu cubes in a light red tomato sauce, no rice",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "shrimp-tofu-pot"
+  },
+  {
+    "id": "scallion-beef",
+    "title": "Scallion beef stir-fry",
+    "chinese": "葱爆牛肉",
+    "category": "Hot dishes",
+    "protein": "beef",
+    "time": 25,
+    "prepTime": 12,
+    "method": "Scallion beef stir-fry",
+    "items": [
+      [
+        "beef",
+        150.0
+      ],
+      [
+        "spring-onion",
+        60.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        8.0
+      ],
+      [
+        "oil",
+        7.0
+      ]
+    ],
+    "steps": [
+      "Slice lean beef thinly across the grain on a separate board. Wash spring onions; cut white parts diagonally and greens into short lengths. Shred ginger.",
+      "Warm oil in a wide pan. Stir-fry beef in a single layer, using batches if needed, until browned.",
+      "Add ginger and spring onion whites with two tablespoons water and soy sauce. Cook until beef reaches the safe temperature below.",
+      "Add greens and stir-fry a final minute. Serve hot. Thin slicing matters more than using very high heat."
+    ],
+    "visual": "Thin cooked brown beef strips with generous long green scallion pieces",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "scallion-beef"
+  },
+  {
+    "id": "steamed-pork-patty",
+    "title": "Mushroom steamed pork patty",
+    "chinese": "蘑菇蒸肉饼",
+    "category": "Hot dishes",
+    "protein": "pork",
+    "time": 30,
+    "prepTime": 12,
+    "method": "Steamed pork patty",
+    "items": [
+      [
+        "pork",
+        150.0
+      ],
+      [
+        "mushroom",
+        60.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "oil",
+        3.0
+      ]
+    ],
+    "steps": [
+      "Finely mince lean pork with a knife or food processor, using utensils reserved for raw meat. Finely chop cleaned mushrooms and ginger.",
+      "Mix pork, mushrooms, ginger, soy sauce, oil and 25 ml water per serving until sticky. Spread in a shallow heatproof dish no thicker than 1.5 cm.",
+      "Steam covered over boiling water for 15–18 minutes. Check the centre reaches the safe temperature below; steam longer if required.",
+      "Lift the plate with oven gloves. Cut into wedges and serve with its juices. Use separate shallow dishes for extra servings."
+    ],
+    "visual": "Thin round steamed minced pork patty with mushroom flecks, cut into wedges, light juices",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "steamed-pork-patty"
+  },
+  {
+    "id": "chicken-potato-braise",
+    "title": "Chicken and potato braise",
+    "chinese": "土豆炖鸡",
+    "category": "Hot dishes",
+    "protein": "chicken",
+    "time": 40,
+    "prepTime": 12,
+    "method": "Chicken potato braise",
+    "items": [
+      [
+        "chicken",
+        150.0
+      ],
+      [
+        "potato",
+        150.0
+      ],
+      [
+        "carrot",
+        80.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        8.0
+      ],
+      [
+        "oil",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Peel and weigh potato; cut potato and carrot into 1.5 cm cubes. Cut chicken into 2 cm pieces on a separate board and slice ginger.",
+      "Warm oil in a lidded pan and cook chicken for 3 minutes, turning. Add ginger, vegetables, soy sauce and 200 ml water per serving.",
+      "Cover and simmer gently 18–22 minutes until potato is tender and chicken safely cooked; stir occasionally and add water if needed.",
+      "Uncover and simmer briefly to reduce the sauce. Serve the chicken and vegetables without adding a separate grain to the recipe."
+    ],
+    "visual": "Chicken chunks with tender potato cubes and carrot in a light brown braising sauce",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "chicken-potato-braise"
+  },
+  {
+    "id": "pork-egg-stir-fry",
+    "title": "Pork, egg and cucumber stir-fry",
+    "chinese": "黄瓜鸡蛋炒肉片",
+    "category": "Hot dishes",
+    "protein": "pork",
+    "time": 25,
+    "prepTime": 10,
+    "method": "Mixed pork stir-fry",
+    "items": [
+      [
+        "pork",
+        100.0
+      ],
+      [
+        "egg",
+        100.0
+      ],
+      [
+        "cucumber",
+        120.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "oil",
+        7.0
+      ]
+    ],
+    "steps": [
+      "Slice pork thinly on a separate board. Wash cucumber and slice into thin half-moons. Beat eggs and shred ginger.",
+      "Use half the oil over medium heat to scramble eggs until fully set; transfer to a clean plate.",
+      "Use remaining oil to stir-fry pork and ginger. Add two tablespoons water and cook until pork is safely cooked through.",
+      "Add cucumber, soy sauce and cooked eggs. Toss for 2–3 minutes until hot and cucumber is lightly tender."
+    ],
+    "visual": "Cooked pork slices, yellow scrambled egg and green cucumber half-moons mixed on one plate",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "pork-egg-stir-fry"
+  },
+  {
+    "id": "pork-cabbage-dumplings",
+    "title": "Pork and cabbage dumplings",
+    "chinese": "白菜猪肉水饺",
+    "category": "Rice & noodles",
+    "protein": "pork",
+    "time": 65,
+    "prepTime": 40,
+    "method": "Boiled dumplings",
+    "items": [
+      [
+        "flour",
+        100.0
+      ],
+      [
+        "pork",
+        100.0
+      ],
+      [
+        "cabbage",
+        100.0
+      ],
+      [
+        "ginger",
+        4.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "oil",
+        3.0
+      ]
+    ],
+    "steps": [
+      "Mix flour with 50 ml water per serving; knead to a smooth firm dough and cover for 20 minutes. Finely chop cabbage and squeeze out excess water. Mince pork separately.",
+      "Mix pork, cabbage, minced ginger, soy sauce and oil. Divide dough into ten pieces per serving; roll into thin circles with slightly thicker centres.",
+      "Put a small spoonful of filling in each wrapper. Fold into a half-moon and pinch the edges completely shut, keeping filling off the seam.",
+      "Lower dumplings into gently boiling water. Cook about 8–10 minutes after the water returns to a boil; check a dumpling centre reaches the safe meat temperature, not just that it floats. Lift out with a slotted spoon."
+    ],
+    "visual": "Ten boiled pale half-moon dumplings with pleated sealed edges, no dipping sauce or garnish",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "pork-cabbage-dumplings"
+  },
+  {
+    "id": "pork-spinach-wontons",
+    "title": "Pork and spinach wonton soup",
+    "chinese": "菠菜猪肉馄饨",
+    "category": "Breakfast",
+    "protein": "pork",
+    "time": 60,
+    "prepTime": 35,
+    "method": "Wonton soup",
+    "items": [
+      [
+        "flour",
+        80.0
+      ],
+      [
+        "pork",
+        80.0
+      ],
+      [
+        "spinach",
+        80.0
+      ],
+      [
+        "ginger",
+        4.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "spring-onion",
+        10.0
+      ]
+    ],
+    "steps": [
+      "Mix flour with 40 ml water per serving, knead smooth, cover and rest 20 minutes. Blanch washed spinach, drain, squeeze and finely chop; mince pork separately.",
+      "Combine pork, spinach, minced ginger and half the soy sauce. Roll dough very thin and cut into eight squares per serving; put a small spoonful of filling in each.",
+      "Fold each square diagonally and seal the edges with a little water; bring the two corners together and pinch. Simmer wontons in a generous pan of water about 8–10 minutes, checking safe meat temperature in the centre.",
+      "In a separate bowl mix 300 ml hot drinking water per serving with remaining soy sauce and washed sliced spring onion. Add cooked wontons with a slotted spoon and serve."
+    ],
+    "visual": "Light clear soup holding soft folded white wontons and scallion, no extra noodles",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "breakfast",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "pork-spinach-wontons"
+  },
+  {
+    "id": "scallion-flatbread",
+    "title": "Layered scallion flatbread",
+    "chinese": "葱油饼",
+    "category": "Breakfast",
+    "protein": "vegetables",
+    "time": 45,
+    "prepTime": 30,
+    "method": "Layered flatbread",
+    "items": [
+      [
+        "flour",
+        100.0
+      ],
+      [
+        "spring-onion",
+        25.0
+      ],
+      [
+        "oil",
+        8.0
+      ]
+    ],
+    "steps": [
+      "Stir 60 ml hot water per serving into flour with a spoon, cool enough to handle and knead. Cover and rest 20 minutes. Finely slice washed spring onion.",
+      "Roll dough thinly, brush with half the oil and scatter scallion. Roll into a log, coil into a spiral and flatten gently into a round about 5 mm thick.",
+      "Heat remaining oil in a non-stick pan over medium-low heat. Cook the round for 4–5 minutes on each side, lowering heat if it browns quickly.",
+      "Cut a wedge to check there is no wet raw dough in the middle. Cook longer if needed; slice into wedges and serve."
+    ],
+    "visual": "Golden layered Chinese scallion flatbread cut into wedges with flaky layers and green flecks",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "breakfast",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "scallion-flatbread"
+  },
+  {
+    "id": "potato-egg-pancakes",
+    "title": "Potato and egg pancakes",
+    "chinese": "土豆鸡蛋饼",
+    "category": "Breakfast",
+    "protein": "egg",
+    "time": 25,
+    "prepTime": 10,
+    "method": "Potato pancakes",
+    "items": [
+      [
+        "potato",
+        180.0
+      ],
+      [
+        "egg",
+        100.0
+      ],
+      [
+        "flour",
+        20.0
+      ],
+      [
+        "spring-onion",
+        15.0
+      ],
+      [
+        "oil",
+        6.0
+      ]
+    ],
+    "steps": [
+      "Peel and weigh potato, grate finely and squeeze out excess liquid. Slice washed spring onion.",
+      "Beat eggs and mix with potato, flour and spring onion. Divide into four small portions per serving.",
+      "Heat oil over medium-low heat. Flatten each portion thinly in the pan and cook 4–5 minutes per side.",
+      "Check the centres contain no raw egg or hard potato. Cook longer on lower heat if needed and serve hot."
+    ],
+    "visual": "Four thin golden potato pancakes with fine potato strands and scallion flecks",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "breakfast",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "potato-egg-pancakes"
+  },
+  {
+    "id": "scallion-oil-noodles",
+    "title": "Scallion oil noodles",
+    "chinese": "葱油拌面",
+    "category": "Rice & noodles",
+    "protein": "egg",
+    "time": 20,
+    "prepTime": 5,
+    "method": "Tossed noodles",
+    "items": [
+      [
+        "noodles",
+        80.0
+      ],
+      [
+        "spring-onion",
+        40.0
+      ],
+      [
+        "soy-sauce",
+        8.0
+      ],
+      [
+        "oil",
+        8.0
+      ]
+    ],
+    "steps": [
+      "Wash spring onions and cut into 5 cm lengths, separating white and green parts. Bring a pan of water to a boil.",
+      "Warm oil gently; cook spring onion whites over low heat for 3 minutes, then add greens and cook another 2–3 minutes until fragrant without burning.",
+      "Cook noodles following their package and drain, reserving two tablespoons cooking water per serving.",
+      "Toss noodles with scallion oil, soy sauce and reserved water until lightly coated. Serve immediately."
+    ],
+    "visual": "Plain thin egg noodles tossed in light soy sauce with long cooked green scallion strands",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "scallion-oil-noodles"
+  },
+  {
+    "id": "tomato-egg-noodle-soup",
+    "title": "Tomato and egg noodle soup",
+    "chinese": "番茄鸡蛋面",
+    "category": "Breakfast",
+    "protein": "egg",
+    "time": 20,
+    "prepTime": 5,
+    "method": "Tomato soup noodles",
+    "items": [
+      [
+        "noodles",
+        60.0
+      ],
+      [
+        "tomato",
+        180.0
+      ],
+      [
+        "egg",
+        100.0
+      ],
+      [
+        "oil",
+        4.0
+      ],
+      [
+        "soy-sauce",
+        4.0
+      ]
+    ],
+    "steps": [
+      "Wash and dice tomato and beat eggs. Heat oil in a saucepan over medium heat.",
+      "Cook tomato 4–5 minutes until softened. Add 450 ml water per serving and bring to a boil.",
+      "Add noodles and follow their package cooking time. Slowly pour in beaten egg while stirring gently.",
+      "Simmer until all egg is fully set. Add soy sauce, adjust with hot water if needed and serve."
+    ],
+    "visual": "Red tomato broth with egg noodles, chunky tomatoes and cooked yellow egg ribbons",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "breakfast",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "tomato-egg-noodle-soup"
+  },
+  {
+    "id": "radish-egg-pancakes",
+    "title": "White radish pancakes",
+    "chinese": "萝卜丝饼",
+    "category": "Breakfast",
+    "protein": "egg",
+    "time": 30,
+    "prepTime": 12,
+    "method": "Radish pancakes",
+    "items": [
+      [
+        "radish",
+        180.0
+      ],
+      [
+        "flour",
+        60.0
+      ],
+      [
+        "egg",
+        50.0
+      ],
+      [
+        "spring-onion",
+        15.0
+      ],
+      [
+        "oil",
+        6.0
+      ]
+    ],
+    "steps": [
+      "Peel and grate white radish. Squeeze firmly in a clean cloth to remove excess water. Slice washed spring onion.",
+      "Mix radish with flour, beaten egg and spring onion. Add a teaspoon of water only if the mixture will not hold together.",
+      "Warm oil over medium-low heat and spoon four thin pancakes per serving into the pan. Cook about 5 minutes per side.",
+      "Check radish is tender and the middle is fully cooked with no wet egg or dough. Serve hot."
+    ],
+    "visual": "Four golden Chinese radish pancakes with visible white radish shreds and green scallion",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "breakfast",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "radish-egg-pancakes"
+  },
+  {
+    "id": "mung-bean-soup",
+    "title": "Mung bean sweet soup",
+    "chinese": "绿豆汤",
+    "category": "Desserts & snacks",
+    "protein": "vegetables",
+    "time": 65,
+    "prepTime": 5,
+    "method": "Bean sweet soup",
+    "items": [
+      [
+        "mung-beans",
+        50.0
+      ],
+      [
+        "sugar",
+        8.0
+      ]
+    ],
+    "steps": [
+      "Sort dried whole mung beans, discard damaged beans and rinse thoroughly. Use mung beans, not kidney beans.",
+      "Bring beans and 600 ml water per serving to a rolling boil. Boil for 10 minutes, then lower to a steady simmer.",
+      "Cook another 35–50 minutes until beans split and are completely soft, following any longer package time. Add hot water as needed.",
+      "Stir in sugar until dissolved. Serve warm or cool promptly and refrigerate; this is a sweet food, not a treatment."
+    ],
+    "visual": "Green mung bean dessert soup with soft split whole green beans in a light greenish broth",
+    "seasons": [
+      "summer"
+    ],
+    "kind": "dessert",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "mung-bean-soup"
+  },
+  {
+    "id": "ginger-sweet-potato-soup",
+    "title": "Ginger sweet potato soup",
+    "chinese": "姜汁红薯糖水",
+    "category": "Desserts & snacks",
+    "protein": "vegetables",
+    "time": 30,
+    "prepTime": 8,
+    "method": "Sweet potato dessert soup",
+    "items": [
+      [
+        "sweet-potato",
+        180.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "sugar",
+        6.0
+      ]
+    ],
+    "steps": [
+      "Peel sweet potato, weigh the flesh and cut into 2 cm cubes. Peel and slice ginger.",
+      "Bring 350 ml water per serving and ginger to a boil. Add sweet potato and lower to a simmer.",
+      "Simmer 15–20 minutes until a fork passes easily through the cubes. Add hot water if needed.",
+      "Dissolve sugar in the broth and serve warm. Allow it to cool a little before eating."
+    ],
+    "visual": "Orange sweet potato chunks and a few thin ginger slices in clear pale golden sweet broth",
+    "seasons": [
+      "autumn",
+      "winter"
+    ],
+    "kind": "dessert",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "ginger-sweet-potato-soup"
+  },
+  {
+    "id": "pumpkin-milk-soup",
+    "title": "Pumpkin milk dessert",
+    "chinese": "南瓜牛奶羹",
+    "category": "Desserts & snacks",
+    "protein": "vegetables",
+    "time": 30,
+    "prepTime": 8,
+    "method": "Smooth pumpkin dessert",
+    "items": [
+      [
+        "pumpkin",
+        180.0
+      ],
+      [
+        "milk",
+        150.0
+      ],
+      [
+        "sugar",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Peel and deseed pumpkin and weigh flesh; cut into small cubes.",
+      "Steam pumpkin 12–18 minutes until very soft, then mash finely with a fork.",
+      "Put mash, milk and sugar in a saucepan over low heat. Stir for 3–5 minutes until hot; do not leave unattended.",
+      "For a smoother texture press through a sieve. Serve warm in a small bowl; this is an optional sweet course."
+    ],
+    "visual": "Smooth pale orange pumpkin milk dessert in a small white bowl, no toppings",
+    "seasons": [
+      "autumn"
+    ],
+    "kind": "dessert",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "pumpkin-milk-soup"
+  },
+  {
+    "id": "sesame-sweet-potato-cakes",
+    "title": "Sesame sweet potato cakes",
+    "chinese": "芝麻红薯饼",
+    "category": "Desserts & snacks",
+    "protein": "vegetables",
+    "time": 40,
+    "prepTime": 20,
+    "method": "Sweet potato pan cakes",
+    "items": [
+      [
+        "sweet-potato",
+        180.0
+      ],
+      [
+        "flour",
+        40.0
+      ],
+      [
+        "sesame",
+        6.0
+      ],
+      [
+        "oil",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Peel sweet potato, weigh flesh, cut into cubes and steam until soft, about 15 minutes. Mash and cool until safe to handle.",
+      "Mix with flour to make a soft dough. Divide into four flat discs per serving, about 1 cm thick.",
+      "Press sesame onto both sides. Heat oil on low to medium-low and cook cakes 4–5 minutes each side.",
+      "Check the inside is cooked with no raw flour paste. Let cool slightly before eating; the sweet potato provides sweetness without added sugar."
+    ],
+    "visual": "Four orange-golden sweet potato cakes with sesame seeds, no syrup",
+    "seasons": [
+      "autumn",
+      "winter"
+    ],
+    "kind": "dessert",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "sesame-sweet-potato-cakes"
+  },
+  {
+    "id": "radish-beef-pot",
+    "title": "White radish and beef pot",
+    "chinese": "萝卜牛肉煲",
+    "category": "Hot dishes",
+    "protein": "beef",
+    "time": 40,
+    "prepTime": 10,
+    "method": "Radish beef simmer",
+    "items": [
+      [
+        "radish",
+        200.0
+      ],
+      [
+        "beef",
+        140.0
+      ],
+      [
+        "ginger",
+        5.0
+      ],
+      [
+        "soy-sauce",
+        8.0
+      ],
+      [
+        "oil",
+        5.0
+      ]
+    ],
+    "steps": [
+      "Peel and slice radish into 1 cm chunks. Slice lean rump beef thinly across the grain on a separate board; shred ginger.",
+      "Warm oil, cook ginger briefly and add radish, soy sauce and 250 ml water per serving. Cover and simmer 20 minutes until tender.",
+      "Add beef strips to the bubbling broth, separate and simmer until safely cooked through, about 5–8 minutes depending on thickness.",
+      "Remove the lid and reduce briefly if desired. This version uses quick-cooking lean slices, not a long-braised tough beef cut."
+    ],
+    "visual": "Tender white radish chunks and thin brown beef slices in a light brown broth",
+    "seasons": [
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "radish-beef-pot"
+  },
+  {
+    "id": "egg-stuffed-aubergine",
+    "title": "Pork-stuffed aubergine",
+    "chinese": "茄子酿肉",
+    "category": "Hot dishes",
+    "protein": "pork",
+    "time": 40,
+    "prepTime": 18,
+    "method": "Stuffed aubergine",
+    "items": [
+      [
+        "aubergine",
+        200.0
+      ],
+      [
+        "pork",
+        120.0
+      ],
+      [
+        "ginger",
+        4.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "oil",
+        6.0
+      ]
+    ],
+    "steps": [
+      "Wash aubergine and cut 2 cm thick rounds. Scoop a shallow hollow in each round without cutting through the base. Mince pork and ginger on a separate board.",
+      "Mix pork, ginger and half the soy sauce. Press a thin layer of filling into each hollow, no thicker than 1 cm.",
+      "Warm oil in a lidded pan and place aubergine skin-side down with filling facing up. Add 100 ml water per serving and remaining soy sauce.",
+      "Cover and simmer 15–20 minutes until aubergine is tender and the thickest meat filling reaches the safe temperature below. Add water if the pan dries."
+    ],
+    "visual": "Round purple-skinned aubergine pockets stuffed with cooked minced pork in light sauce",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "egg-stuffed-aubergine"
+  },
+  {
+    "id": "sesame-cucumber-noodles",
+    "title": "Cucumber sesame noodles",
+    "chinese": "黄瓜芝麻拌面",
+    "category": "Rice & noodles",
+    "protein": "egg",
+    "time": 25,
+    "prepTime": 10,
+    "method": "Cool tossed noodles",
+    "items": [
+      [
+        "noodles",
+        80.0
+      ],
+      [
+        "cucumber",
+        120.0
+      ],
+      [
+        "sesame",
+        10.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ],
+      [
+        "vinegar",
+        6.0
+      ],
+      [
+        "oil",
+        3.0
+      ]
+    ],
+    "steps": [
+      "Wash cucumber and cut into fine matchsticks using a clean board. Toast sesame gently in a dry pan, cool and crush with a mortar.",
+      "Cook noodles following the package, then drain and rinse briefly with clean cold running water. Drain thoroughly.",
+      "Mix crushed sesame, soy sauce, vinegar, oil and one tablespoon drinking water per serving. Toss with noodles and cucumber.",
+      "Serve immediately or refrigerate promptly. Keep this ready-to-eat dish away from raw meat utensils."
+    ],
+    "visual": "Cool pale egg noodles with green cucumber matchsticks and crushed sesame, no peanuts",
+    "seasons": [
+      "summer"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "sesame-cucumber-noodles"
+  },
+  {
+    "id": "steamed-radish-meatballs",
+    "title": "Radish and pork meatballs",
+    "chinese": "萝卜蒸肉丸",
+    "category": "Hot dishes",
+    "protein": "pork",
+    "time": 35,
+    "prepTime": 15,
+    "method": "Steamed meatballs",
+    "items": [
+      [
+        "radish",
+        100.0
+      ],
+      [
+        "pork",
+        140.0
+      ],
+      [
+        "flour",
+        10.0
+      ],
+      [
+        "ginger",
+        4.0
+      ],
+      [
+        "soy-sauce",
+        6.0
+      ]
+    ],
+    "steps": [
+      "Peel and finely grate radish, squeeze out excess water. Mince pork and ginger with separate raw-meat utensils.",
+      "Mix pork, radish, flour, ginger and soy sauce. Shape into six small balls per serving, each about 3 cm across.",
+      "Place apart on a shallow heatproof plate and steam covered for 15–20 minutes. Check the centre of the largest ball reaches the safe meat temperature below.",
+      "Lift with oven gloves and serve with the plate juices. Keep ball size the same for extra servings and use multiple plates."
+    ],
+    "visual": "Six small pale steamed pork and radish meatballs in a shallow white plate with light juices",
+    "seasons": [
+      "autumn",
+      "winter"
+    ],
+    "kind": "main",
+    "cuisine": "chinese",
+    "version": "2026-09-13.4",
+    "image": "steamed-radish-meatballs"
+  }
+]

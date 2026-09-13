@@ -1,0 +1,320 @@
+[
+  {
+    "id": "garlic-spinach",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: A small plate of wilted dark green spinach leaves with lightly cooked sliced garlic, no rice. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/garlic-spinach.webp"
+  },
+  {
+    "id": "hand-torn-cabbage",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Torn Chinese cabbage with pale white stems and soft pale green leaves, light glossy dressing. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/hand-torn-cabbage.webp"
+  },
+  {
+    "id": "vinegar-potato-shreds",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Thin pale yellow potato matchsticks with green scallion rings, no peppers or rice. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/vinegar-potato-shreds.webp"
+  },
+  {
+    "id": "celery-tofu-stir-fry",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: White firm tofu batons lightly golden with diagonal pale green celery slices. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/celery-tofu-stir-fry.webp"
+  },
+  {
+    "id": "sesame-spinach-salad",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Chopped dark green cooked spinach mound sprinkled with pale toasted sesame seeds. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/sesame-spinach-salad.webp"
+  },
+  {
+    "id": "steamed-garlic-aubergine",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Tender steamed aubergine fingers with purple skin and minced garlic dressing, no rice. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/steamed-garlic-aubergine.webp"
+  },
+  {
+    "id": "scallion-tofu",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Plain white tofu cubes with chopped green scallion and a few sesame seeds in a shallow white plate. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/scallion-tofu.webp"
+  },
+  {
+    "id": "stir-fried-beansprouts",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Cooked pale bean sprouts with thin orange carrot shreds, glossy light sauce. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/stir-fried-beansprouts.webp"
+  },
+  {
+    "id": "radish-pork-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Clear soup with translucent white radish slices and cooked pale pork strips, ginger, no noodles. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/radish-pork-soup.webp"
+  },
+  {
+    "id": "chicken-sweetcorn-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Pale golden soup with cooked shredded chicken, corn kernels and fully set egg ribbons. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/chicken-sweetcorn-soup.webp"
+  },
+  {
+    "id": "fish-tofu-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Clear ginger broth with white cooked cod chunks and tofu cubes, green scallion. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/fish-tofu-soup.webp"
+  },
+  {
+    "id": "shrimp-tofu-pot",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Pink cooked prawns and white tofu cubes in a light red tomato sauce, no rice. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/shrimp-tofu-pot.webp"
+  },
+  {
+    "id": "scallion-beef",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Thin cooked brown beef strips with generous long green scallion pieces. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/scallion-beef.webp"
+  },
+  {
+    "id": "steamed-pork-patty",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Thin round steamed minced pork patty with mushroom flecks, cut into wedges, light juices. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/steamed-pork-patty.webp"
+  },
+  {
+    "id": "chicken-potato-braise",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Chicken chunks with tender potato cubes and carrot in a light brown braising sauce. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/chicken-potato-braise.webp"
+  },
+  {
+    "id": "pork-egg-stir-fry",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Cooked pork slices, yellow scrambled egg and green cucumber half-moons mixed on one plate. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/pork-egg-stir-fry.webp"
+  },
+  {
+    "id": "pork-cabbage-dumplings",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Ten boiled pale half-moon dumplings with pleated sealed edges, no dipping sauce or garnish. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/pork-cabbage-dumplings.webp"
+  },
+  {
+    "id": "pork-spinach-wontons",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Light clear soup holding soft folded white wontons and scallion, no extra noodles. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/pork-spinach-wontons.webp"
+  },
+  {
+    "id": "scallion-flatbread",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Golden layered Chinese scallion flatbread cut into wedges with flaky layers and green flecks. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/scallion-flatbread.webp"
+  },
+  {
+    "id": "potato-egg-pancakes",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Four thin golden potato pancakes with fine potato strands and scallion flecks. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/potato-egg-pancakes.webp"
+  },
+  {
+    "id": "scallion-oil-noodles",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Plain thin egg noodles tossed in light soy sauce with long cooked green scallion strands. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/scallion-oil-noodles.webp"
+  },
+  {
+    "id": "tomato-egg-noodle-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Red tomato broth with egg noodles, chunky tomatoes and cooked yellow egg ribbons. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tomato-egg-noodle-soup.webp"
+  },
+  {
+    "id": "radish-egg-pancakes",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Four golden Chinese radish pancakes with visible white radish shreds and green scallion. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/radish-egg-pancakes.webp"
+  },
+  {
+    "id": "mung-bean-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Green mung bean dessert soup with soft split whole green beans in a light greenish broth. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/mung-bean-soup.webp"
+  },
+  {
+    "id": "ginger-sweet-potato-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Orange sweet potato chunks and a few thin ginger slices in clear pale golden sweet broth. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/ginger-sweet-potato-soup.webp"
+  },
+  {
+    "id": "pumpkin-milk-soup",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Smooth pale orange pumpkin milk dessert in a small white bowl, no toppings. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/pumpkin-milk-soup.webp"
+  },
+  {
+    "id": "sesame-sweet-potato-cakes",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Four orange-golden sweet potato cakes with sesame seeds, no syrup. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/sesame-sweet-potato-cakes.webp"
+  },
+  {
+    "id": "radish-beef-pot",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Tender white radish chunks and thin brown beef slices in a light brown broth. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/radish-beef-pot.webp"
+  },
+  {
+    "id": "egg-stuffed-aubergine",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Round purple-skinned aubergine pockets stuffed with cooked minced pork in light sauce. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/egg-stuffed-aubergine.webp"
+  },
+  {
+    "id": "sesame-cucumber-noodles",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Cool pale egg noodles with green cucumber matchsticks and crushed sesame, no peanuts. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/sesame-cucumber-noodles.webp"
+  },
+  {
+    "id": "steamed-radish-meatballs",
+    "prompt": "Use case: photorealistic-natural. FitRooted recipe card image, realistic editorial food photography, landscape 3:2. Subject: Six small pale steamed pork and radish meatballs in a shallow white plate with light juices. One dish only, white ceramic tableware, pale stone tabletop, small forest green linen at edge, natural window light, entire plate visible with margin. No rice or additional side dishes unless explicitly part of the described dish. No text, watermark, hands, utensils or extra garnishes. Ingredients must match the subject exactly.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/steamed-radish-meatballs.webp"
+  },
+  {
+    "id": "tofu-rice-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Golden tofu cubes mixed with broccoli florets and carrot slices on a plate, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tofu-rice-dish.webp"
+  },
+  {
+    "id": "tomato-egg-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Yellow fully cooked scrambled eggs mixed with juicy red tomato wedges, no spinach or rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tomato-egg-dish.webp"
+  },
+  {
+    "id": "cabbage-tofu-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Clear soup with Chinese cabbage, sliced white mushrooms and white tofu cubes, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/cabbage-tofu-dish.webp"
+  },
+  {
+    "id": "mushroom-steamed-chicken-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Steamed chicken strips mixed with sliced white mushrooms and fine ginger in a shallow white dish, light juices, no cabbage or rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/mushroom-steamed-chicken-dish.webp"
+  },
+  {
+    "id": "ginger-steamed-fish-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: White cooked cod fillet with ginger slivers and green scallion in light soy juices, no broccoli or rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/ginger-steamed-fish-dish.webp"
+  },
+  {
+    "id": "broccoli-beef-rice-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Thin brown beef slices stir-fried with green broccoli florets and light soy glaze, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/broccoli-beef-rice-dish.webp"
+  },
+  {
+    "id": "aubergine-tofu-rice-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Tender purple aubergine fingers and white tofu cubes in a light brown braising sauce, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/aubergine-tofu-rice-dish.webp"
+  },
+  {
+    "id": "tomato-potato-beef-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Thin cooked beef strips with potato cubes in red tomato sauce, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tomato-potato-beef-dish.webp"
+  },
+  {
+    "id": "pumpkin-rice-breakfast-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Golden pumpkin rice porridge with orange pumpkin cubes in a white bowl, no eggs. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/pumpkin-rice-breakfast-dish.webp"
+  },
+  {
+    "id": "spring-onion-egg-pancake-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Thin golden egg pancakes with green scallion flecks cut into wedges, no cucumber. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/spring-onion-egg-pancake-dish.webp"
+  },
+  {
+    "id": "spinach-omelette-rice-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: A folded yellow omelette with cooked dark green spinach filling, no rice or tomatoes. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/spinach-omelette-rice-dish.webp"
+  },
+  {
+    "id": "broccoli-frittata-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Golden baked broccoli frittata cut into wedges, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/broccoli-frittata-dish.webp"
+  },
+  {
+    "id": "roasted-tofu-tray-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Golden roasted tofu cubes, broccoli and carrot batons on white plate, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/roasted-tofu-tray-dish.webp"
+  },
+  {
+    "id": "stuffed-mushrooms-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Large baked white mushroom caps filled with white tofu and green spinach, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/stuffed-mushrooms-dish.webp"
+  },
+  {
+    "id": "tomato-baked-eggs-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Fully cooked whole eggs nestled in red tomato sauce with spinach in a small pan, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tomato-baked-eggs-dish.webp"
+  },
+  {
+    "id": "carrot-tofu-soup-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: Smooth orange carrot soup with a few white tofu cubes, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/carrot-tofu-soup-dish.webp"
+  },
+  {
+    "id": "steamed-tofu-mushrooms-dish",
+    "prompt": "Use case: photorealistic-natural. Create a NEW standalone dish image replacing an old bundled meal illustration. Landscape 3:2 editorial food photograph for FitRooted. Subject: White tofu slices topped with white mushrooms and fine carrot shreds, no rice. Single white ceramic dish centered with margins on pale stone, forest green linen at edge, soft natural window light. Only listed dish ingredients visible; NO separate accompaniments, NO rice unless explicitly requested, no garnish not listed. No text, watermark, hands, utensils. Accurate home cooking.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/steamed-tofu-mushrooms-dish.webp"
+  },
+  {
+    "id": "steamed-egg-breakfast-dish",
+    "prompt": "Edit: remove all green garnish and make smooth plain yellow egg custard.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/steamed-egg-breakfast-dish.webp"
+  },
+  {
+    "id": "tofu-breakfast-scramble-dish",
+    "prompt": "New standalone recipe image. Editorial natural food photography, landscape 3:2. Crumbled tofu scrambled with red tomato chunks and wilted green spinach. One white ceramic dish, pale stone table, forest green cloth at edge. No separate rice or bread, no accompaniments, no garnish, no text or watermark. Show only the described dish with an even margin around the plate. Soft daylight.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tofu-breakfast-scramble-dish.webp"
+  },
+  {
+    "id": "tofu-oat-patties-dish",
+    "prompt": "New standalone recipe image. Editorial natural food photography, landscape 3:2. Four golden tofu oat patties with fine orange carrot flecks. One white ceramic dish, pale stone table, forest green cloth at edge. No separate rice or bread, no accompaniments, no garnish, no text or watermark. Show only the described dish with an even margin around the plate. Soft daylight.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/tofu-oat-patties-dish.webp"
+  },
+  {
+    "id": "pea-soup-oatcakes-dish",
+    "prompt": "New standalone recipe image. Editorial natural food photography, landscape 3:2. Smooth bright green pea and tofu soup in a white bowl. One white ceramic dish, pale stone table, forest green cloth at edge. No separate rice or bread, no accompaniments, no garnish, no text or watermark. Show only the described dish with an even margin around the plate. Soft daylight.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/pea-soup-oatcakes-dish.webp"
+  },
+  {
+    "id": "spinach-rice-cakes-dish",
+    "prompt": "New standalone recipe image. Editorial natural food photography, landscape 3:2. Small golden pan-fried rice cakes with visible rice grains and green spinach flecks. One white ceramic dish, pale stone table, forest green cloth at edge. No separate rice or bread, no accompaniments, no garnish, no text or watermark. Show only the described dish with an even margin around the plate. Soft daylight.",
+    "tool": "built-in image_gen",
+    "file": "public/images/wellness/spinach-rice-cakes-dish.webp"
+  }
+]

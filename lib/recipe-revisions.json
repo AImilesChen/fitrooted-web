@@ -1,0 +1,320 @@
+{
+  "tofu-rice": {
+    "title": "Tofu and vegetable stir-fry",
+    "chinese": "杂蔬炒豆腐",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Prepare tofu according to its package and weigh its steamed edible portion; cut into cubes. Wash broccoli and carrot and slice evenly.",
+      "Steam the vegetables for 5–8 minutes until tender. Drain thoroughly.",
+      "Warm the measured oil in a wide pan over medium heat, add tofu and vegetables and turn gently for 3–5 minutes until steaming hot.",
+      "Serve the stir-fry itself. Any rice or other accompaniment is a separate menu choice."
+    ],
+    "visual": "Golden tofu cubes mixed with broccoli florets and carrot slices on a plate, no rice"
+  },
+  "tomato-egg": {
+    "title": "Tomato scrambled eggs",
+    "chinese": "番茄炒蛋",
+    "remove": [
+      "rice",
+      "spinach"
+    ],
+    "steps": [
+      "Wash tomatoes and cut into small wedges. Beat eggs in a bowl.",
+      "Warm half the oil over medium heat. Scramble eggs until fully set and transfer to a clean plate.",
+      "Add remaining oil and tomatoes; cook for 4–5 minutes until softened and juicy, adding a tablespoon of water if needed.",
+      "Return eggs to the pan, fold gently into the tomato and heat through for a minute. Serve hot."
+    ],
+    "visual": "Yellow fully cooked scrambled eggs mixed with juicy red tomato wedges, no spinach or rice"
+  },
+  "cabbage-tofu": {
+    "title": "Cabbage and tofu soup",
+    "chinese": "白菜豆腐汤",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Wash cabbage and clean mushrooms; slice evenly. Prepare tofu according to its package and weigh steamed portion.",
+      "Warm oil in a saucepan and stir cabbage and mushrooms for 2 minutes. Add 350 ml water per serving.",
+      "Simmer for 8–12 minutes until vegetables are tender. Add cubed tofu and simmer another 5 minutes until steaming hot.",
+      "Serve soup with its broth. Add hot water if needed; rice is not part of this recipe."
+    ],
+    "visual": "Clear soup with Chinese cabbage, sliced white mushrooms and white tofu cubes, no rice"
+  },
+  "mushroom-steamed-chicken": {
+    "title": "Mushroom steamed chicken",
+    "chinese": "蘑菇蒸鸡",
+    "remove": [
+      "rice",
+      "cabbage"
+    ],
+    "steps": [
+      "Clean and slice mushrooms. Peel and shred ginger. Cut chicken into thin strips on a separate board.",
+      "Toss chicken with ginger, soy sauce and oil in a shallow heatproof dish. Arrange mushrooms among chicken in a thin even layer.",
+      "Steam covered over boiling water for 15–20 minutes. Check the thickest chicken pieces reach 70°C for 2 minutes with a clean thermometer; steam longer if needed.",
+      "Lift the plate with oven gloves and serve chicken and mushrooms with their cooked juices. Use separate shallow dishes for extra servings."
+    ],
+    "visual": "Steamed chicken strips mixed with sliced white mushrooms and fine ginger in a shallow white dish, light juices, no cabbage or rice"
+  },
+  "ginger-steamed-fish": {
+    "title": "Ginger and scallion steamed fish",
+    "chinese": "姜葱蒸鱼",
+    "remove": [
+      "rice",
+      "broccoli"
+    ],
+    "steps": [
+      "Check boneless cod for remaining bones. Peel and shred ginger and wash and slice spring onion.",
+      "Place cod in a shallow heatproof dish with ginger, soy sauce and oil. Steam covered over boiling water for 10–15 minutes depending on thickness.",
+      "Check fish is opaque and flakes easily and the centre reaches 70°C for 2 minutes. Add spring onion and steam another minute.",
+      "Lift the plate with oven gloves. Serve fish with its juices and check for bones when eating."
+    ],
+    "visual": "White cooked cod fillet with ginger slivers and green scallion in light soy juices, no broccoli or rice"
+  },
+  "broccoli-beef-rice": {
+    "title": "Broccoli beef stir-fry",
+    "chinese": "西兰花炒牛肉",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Slice beef thinly across the grain on a separate board. Wash broccoli and cut into small florets; mince garlic.",
+      "Steam broccoli for 4–6 minutes until nearly tender. Warm half the oil in a wide pan and stir-fry beef in one layer.",
+      "Add garlic, broccoli, remaining oil, soy sauce and two tablespoons water per serving. Cook until beef reaches 70°C for 2 minutes.",
+      "Serve the beef and broccoli hot. Cook extra servings in batches to avoid overcrowding."
+    ],
+    "visual": "Thin brown beef slices stir-fried with green broccoli florets and light soy glaze, no rice"
+  },
+  "aubergine-tofu-rice": {
+    "title": "Braised aubergine and tofu",
+    "chinese": "茄子豆腐煲",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Wash and cut aubergine into short fingers. Prepare tofu according to its package and weigh the steamed edible portion. Mince garlic and ginger.",
+      "Warm oil in a lidded pan. Cook garlic and ginger 30 seconds, then add aubergine and 100 ml water per serving.",
+      "Cover and simmer 10–15 minutes until aubergine is completely soft. Add tofu and soy sauce; simmer 5 minutes until hot throughout.",
+      "Uncover briefly to reduce excess liquid, keeping a little sauce. Turn gently and serve."
+    ],
+    "visual": "Tender purple aubergine fingers and white tofu cubes in a light brown braising sauce, no rice"
+  },
+  "tomato-potato-beef": {
+    "title": "Tomato and potato beef",
+    "chinese": "番茄土豆牛肉",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Peel and weigh potato, cut into 1 cm cubes. Chop washed tomato and ginger. Slice lean rump beef thinly across the grain on a separate board.",
+      "Warm oil, cook tomato and ginger for 5 minutes. Add potato, soy sauce and 200 ml water per serving; cover and simmer 20–25 minutes until potato is tender.",
+      "Add beef strips and simmer until the thickest pieces reach 70°C for 2 minutes, stirring to separate them.",
+      "Uncover briefly to thicken the tomato sauce if needed. Serve the beef and potatoes as one dish."
+    ],
+    "visual": "Thin cooked beef strips with potato cubes in red tomato sauce, no rice"
+  },
+  "pumpkin-rice-breakfast": {
+    "title": "Pumpkin rice porridge",
+    "chinese": "南瓜粥",
+    "remove": [
+      "egg"
+    ],
+    "steps": [
+      "Peel and deseed pumpkin, weigh flesh and cut into 1 cm cubes. Rinse rice.",
+      "Bring rice and 500 ml water per serving to a boil. Simmer 20 minutes, stirring to prevent sticking.",
+      "Add pumpkin and simmer another 15–20 minutes until pumpkin and rice are very soft. Add hot water if needed.",
+      "Serve the porridge warm. Choose other breakfast dishes separately if desired."
+    ],
+    "visual": "Golden pumpkin rice porridge with orange pumpkin cubes in a white bowl, no eggs"
+  },
+  "spring-onion-egg-pancake": {
+    "title": "Spring onion egg pancakes",
+    "chinese": "葱花鸡蛋饼",
+    "remove": [
+      "cucumber"
+    ],
+    "steps": [
+      "Wash and finely slice spring onion.",
+      "Whisk flour, eggs and 80 ml water per serving to a pourable batter. Stir in spring onion.",
+      "Brush a non-stick pan with part of the oil over medium-low heat. Spread half the batter thinly and cook 2–3 minutes each side until fully set with no wet batter. Repeat with remaining batter and oil.",
+      "Cut pancakes into wedges and serve. Cook additional servings in batches."
+    ],
+    "visual": "Thin golden egg pancakes with green scallion flecks cut into wedges, no cucumber"
+  },
+  "spinach-omelette-rice": {
+    "title": "Folded spinach omelette",
+    "chinese": "菠菜蛋卷",
+    "remove": [
+      "rice",
+      "tomato"
+    ],
+    "steps": [
+      "Wash and chop spinach. Beat eggs in a bowl.",
+      "Use half the oil to wilt spinach over medium heat for 2–3 minutes, then transfer to a plate.",
+      "Add remaining oil on medium-low heat, pour in eggs and move cooked edges towards the centre. Add spinach to one half and fold when the base holds together.",
+      "Cover and cook until egg is fully set throughout. Slide onto a plate and serve."
+    ],
+    "visual": "A folded yellow omelette with cooked dark green spinach filling, no rice or tomatoes"
+  },
+  "broccoli-frittata": {
+    "title": "Broccoli frittata",
+    "chinese": "西兰花烘蛋",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Heat oven to 180°C conventional / 160°C fan. Wash broccoli, cut small and steam until nearly tender.",
+      "Brush a shallow ovenproof dish with the measured oil and spread broccoli inside.",
+      "Whisk eggs with milk, pour over broccoli and bake 20–25 minutes until fully set in the centre and steaming hot.",
+      "Rest 3 minutes and cut into wedges. Use separate shallow dishes for extra portions."
+    ],
+    "visual": "Golden baked broccoli frittata cut into wedges, no rice"
+  },
+  "roasted-tofu-tray": {
+    "title": "Roasted tofu and vegetables",
+    "chinese": "烤豆腐蔬菜",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Heat oven to 200°C conventional / 180°C fan. Prepare firm tofu following its package, weigh steamed portion and pat dry. Cut into chunky cubes.",
+      "Wash vegetables; cut carrot into thin batons and broccoli into small florets. Toss with tofu and measured oil.",
+      "Spread in one layer on a lined tray and roast 25–30 minutes, turning halfway, until vegetables are tender and tofu is hot throughout.",
+      "Serve the roasted tray contents. Use a second tray for extra servings rather than crowding."
+    ],
+    "visual": "Golden roasted tofu cubes, broccoli and carrot batons on white plate, no rice"
+  },
+  "stuffed-mushrooms": {
+    "title": "Spinach tofu stuffed mushrooms",
+    "chinese": "菠菜豆腐酿蘑菇",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Heat oven to 190°C conventional / 170°C fan. Clean large white mushrooms, remove stems and chop stems finely. Wash and chop spinach.",
+      "Prepare tofu per package and weigh steamed portion. Mash. Cook stems and spinach in half the oil until excess liquid evaporates, then combine with tofu.",
+      "Brush mushroom caps and baking dish with remaining oil. Fill caps and place extra filling beside them.",
+      "Bake 20–25 minutes until mushrooms are tender and filling is steaming hot. Serve with baking juices."
+    ],
+    "visual": "Large baked white mushroom caps filled with white tofu and green spinach, no rice"
+  },
+  "tomato-baked-eggs": {
+    "title": "Tomato skillet eggs",
+    "chinese": "番茄焖蛋",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Wash tomatoes and spinach and chop them.",
+      "Warm oil in a small lidded pan; add tomatoes and a splash of water and simmer 8–10 minutes until saucy. Stir in spinach until wilted.",
+      "Make wells in sauce and crack in eggs. Cover and cook gently for 8–12 minutes until whites and yolks are fully set.",
+      "Serve from the pan, checking all eggs are cooked through. Use a wider pan for more portions so eggs stay in one layer."
+    ],
+    "visual": "Fully cooked whole eggs nestled in red tomato sauce with spinach in a small pan, no rice"
+  },
+  "carrot-tofu-soup": {
+    "title": "Carrot and tofu soup",
+    "chinese": "胡萝卜豆腐羹",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Wash and thinly slice carrots. Prepare tofu as directed and weigh steamed portion.",
+      "Warm oil in a saucepan, add carrot briefly and then 350 ml water per serving. Simmer 15–20 minutes until soft.",
+      "Reserve 50 g tofu per serving; add remaining tofu and heat until hot. Remove from heat and carefully blend with a stick blender, keeping the blade submerged.",
+      "Add reserved tofu cubes, adjust with hot water and heat through. Serve the soup."
+    ],
+    "visual": "Smooth orange carrot soup with a few white tofu cubes, no rice"
+  },
+  "steamed-tofu-mushrooms": {
+    "title": "Steamed tofu and mushrooms",
+    "chinese": "蘑菇蒸豆腐",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Prepare tofu according to its package and weigh steamed portion. Clean mushrooms and wash carrot; slice mushrooms and finely shred carrot.",
+      "Arrange tofu slices on a shallow heatproof plate. Add mushrooms and carrot, drizzle with measured oil and two tablespoons water per serving.",
+      "Steam covered over simmering water for 12–15 minutes until vegetables are tender and tofu is steaming hot. Ensure the steamer does not boil dry.",
+      "Lift the plate with oven gloves and serve with the juices on the plate."
+    ],
+    "visual": "White tofu slices topped with white mushrooms and fine carrot shreds, no rice"
+  },
+  "steamed-egg-breakfast": {
+    "title": "Savoury steamed egg",
+    "chinese": "清蒸鸡蛋羹",
+    "remove": [
+      "rice",
+      "carrot",
+      "spinach",
+      "broccoli",
+      "oil",
+      "tofu",
+      "peas"
+    ],
+    "steps": [
+      "Beat eggs gently. Add 1.5 times their volume of warm drinking water and stir without whipping in air.",
+      "Strain into a shallow heatproof bowl and cover loosely with a heatproof plate.",
+      "Steam over gently boiling water for 15–20 minutes until fully set in the centre with no liquid egg. Use separate shallow bowls for more servings.",
+      "Lift carefully with oven gloves and rest 2 minutes. Serve the egg custard warm."
+    ],
+    "visual": "Smooth fully set pale yellow savoury egg custard in a white bowl"
+  },
+  "tofu-breakfast-scramble": {
+    "title": "Tomato tofu scramble",
+    "chinese": "番茄炒碎豆腐",
+    "remove": [
+      "rice"
+    ],
+    "steps": [
+      "Prepare tofu according to the package and weigh the steamed portion; crumble with a fork.",
+      "Wash tomatoes and spinach; dice tomato and chop spinach. Warm oil in a pan over medium heat.",
+      "Cook tomato for about 5 minutes until juicy. Add tofu and spinach and stir 4–5 minutes until spinach wilts and tofu is steaming hot.",
+      "Serve the scramble hot. Add a little water while cooking if the pan becomes dry."
+    ],
+    "visual": "Crumbled white tofu scrambled with red tomato chunks and wilted green spinach, no rice"
+  },
+  "tofu-oat-patties": {
+    "title": "Tofu oat patties",
+    "chinese": "豆腐燕麦饼",
+    "remove": [
+      "broccoli"
+    ],
+    "steps": [
+      "Prepare tofu following package instructions, weigh steamed portion and mash thoroughly. Grind oats and grate washed carrot finely.",
+      "Mix tofu, oats and carrot. Rest 10 minutes and press into four small patties per serving; add water a teaspoon at a time if crumbly.",
+      "Heat oil over medium-low heat. Cook patties 5–6 minutes each side, turning only when a crust has formed.",
+      "Check the patties are hot throughout. Handle gently because there is no egg binder."
+    ],
+    "visual": "Four golden tofu oat patties with fine carrot flecks on a white plate, no broccoli or rice"
+  },
+  "pea-soup-oatcakes": {
+    "title": "Pea and tofu soup",
+    "chinese": "豌豆豆腐羹",
+    "remove": [
+      "oats"
+    ],
+    "steps": [
+      "Prepare tofu following its package and weigh the steamed edible portion.",
+      "Cook peas in 300 ml water per serving according to their package until thoroughly cooked.",
+      "Add tofu and measured oil and heat until steaming hot. Remove from heat and blend carefully with a stick blender, keeping its head submerged.",
+      "Adjust with hot water if needed, return to gentle heat and serve when hot throughout."
+    ],
+    "visual": "Smooth bright green pea and tofu soup in a white bowl, no bread cakes or garnish"
+  },
+  "spinach-rice-cakes": {
+    "title": "Spinach rice cakes",
+    "chinese": "菠菜米饭饼",
+    "remove": [
+      "tomato"
+    ],
+    "steps": [
+      "Cook rice fresh. Wash spinach, wilt in a pan with a splash of water, drain well and chop finely.",
+      "Spread rice briefly on a clean plate until no longer very hot; do not leave it standing for long. Mix with spinach and beaten egg.",
+      "Warm oil in a non-stick pan over medium-low heat. Spoon small mounds into the pan and flatten into thin cakes.",
+      "Cook about 4–5 minutes each side until firm with fully set egg in the centres. Serve hot."
+    ],
+    "visual": "Small golden pan-fried rice cakes with visible rice grains and green spinach flecks, no tomato or extra sides"
+  }
+}
