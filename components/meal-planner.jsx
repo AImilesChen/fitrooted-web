@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {ShoppingCart} from '@phosphor-icons/react';
 import {recipes,catalogRecipes,ingredients} from '../lib/wellness-meals.mjs';
-import {createWeek,mealCandidates,mondayForDate,validateMealPlan} from '../lib/meal-library.mjs';
+import {createWeek,mealCandidates,mondayForDate,validateMealPlan,emptyExtras} from '../lib/meal-library.mjs';
 import {MealNav,MealVisual,RecipeBody,MealCard} from './meal-center';
 
 const base='/knowledge/chinese-wellness';
@@ -11,11 +11,12 @@ const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunda
 const slots=['Breakfast','Lunch','Dinner'];
 const draftKey='fitrooted-meal-draft';
 const sessionKey='fitrooted-meal-working-copy-v2';
-const defaultPrefs={maxTime:60,avoid:[],style:'any',variety:'variety'};
+const defaultPrefs={maxTime:60,avoid:[],style:'any',variety:'variety',cuisine:'chinese'};
 const getRecipe=(id,snapshot)=>snapshot?.find(r=>r.id===id)||recipes.find(r=>r.id===id);
 
 export function MealPlanner(){
- const [menu,setMenu]=useState(()=>createWeek(recipes).menu);
+ const [menu,setMenu]=useState(()=>createWeek(recipes,defaultPrefs).menu);
+ const [extras,setExtras]=useState(emptyExtras);
  const [servings,setServings]=useState(1),[day,setDay]=useState(0),[slot,setSlot]=useState(0);
  const [page,setPage]=useState(0),[all,setAll]=useState(false),[query,setQuery]=useState('');
  const [prefs,setPrefs]=useState(defaultPrefs),[week,setWeek]=useState('');
@@ -32,7 +33,7 @@ export function MealPlanner(){
    if(draft&&draft.expires>Date.now()&&draft.expires<Date.now()+3600001){
     const date=draft.week||mondayForDate();
     validateMealPlan({...draft,week:date},recipes);
-    setMenu(draft.menu);setServings(draft.servings);setWeek(date);
+    setMenu(draft.menu);setExtras(draft.extras||emptyExtras());setServings(draft.servings);setWeek(date);
     setRevision(Number.isInteger(draft.revision)?draft.revision:0);
     setDirty(draft.dirty!==false);setMessage('Your working menu is restored in this tab.');restored=true;
    }
@@ -40,7 +41,8 @@ export function MealPlanner(){
   if(!restored)setWeek(mondayForDate());
   const id=new URLSearchParams(window.location.search).get('recipe');
   const recipe=recipes.find(r=>r.id===id);
-  if(recipe){const target=recipe.kind==='breakfast'?0:1;setSlot(target);setMenu(previous=>previous.map((row,i)=>i===0?row.map((v,j)=>j===target?id:v):row));setDirty(true);setMessage('Recipe added to Monday. Choose a different day below if needed.');window.history.replaceState(null,'',base+'/meals');}
+  if(recipe&&['side','dessert'].includes(recipe.kind)){setExtras(previous=>previous.map((row,d)=>d===0?row.map((ids,s)=>s===1?[...new Set([...ids,recipe.id])].slice(-2):ids):row));setSlot(1);setDirty(true);setMessage('Extra added to Monday lunch. Review the menu and save when ready.');window.history.replaceState(null,'',base+'/meals');}
+  else if(recipe){const target=recipe.kind==='breakfast'?0:1;setSlot(target);setMenu(previous=>previous.map((row,i)=>i===0?row.map((v,j)=>j===target?id:v):row));setDirty(true);setMessage('Recipe added to Monday. Choose a different day below if needed.');window.history.replaceState(null,'',base+'/meals');}
   setReady(true);
   let active=true;
   (async()=>{try{
@@ -53,8 +55,8 @@ export function MealPlanner(){
 
  useEffect(()=>{
   if(!ready)return;
-  try{sessionStorage.setItem(sessionKey,JSON.stringify({menu,servings,week,revision,dirty,expires:Date.now()+3600000}));}catch{}
- },[menu,servings,week,revision,dirty,ready]);
+  try{sessionStorage.setItem(sessionKey,JSON.stringify({menu,extras,servings,week,revision,dirty,expires:Date.now()+3600000}));}catch{}
+ },[menu,extras,servings,week,revision,dirty,ready]);
 
  useEffect(()=>{
   let wasOpen=false;
@@ -70,8 +72,8 @@ export function MealPlanner(){
  const visible=all?choices:choices.slice(start,start+5);
  // Saved snapshots determine shopping amounts, including older recipe versions.
  const totals={};
- for(const id of menu.flat())for(const [key,grams] of getRecipe(id,snapshot).items)totals[key]=(totals[key]||0)+grams*servings;
- const conflicts=menu.flat().filter(id=>getRecipe(id,snapshot).items.some(([k])=>prefs.avoid.includes(k)||(prefs.style==='plant'&&['egg','milk','noodles'].includes(k))));
+ for(const id of [...menu.flat(),...extras.flat(2)])for(const [key,grams] of getRecipe(id,snapshot).items)totals[key]=(totals[key]||0)+grams*servings;
+ const conflicts=[...menu.flat(),...extras.flat(2)].filter(id=>getRecipe(id,snapshot).items.some(([k])=>prefs.avoid.includes(k)||(prefs.style==='plant'&&['egg','milk','noodles','chicken','beef','pork','fish','prawns'].includes(k))));
  const touch=()=>{setDirty(true);setChecked([]);};
  const selectSlot=(d,s)=>{setDay(d);setSlot(s);setPage(0);setAll(false);setQuery('');};
  const change=id=>{setMenu(previous=>previous.map((row,i)=>i===day?row.map((v,j)=>j===slot?id:v):row));touch();setMessage(`${getRecipe(id,snapshot).title} selected for ${days[day]} ${slots[slot].toLowerCase()}. Save your changes when ready.`);};
@@ -81,7 +83,7 @@ export function MealPlanner(){
  async function account(op,extra={}){
   setBusy(true);
   try{
-   if(op==='save')validateMealPlan({menu,servings,week},recipes);
+   if(op==='save')validateMealPlan({menu,extras,servings,week},recipes);
    const auth=await fetch('/api/auth/session',{cache:'no-store'}).then(r=>r.json());
    setSignedIn(Boolean(auth.authenticated));
    if(!auth.authenticated)throw Error('Sign in to save this menu to your account. Your working menu stays in this tab.');
@@ -94,7 +96,7 @@ export function MealPlanner(){
  }
 
  function recommend(){
-  try{const result=createWeek(catalogRecipes,prefs,saved.filter(p=>p.week!==week).flatMap(p=>p.menu.flat()),generation);setMenu(result.menu);setGeneration(generation+1);touch();setPage(0);setMessage(result.warnings.join(' ')||'21 different dishes selected for your week. Review each meal and save when ready.');}
+  try{const result=createWeek(catalogRecipes,prefs,saved.filter(p=>p.week!==week).flatMap(p=>p.menu.flat()),generation);setMenu(result.menu);setExtras(emptyExtras());setGeneration(generation+1);touch();setPage(0);setMessage(result.warnings.join(' ')||'21 different dishes selected for your week. Review each meal and save when ready.');}
   catch(e){setMessage(e.message);}
  }
 
@@ -103,12 +105,12 @@ export function MealPlanner(){
   <h1>Your week, your meals.</h1>
   <p>Choose a day, pick breakfast, lunch or dinner, then select a dish. Each card is one meal option, not a requirement to cook five dishes.</p>
   <div className="meal-intro-stats"><span><strong>{catalogRecipes.length}</strong> illustrated recipes</span><span><strong>7 days × 3 meals</strong> editable menu</span><span><strong>1 shopping list</strong> from your choices</span></div>
-  <p className="fine">A vegetarian recipe collection. Lunch and dinner can use the same dishes; suggestions prioritise choices not already in your week. A month may include repeats.</p>
+  <p className="fine">Chinese home cooking comes first. Main portions include their listed accompaniments; add up to two optional sides or desserts per meal. Suggestions vary dishes and cooking styles; the collection does not promise a repeat-free month.</p>
 
   <div className="meal-filters">
    <label>Servings<select value={servings} onChange={e=>{setServings(+e.target.value);touch();}}>{[1,2,3,4].map(n=><option key={n}>{n}</option>)}</select></label>
    <label>Cooking time<select value={prefs.maxTime} onChange={e=>changePrefs({...prefs,maxTime:+e.target.value})}>{[20,30,45,60].map(n=><option key={n} value={n}>Up to {n} min</option>)}</select></label>
-   <label>Preference<select value={prefs.style} onChange={e=>changePrefs({...prefs,style:e.target.value})}><option value="any">All recipes</option><option value="plant">No egg / dairy ingredients</option></select></label>
+   <label>Collection<select value={prefs.cuisine} onChange={e=>changePrefs({...prefs,cuisine:e.target.value})}><option value="chinese">Chinese & Chinese-inspired</option><option value="all">All recipes</option></select></label><label>Preference<select value={prefs.style} onChange={e=>changePrefs({...prefs,style:e.target.value})}><option value="any">All recipes</option><option value="plant">Plant ingredients only</option></select></label>
    <label>Variety<select value={prefs.variety} onChange={e=>changePrefs({...prefs,variety:e.target.value})}><option value="variety">Prefer fewer repeats</option><option value="simple">Keep preparation simple</option></select></label>
    <button className="button" onClick={recommend}>Suggest a different week</button>
   </div>
@@ -118,7 +120,7 @@ export function MealPlanner(){
   <section className="meal-save" aria-label="Save your weekly menu">
    <label>Week of<input type="date" value={week} onInput={changeWeek} onChange={changeWeek}/></label>
    <span>{dirty?'Unsaved changes':revision?'Saved to your account':'Ready to customise'}</span>
-   <button className="button" disabled={busy||!week} onClick={()=>account('save',{menu,servings,week,revision})}>{busy?'Please wait…':'Save this week'}</button>
+   <button className="button" disabled={busy||!week} onClick={()=>account('save',{menu,extras,servings,week,revision})}>{busy?'Please wait…':'Save this week'}</button>
    <button disabled={busy} onClick={()=>account('list')}>Refresh saved menus</button>
    {signedIn!==true&&<Link href={'/login?next='+base+'/meals'}>Sign in & keep draft</Link>}
    <button onClick={()=>window.print()}>Print menu & shopping list</button>
@@ -126,16 +128,21 @@ export function MealPlanner(){
   <p className="meal-status" role="status" aria-live="polite">{message}</p>
   <details className="meal-saved"><summary>My saved weeks ({saved.length})</summary>
    {!saved.length&&<p>{signedIn?'No saved weeks yet. Save your first menu above.':'Sign in to see the menus saved to your account.'}</p>}
-   {saved.map(p=><div className="meal-saved-row" key={p.id}><button onClick={()=>{setWeek(p.week);setMenu(p.menu);setServings(p.servings);setRevision(p.revision);setSnapshot(p.snapshot);setChecked([]);setDirty(false);setMessage('Saved week '+p.week+' loaded, including its recipe versions.');}}>{p.week} · {p.servings} serving(s) · Open menu</button>{deleteWeek===p.week?<><button disabled={busy} onClick={()=>account('delete',{week:p.week,revision:p.revision})}>Confirm delete</button><button onClick={()=>setDeleteWeek('')}>Keep week</button></>:<button onClick={()=>setDeleteWeek(p.week)}>Delete</button>}</div>)}
+   {saved.map(p=><div className="meal-saved-row" key={p.id}><button onClick={()=>{setWeek(p.week);setMenu(p.menu);setExtras(p.extras||emptyExtras());setServings(p.servings);setRevision(p.revision);setSnapshot(p.snapshot);setChecked([]);setDirty(false);setMessage('Saved week '+p.week+' loaded, including its recipe versions.');}}>{p.week} · {p.servings} serving(s) · Open menu</button>{deleteWeek===p.week?<><button disabled={busy} onClick={()=>account('delete',{week:p.week,revision:p.revision})}>Confirm delete</button><button onClick={()=>setDeleteWeek('')}>Keep week</button></>:<button onClick={()=>setDeleteWeek(p.week)}>Delete</button>}</div>)}
   </details>
 
   <details className="meal-overview"><summary>Review or edit all 21 meals</summary><section className="meal-week-summary" aria-label="Your seven-day menu"><h2>Your seven-day menu</h2>
-   {menu.map((row,d)=><div key={d}><h3>{days[d]}</h3>{row.map((id,s)=><button className="meal-summary-choice" key={s} aria-pressed={day===d&&slot===s} onClick={()=>selectSlot(d,s)}><strong>{slots[s]}</strong><span>{getRecipe(id,snapshot).title}</span><span aria-hidden="true">→</span></button>)}</div>)}
+   {menu.map((row,d)=><div key={d}><h3>{days[d]}</h3>{row.map((id,s)=><button className="meal-summary-choice" key={s} aria-pressed={day===d&&slot===s} onClick={()=>selectSlot(d,s)}><strong>{slots[s]}</strong><span>{getRecipe(id,snapshot).title}</span><small>{extras[d][s].map(id=>getRecipe(id,snapshot).title).join(" + ")}</small><span aria-hidden="true">→</span></button>)}</div>)}
   </section></details>
   <nav className="meal-day-tabs" aria-label="Choose a day">{days.map((name,i)=><button key={name} aria-pressed={day===i} onClick={()=>selectSlot(i,slot)}>{name.slice(0,3)}</button>)}</nav>
   <nav className="meal-slot-tabs" aria-label="Choose a meal">{slots.map((name,i)=><button key={name} aria-pressed={slot===i} onClick={()=>selectSlot(day,i)}>{name}</button>)}</nav>
   <h2>{days[day]} · {slots[slot]}</h2>
   <div className="meal-selected"><MealVisual recipe={current}/><div><span className="eyebrow">YOUR SELECTED DISH</span><h3>{current.title}</h3><p>{current.time} minutes · {servings} serving(s)</p><a href="#selected-recipe">Ingredients & cooking steps ↓</a> · <Link href={base+'/recipes/'+current.id}>Open recipe page →</Link></div></div>
+  <section className="meal-extras"><h2>Optional sides & desserts</h2><p>For {days[day]} {slots[slot].toLowerCase()} · accompaniments, not replacements for the main meal. Portions follow the {servings} serving(s) selected above.</p>
+   <ul>{extras[day][slot].map(id=><li key={id}><Link href={base+'/recipes/'+id}>{getRecipe(id,snapshot).title}</Link><button onClick={()=>{setExtras(prev=>prev.map((row,d)=>d===day?row.map((ids,s)=>s===slot?ids.filter(v=>v!==id):ids):row));touch();}}>Remove</button></li>)}</ul>
+   <label>Add an extra<select value="" disabled={extras[day][slot].length>=2} onChange={e=>{const id=e.target.value;if(id){setExtras(prev=>prev.map((row,d)=>d===day?row.map((ids,s)=>s===slot?[...ids,id]:ids):row));touch();}}}><option value="">Choose a side or dessert</option>{catalogRecipes.filter(r=>['side','dessert'].includes(r.kind)&&!extras[day][slot].includes(r.id)&&!r.items.some(([k])=>prefs.avoid.includes(k)||(prefs.style==='plant'&&['egg','milk','noodles','chicken','beef','pork','fish','prawns'].includes(k)))).map(r=><option key={r.id} value={r.id}>{r.title} · {r.time} min</option>)}</select></label>
+   {extras[day][slot].length>=2&&<p>Two extras selected. Remove one to choose another.</p>}
+  </section>
   <h3>Choose another meal</h3>
   <label className="meal-search">Find a dish or ingredient<input type="search" value={query} placeholder="Try pancakes, tofu or soup" onChange={e=>{setQuery(e.target.value);setPage(0);}}/></label>
   <p>{choices.length} matching dishes · {choices.length?`showing ${all?1:start+1}–${all?choices.length:Math.min(start+5,choices.length)}`:'no results'}. Meals not yet in your week appear first.</p>
@@ -144,10 +151,10 @@ export function MealPlanner(){
   {choices.length>5&&<div className="meal-pagination">{!all&&<><button disabled={start===0} onClick={()=>setPage(Math.max(0,page-1))}>Previous 5</button><button disabled={start+5>=choices.length} onClick={()=>setPage(page+1)}>Next 5</button></>}<button onClick={()=>{setAll(!all);setPage(0);}}>{all?'Show 5 at a time':`Show all ${choices.length} dishes`}</button></div>}
 
   <section id="selected-recipe"><h2>Cook: {current.title}</h2><RecipeBody r={current} servings={servings}/></section>
-  <section id="shopping-list"><ShoppingCart size={40} aria-hidden="true"/><h2>Shopping list</h2><p>Totals for your 21 selected meals × {servings} serving(s). Edible weights; purchase weights may be higher. Cook across the week, not seven days of refrigerated cooked food.</p>
+  <section id="shopping-list"><ShoppingCart size={40} aria-hidden="true"/><h2>Shopping list</h2><p>Totals for your 21 selected meals and optional extras × {servings} serving(s). Edible weights; purchase weights may be higher. Cook across the week, not seven days of refrigerated cooked food.</p>
    {Object.entries(totals).sort(([a],[b])=>a.localeCompare(b)).map(([k,g])=><label className="meal-shopping" key={k}><input type="checkbox" checked={checked.includes(k)} onChange={e=>setChecked(e.target.checked?[...checked,k]:checked.filter(x=>x!==k))}/><span>{ingredients[k].name}</span><strong>{Math.round(g)} g</strong></label>)}
   </section>
-  <button className="button" onClick={()=>window.dispatchEvent(new CustomEvent('fitrooted:ask',{detail:{slug:'wellness-meal-prep',question:('Help me organise cooking and shopping for '+servings+' serving(s) per meal. '+menu.map((row,d)=>days[d]+': '+row.map((id,s)=>slots[s]+' '+getRecipe(id,snapshot).title).join('; ')).join('. ')).slice(0,1200)}}))}>Ask AI about this week</button>
+  <button className="button" onClick={()=>window.dispatchEvent(new CustomEvent('fitrooted:ask',{detail:{slug:'wellness-meal-prep',question:('Help me organise cooking and shopping for '+servings+' serving(s) per meal. '+menu.map((row,d)=>days[d]+': '+row.map((id,s)=>slots[s]+' '+getRecipe(id,snapshot).title+(extras[d][s].length?' + '+extras[d][s].map(x=>getRecipe(x,snapshot).title).join(', '):'')).join('; ')).join('. ')).slice(0,1200)}}))}>Ask AI about this week</button>
   <p className="fine">Your working menu stays in this tab for up to one hour. Save to your account to keep it across devices. Shopping ticks and ingredient exclusions are not saved to your account.</p>
  </div>;
 }

@@ -1,0 +1,1 @@
+ALTER TABLE meal_plans ADD COLUMN extras TEXT NOT NULL DEFAULT 'null';

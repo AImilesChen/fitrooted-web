@@ -1,0 +1,111 @@
+[
+  {
+    "id": "chicken-ginger-congee",
+    "prompt": "A white bowl of thick white rice congee with fine cooked chicken shreds, ginger slivers and spring onion rings, no egg",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "pumpkin-rice-breakfast",
+    "prompt": "Golden orange pumpkin rice porridge with soft small pumpkin cubes in a bowl, two halved hard boiled eggs on a separate saucer",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "spring-onion-egg-pancake",
+    "prompt": "Thin golden Chinese spring onion egg pancakes cut into wedges, visible green scallion flecks, fresh cucumber slices on the side",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "corn-egg-noodle-breakfast",
+    "prompt": "Chinese soup bowl with yellow egg noodles, golden corn kernels, fully cooked egg ribbons and spring onion in light broth",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "mushroom-steamed-chicken",
+    "prompt": "Chinese shallow bowl of cooked sliced chicken and sliced white mushrooms with ginger in light brown juices, separate small white rice and cooked Chinese cabbage",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "ginger-steamed-fish",
+    "prompt": "Opaque white steamed cod fillet with ginger matchsticks scallion and a little soy sauce, green broccoli and white rice in separate small dishes",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "broccoli-beef-rice",
+    "prompt": "Glossy Chinese stir fried thin beef strips and bright green broccoli, small portion of white rice beside, no sesame or chili",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "carrot-pork-noodles",
+    "prompt": "Chinese stir fried egg noodles with thin cooked pork strips shredded orange carrot and Chinese cabbage, no extra toppings",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "shrimp-egg-rice",
+    "prompt": "Chinese rice with pink cooked peeled prawns, fully set scrambled egg pieces, green peas and scallion, no carrot",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "aubergine-tofu-rice",
+    "prompt": "Chinese clay pot of tender purple-skinned aubergine fingers and white tofu cubes in light soy braising sauce, small rice bowl alongside",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "chicken-cabbage-noodle-soup",
+    "prompt": "Chinese egg noodle soup with cooked chicken shreds, pale Chinese cabbage, ginger and scallion, light clear broth",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "tomato-potato-beef",
+    "prompt": "Chinese home style tomato potato and thin beef strip stew, red tomato sauce and yellow potato cubes, small rice serving alongside",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "garlic-broccoli",
+    "prompt": "Plate of steamed bright green broccoli florets with finely minced cooked garlic and a very light sheen, no rice",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "cucumber-vinegar-salad",
+    "prompt": "Chinese smashed cucumber salad, irregular fresh green cucumber chunks with tiny minced garlic in light vinegar soy dressing, no chili or sesame",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "ginger-steamed-pumpkin",
+    "prompt": "Shallow white plate of tender steamed orange pumpkin wedges with fine ginger slivers, no sauce or seeds",
+    "tool": "built-in image_gen",
+    "illustration": true,
+    "correction": "Edited with built-in image_gen to remove all pumpkin skin, matching peeled ingredient weights."
+  },
+  {
+    "id": "tomato-egg-soup",
+    "prompt": "Chinese tomato egg drop soup with red tomato chunks, soft fully cooked yellow egg ribbons and spring onion in a white bowl",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "steamed-pear",
+    "prompt": "Small white bowl of tender pale steamed pear wedges with skin in a small amount of clear syrup, no red dates berries or herbs",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "steamed-milk-egg",
+    "prompt": "Small white porcelain bowl of smooth pale yellow fully set sweet milk egg custard, no toppings or garnish",
+    "tool": "built-in image_gen",
+    "illustration": true
+  }
+]
