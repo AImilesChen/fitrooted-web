@@ -1,0 +1,149 @@
+[
+  {
+    "id": "banana-oat-pancakes",
+    "asset": "/images/wellness/banana-oat-pancakes.webp",
+    "prompt": "Three small golden rustic oat pancakes topped only with banana slices; no syrup or other garnish",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "apple-oat-bake",
+    "asset": "/images/wellness/apple-oat-bake.webp",
+    "prompt": "Small white ovenproof dish of golden baked oats with thin baked apple slices on top, set moist interior; no nuts or syrup",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "spinach-omelette-rice",
+    "asset": "/images/wellness/spinach-omelette-rice.webp",
+    "prompt": "Folded golden spinach omelette beside a small mound of white rice and raw red tomato slices",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "carrot-oat-fritters",
+    "asset": "/images/wellness/carrot-oat-fritters.webp",
+    "prompt": "Four thin golden pan fried oat fritters with clearly visible fine orange carrot shreds, no dip or garnish",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "steamed-egg-breakfast",
+    "asset": "/images/wellness/steamed-egg-breakfast.webp",
+    "prompt": "Smooth pale yellow fully set steamed egg custard in a small bowl with a separate small portion of rice and cooked green peas; no sauce",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "tofu-breakfast-scramble",
+    "asset": "/images/wellness/tofu-breakfast-scramble.webp",
+    "prompt": "Crumbled pale tofu scrambled with softened red tomatoes and wilted green spinach, beside white rice; no egg",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "pea-oat-breakfast-soup",
+    "asset": "/images/wellness/pea-oat-breakfast-soup.webp",
+    "prompt": "Bowl of thick smooth light green pea soup with subtle oat texture, no cream drizzle, croutons or garnish",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "stuffed-cabbage-rolls",
+    "asset": "/images/wellness/stuffed-cabbage-rolls.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe stuffed-cabbage-rolls. Landscape 3:2. Subject: Four pale green Chinese cabbage rolls in red tomato cooking juices, one cut open showing rice crumbled tofu and orange carrot. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "stuffed-tomatoes",
+    "asset": "/images/wellness/stuffed-tomatoes.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe stuffed-tomatoes. Landscape 3:2. Subject: Two large baked red tomatoes stuffed with white rice golden scrambled egg and spinach, tops alongside, small extra filling around them. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "tofu-oat-patties",
+    "asset": "/images/wellness/tofu-oat-patties.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe tofu-oat-patties. Landscape 3:2. Subject: Four small browned tofu oat carrot patties with steamed broccoli florets, no bread bun or sauce. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "broccoli-frittata",
+    "asset": "/images/wellness/broccoli-frittata.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe broccoli-frittata. Landscape 3:2. Subject: Wedge of golden set broccoli frittata with visible green florets beside white rice, no cheese. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "mushroom-rice-bake",
+    "asset": "/images/wellness/mushroom-rice-bake.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe mushroom-rice-bake. Landscape 3:2. Subject: Shallow white casserole of golden baked rice with mushrooms and green peas, set egg binding, spoonful showing interior, no cheese. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "roasted-tofu-tray",
+    "asset": "/images/wellness/roasted-tofu-tray.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe roasted-tofu-tray. Landscape 3:2. Subject: Golden roasted tofu cubes with roasted broccoli and carrot batons beside white rice, dry roasted edges no glossy sauce. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "egg-drop-noodle-soup",
+    "asset": "/images/wellness/egg-drop-noodle-soup.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe egg-drop-noodle-soup. Landscape 3:2. Subject: Deep bowl of clear red tomato noodle soup with thin fully cooked egg ribbons and wilted spinach, no whole boiled eggs. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "cabbage-noodle-pancake",
+    "asset": "/images/wellness/cabbage-noodle-pancake.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe cabbage-noodle-pancake. Landscape 3:2. Subject: Round golden cabbage egg noodle pancake cut into wedges, visible noodle strands carrot shreds and cabbage, no sauces. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "pea-soup-oatcakes",
+    "asset": "/images/wellness/pea-soup-oatcakes.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe pea-soup-oatcakes. Landscape 3:2. Subject: Bowl of smooth green pea tofu soup with four thin rustic oatcakes on a small side plate, no cream or garnish. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "stuffed-mushrooms",
+    "asset": "/images/wellness/stuffed-mushrooms.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe stuffed-mushrooms. Landscape 3:2. Subject: Large baked white mushroom caps filled with crumbled tofu and spinach, beside a small mound of white rice, no cheese. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "tomato-baked-eggs",
+    "asset": "/images/wellness/tomato-baked-eggs.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe tomato-baked-eggs. Landscape 3:2. Subject: Small skillet of thick red tomato sauce with three fully set cooked eggs and spinach, white rice in a small bowl alongside, no runny yolks. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "spinach-rice-cakes",
+    "asset": "/images/wellness/spinach-rice-cakes.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe spinach-rice-cakes. Landscape 3:2. Subject: Three golden pan seared rice cakes with visible rice grains and spinach, warm chunky tomato sauce alongside. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "carrot-tofu-soup",
+    "asset": "/images/wellness/carrot-tofu-soup.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe carrot-tofu-soup. Landscape 3:2. Subject: Smooth thick orange carrot tofu soup in white bowl with a separate small bowl of white rice, no cream or seeds. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  },
+  {
+    "id": "steamed-tofu-mushrooms",
+    "asset": "/images/wellness/steamed-tofu-mushrooms.webp",
+    "prompt": "Create one photorealistic natural food image for FitRooted recipe steamed-tofu-mushrooms. Landscape 3:2. Subject: Thick soft white tofu slices topped with steamed mushroom slices and fine orange carrot matchsticks, small rice bowl alongside, no soy sauce. White ceramics on pale stone tabletop with folded forest-green linen, soft daylight, overhead 45 degree view. Full serving composition with breathing room. Realistic achievable home cooking. Only food specified, no extra ingredients or garnish. No text, logo, watermark, people. Recipe serving illustration.",
+    "tool": "built-in image_gen",
+    "illustration": true
+  }
+]

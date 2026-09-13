@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {readFileSync,readdirSync} from 'node:fs';
-import {recipes,shoppingList,nutrition} from '../lib/wellness-meals.mjs';
-import {createWeek,eligibleMeals,validateMealPlan,mealQuestion} from '../lib/meal-library.mjs';
+import {readFileSync,readdirSync,existsSync} from 'node:fs';
+import {recipes,catalogRecipes,shoppingList,nutrition} from '../lib/wellness-meals.mjs';
+import {createWeek,eligibleMeals,mealCandidates,mondayForDate,validateMealPlan,mealQuestion} from '../lib/meal-library.mjs';
 import {listMealPlans,writeMealPlan} from '../lib/meal-store.mjs';
 import {solarTerms} from '../lib/solar-terms.mjs';
 import {routeMap} from '../lib/routes.mjs';
@@ -11,7 +11,28 @@ import {handleMember} from '../lib/member-api.mjs';
 import {sha256} from '../lib/member-store.mjs';
 import {CONSENT_VERSION} from '../lib/member-domain.mjs';
 function db(){const sql=new DatabaseSync(':memory:');for(const f of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));for(const id of ['a','b'])sql.prepare('INSERT INTO users(id,google_sub,email,created_at) VALUES(?,?,?,?)').run(id,id,id,'2026-01-01');return {sql,prepare:q=>({bind:(...v)=>({run:async()=>({meta:{changes:Number(sql.prepare(q).run(...v).changes)}}),first:async()=>sql.prepare(q).get(...v)||null,all:async()=>({results:sql.prepare(q).all(...v)})})})};}
-test('a four-week unrestricted menu covers 84 distinct combinations with real recipe routes',()=>{let recent=[];for(let i=0;i<4;i++){const r=createWeek(recipes,{},recent);assert.deepEqual(r.warnings,[]);recent.push(...r.menu.flat());}assert.equal(new Set(recent).size,84);for(const id of recent){const r=recipes.find(x=>x.id===id);assert.ok(routeMap.has('/knowledge/chinese-wellness/recipes/'+id));assert.ok(nutrition(r).kcal>0);assert.ok(mealQuestion(r).length<=1200);}assert.equal(solarTerms.length,24);for(const t of solarTerms)assert.ok(routeMap.has('/knowledge/chinese-wellness/solar-terms/'+t.id));});
-test('filters honour ingredients and time; shortages are explicit, shopping scales and substitutions change totals',()=>{const p={style:'plant',maxTime:20,avoid:['mushroom']};for(const r of eligibleMeals(recipes,'main',p)){assert.ok(!r.items.some(([k])=>['egg','milk','noodles','mushroom'].includes(k)));assert.ok(r.time<=20);}assert.throws(()=>createWeek(recipes,{maxTime:1}));const first=createWeek(recipes,{maxTime:20,style:'plant'});const next=createWeek(recipes,{maxTime:20,style:'plant'},first.menu.flat());assert.ok(next.warnings.length);const a=shoppingList(first.menu,1),b=shoppingList(first.menu,4);assert.deepEqual(b,a.map(([k,g])=>[k,g*4]));assert.throws(()=>validateMealPlan({menu:first.menu,week:'2026-09-15',servings:1},recipes));assert.throws(()=>validateMealPlan({menu:[['bad']],week:'2026-09-14',servings:1},recipes));});
+test('curated catalogue has illustrated independent methods, valid routes and honest repeat handling',()=>{
+ assert.equal(catalogRecipes.length,30);
+ assert.equal(catalogRecipes.filter(r=>r.kind==='breakfast').length,10);
+ assert.ok(new Set(catalogRecipes.map(r=>r.method)).size>=20);
+ for(const r of catalogRecipes){assert.ok(!r.legacy);assert.ok(existsSync(new URL('../public/images/wellness/'+r.image+'.webp',import.meta.url)));assert.ok(routeMap.has('/knowledge/chinese-wellness/recipes/'+r.id));assert.ok(nutrition(r).kcal>0);assert.ok(mealQuestion(r).length<=1200);}
+ const first=createWeek(recipes);assert.equal(new Set(first.menu.flat()).size,21);assert.deepEqual(first.warnings,[]);
+ const second=createWeek(recipes,{},first.menu.flat());assert.equal(new Set(second.menu.flat()).size,21);assert.ok(second.warnings.length>0);
+ for(const id of catalogRecipes.map(r=>r.id))assert.ok([...first.menu.flat(),...second.menu.flat()].includes(id));
+ assert.notDeepEqual(createWeek(recipes,{},[],1).menu,first.menu);
+ assert.equal(solarTerms.length,24);for(const t of solarTerms)assert.ok(routeMap.has('/knowledge/chinese-wellness/solar-terms/'+t.id));
+ const legacy=recipes.find(r=>r.legacy);assert.ok(routeMap.has('/knowledge/chinese-wellness/recipes/'+legacy.id));assert.ok(!eligibleMeals(recipes,legacy.kind).includes(legacy));
+});
+test('meal candidates rotate, retain access to all dishes and avoid the same-day choice',()=>{
+ const menu=createWeek(recipes).menu;
+ const lunch=mealCandidates(recipes,menu,0,1),dinner=mealCandidates(recipes,menu,0,2),tuesday=mealCandidates(recipes,menu,1,1);
+ assert.equal(lunch.length,20);assert.equal(new Set(lunch.map(r=>r.id)).size,20);
+ assert.notDeepEqual(lunch.slice(0,5).map(r=>r.id),dinner.slice(0,5).map(r=>r.id));
+ assert.notDeepEqual(lunch.slice(0,5).map(r=>r.id),tuesday.slice(0,5).map(r=>r.id));
+ assert.ok(!lunch.slice(0,5).some(r=>menu[0].includes(r.id)));
+ assert.ok(mealCandidates(recipes,menu,0,0,{},'pancakes').every(r=>r.title.toLowerCase().includes('pancakes')));
+ assert.equal(mondayForDate('2026-09-16'),'2026-09-14');assert.equal(mondayForDate('2026-09-14'),'2026-09-14');assert.equal(mondayForDate('bad'),'');
+});
+test('filters honour ingredients and time; shortages are explicit, shopping scales and substitutions change totals',()=>{const p={style:'plant',maxTime:20,avoid:['mushroom']};for(const r of eligibleMeals(recipes,'main',p)){assert.ok(!r.items.some(([k])=>['egg','milk','noodles','mushroom'].includes(k)));assert.ok(r.time<=20);}assert.throws(()=>createWeek(recipes,{maxTime:1}));const first=createWeek(recipes,{maxTime:30,style:'plant'});const next=createWeek(recipes,{maxTime:30,style:'plant'},first.menu.flat());assert.ok(next.warnings.length);const a=shoppingList(first.menu,1),b=shoppingList(first.menu,4);assert.deepEqual(b,a.map(([k,g])=>[k,g*4]));assert.throws(()=>validateMealPlan({menu:first.menu,week:'2026-09-15',servings:1},recipes));assert.throws(()=>validateMealPlan({menu:[['bad']],week:'2026-09-14',servings:1},recipes));});
 test('saved menus isolate owners, reject stale writes, retain snapshots and cascade on account deletion',async()=>{const store=db();try{const menu=createWeek(recipes).menu;const data={op:'save',week:'2026-09-14',servings:2,menu,revision:0};await writeMealPlan(store,'a',data);assert.equal((await listMealPlans(store,'b')).length,0);const saved=(await listMealPlans(store,'a'))[0];assert.equal(saved.snapshot.length,21);assert.equal(saved.snapshot[0].steps.length>=3,true);await assert.rejects(()=>writeMealPlan(store,'b',{op:'delete',week:data.week,revision:1}));await assert.rejects(()=>writeMealPlan(store,'a',data));await writeMealPlan(store,'a',{...data,servings:4,revision:1});await assert.rejects(()=>writeMealPlan(store,'a',{...data,revision:1}));await assert.rejects(()=>writeMealPlan(store,'a',{...data,weight:70}));assert.equal((await listMealPlans(store,'a'))[0].servings,4);store.sql.prepare('DELETE FROM users WHERE id=?').run('a');assert.equal((await listMealPlans(store,'a')).length,0);}finally{store.sql.close();}});
 test('meal endpoint enforces login, origin, CSRF and validates before saving and loading',async()=>{const DB=db();try{DB.sql.prepare('UPDATE users SET adult_confirmed_at=?,consent_version=? WHERE id=?').run('2026-09-13',CONSENT_VERSION,'a');DB.sql.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,csrf) VALUES(?,?,?,?)').run(await sha256('a'.repeat(64)),'a','2099-01-01T00:00:00Z','csrf');const env={DB,AUTH_ENABLED:'true',PRIVACY_READY:'true',GOOGLE_CLIENT_ID:'test',GOOGLE_CLIENT_SECRET:'test',SITE_URL:'https://fitrooted.com'};const data={op:'save',menu:createWeek(recipes).menu,servings:1,week:'2026-09-14',revision:0};const req=(body=data,headers={})=>new Request('https://fitrooted.com/api/meal-plans',{method:'POST',headers:{cookie:'__Host-fitrooted='+'a'.repeat(64),origin:'https://fitrooted.com','x-csrf-token':'csrf','content-type':'application/json',...headers},body:JSON.stringify(body)});assert.equal((await handleMember(req(data,{cookie:''}),env)).status,401);assert.equal((await handleMember(req(data,{'x-csrf-token':'wrong'}),env)).status,403);assert.equal((await handleMember(req(data,{origin:'https://other.example'}),env)).status,403);assert.equal((await handleMember(req(),env)).status,200);const res=await handleMember(req({op:'list'}),env);assert.equal((await res.json()).plans.length,1);}finally{DB.sql.close();}});
