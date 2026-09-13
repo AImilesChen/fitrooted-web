@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {GoogleLogin} from './member-app';
 import {KnowledgeProvider,useKnowledge} from './knowledge-context';
 import {GuideStore} from './guide-store';
-import {WellnessHome,WellnessStart,ArticleWellnessAction} from './wellness';
+import {WellnessHome,WellnessStart,ArticleWellnessAction,WellnessCollection} from './wellness';
 import {WellnessMeals,WellnessSeasons} from './wellness-meals';
 import {useSearchParams} from 'next/navigation';
 import WellnessCalculation from './wellness-calculation';
@@ -44,6 +44,8 @@ export default function Site({path,query='',editorial={knowledgeNodes:[],sources
 if(path==='/')page=<Home/>;
 else if(path==='/start')page=<StartRouter/>;
 else if(path==='/knowledge/chinese-wellness')page=<WellnessHome/>;
+else if(path==='/knowledge/chinese-wellness/movement')page=<WellnessCollection goal="movement"/>;
+else if(path==='/knowledge/chinese-wellness/routines')page=<WellnessCollection goal="routine"/>;
 else if(path==='/knowledge/chinese-wellness/meals')page=<WellnessMeals/>;
 else if(path==='/knowledge/chinese-wellness/seasons'||path.startsWith('/knowledge/chinese-wellness/seasons/'))page=<WellnessSeasons season={path.split('/')[4]||'other'}/>;
 else if(path.startsWith('/knowledge')||path==='/search')page=<KnowledgeLibrary path={path} query={query}/>;
