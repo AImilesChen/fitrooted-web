@@ -56,6 +56,14 @@ export function MealPlanner(){
   try{sessionStorage.setItem(sessionKey,JSON.stringify({menu,servings,week,revision,dirty,expires:Date.now()+3600000}));}catch{}
  },[menu,servings,week,revision,dirty,ready]);
 
+ useEffect(()=>{
+  let wasOpen=false;
+  const before=()=>{const overview=document.querySelector('.meal-overview');if(overview){wasOpen=overview.open;overview.open=true;}};
+  const after=()=>{const overview=document.querySelector('.meal-overview');if(overview)overview.open=wasOpen;};
+  window.addEventListener('beforeprint',before);window.addEventListener('afterprint',after);
+  return ()=>{window.removeEventListener('beforeprint',before);window.removeEventListener('afterprint',after);};
+ },[]);
+
  const current=getRecipe(menu[day][slot],snapshot);
  const choices=mealCandidates(catalogRecipes,menu,day,slot,prefs,query);
  const start=Math.min(page*5,Math.max(0,Math.ceil(choices.length/5)-1)*5);
@@ -68,6 +76,7 @@ export function MealPlanner(){
  const selectSlot=(d,s)=>{setDay(d);setSlot(s);setPage(0);setAll(false);setQuery('');};
  const change=id=>{setMenu(previous=>previous.map((row,i)=>i===day?row.map((v,j)=>j===slot?id:v):row));touch();setMessage(`${getRecipe(id,snapshot).title} selected for ${days[day]} ${slots[slot].toLowerCase()}. Save your changes when ready.`);};
  const changePrefs=next=>{setPrefs(next);setPage(0);};
+ const changeWeek=e=>{const next=mondayForDate(e.currentTarget.value);setWeek(next);setRevision(0);touch();if(next!==e.currentTarget.value)setMessage('The week starts on Monday '+next+'.');};
 
  async function account(op,extra={}){
   setBusy(true);
@@ -107,7 +116,7 @@ export function MealPlanner(){
   {conflicts.length>0&&<p className="meal-note" role="alert">{conflicts.length} selected meals contain ingredients you have now excluded. Choose replacements or use “Suggest a different week”.</p>}
 
   <section className="meal-save" aria-label="Save your weekly menu">
-   <label>Week of<input type="date" value={week} onChange={e=>{const next=mondayForDate(e.target.value);setWeek(next);setRevision(0);touch();if(next!==e.target.value)setMessage('The week starts on Monday '+next+'.');}}/></label>
+   <label>Week of<input type="date" value={week} onInput={changeWeek} onChange={changeWeek}/></label>
    <span>{dirty?'Unsaved changes':revision?'Saved to your account':'Ready to customise'}</span>
    <button className="button" disabled={busy||!week} onClick={()=>account('save',{menu,servings,week,revision})}>{busy?'Please wait…':'Save this week'}</button>
    <button disabled={busy} onClick={()=>account('list')}>Refresh saved menus</button>
@@ -120,9 +129,9 @@ export function MealPlanner(){
    {saved.map(p=><div className="meal-saved-row" key={p.id}><button onClick={()=>{setWeek(p.week);setMenu(p.menu);setServings(p.servings);setRevision(p.revision);setSnapshot(p.snapshot);setChecked([]);setDirty(false);setMessage('Saved week '+p.week+' loaded, including its recipe versions.');}}>{p.week} · {p.servings} serving(s) · Open menu</button>{deleteWeek===p.week?<><button disabled={busy} onClick={()=>account('delete',{week:p.week,revision:p.revision})}>Confirm delete</button><button onClick={()=>setDeleteWeek('')}>Keep week</button></>:<button onClick={()=>setDeleteWeek(p.week)}>Delete</button>}</div>)}
   </details>
 
-  <section className="meal-week-summary" aria-label="Your seven-day menu"><h2>Your seven-day menu</h2>
+  <details className="meal-overview"><summary>Review or edit all 21 meals</summary><section className="meal-week-summary" aria-label="Your seven-day menu"><h2>Your seven-day menu</h2>
    {menu.map((row,d)=><div key={d}><h3>{days[d]}</h3>{row.map((id,s)=><button className="meal-summary-choice" key={s} aria-pressed={day===d&&slot===s} onClick={()=>selectSlot(d,s)}><strong>{slots[s]}</strong><span>{getRecipe(id,snapshot).title}</span><span aria-hidden="true">→</span></button>)}</div>)}
-  </section>
+  </section></details>
   <nav className="meal-day-tabs" aria-label="Choose a day">{days.map((name,i)=><button key={name} aria-pressed={day===i} onClick={()=>selectSlot(i,slot)}>{name.slice(0,3)}</button>)}</nav>
   <nav className="meal-slot-tabs" aria-label="Choose a meal">{slots.map((name,i)=><button key={name} aria-pressed={slot===i} onClick={()=>selectSlot(day,i)}>{name}</button>)}</nav>
   <h2>{days[day]} · {slots[slot]}</h2>
