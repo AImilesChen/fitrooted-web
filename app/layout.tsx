@@ -1,3 +1,4 @@
+import '../components/meal-center.css';
 import type {Metadata} from 'next';
 import '@fontsource/oswald/latin-500.css';
 import '@fontsource/bebas-neue/latin-400.css';

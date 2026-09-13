@@ -1,11 +1,12 @@
 "use client";
+import {MealPublication,MealPlanner,RecipeLibrary,RecipePage,SolarTerms} from './meal-center';
 import React,{useState,useEffect,useRef} from 'react';
 import Link from 'next/link';
 import {GoogleLogin} from './member-app';
 import {KnowledgeProvider,useKnowledge} from './knowledge-context';
 import {GuideStore} from './guide-store';
 import {WellnessHome,WellnessStart,ArticleWellnessAction,WellnessCollection} from './wellness';
-import {WellnessMeals,WellnessSeasons} from './wellness-meals';
+import {WellnessSeasons} from './wellness-meals';
 import {useSearchParams} from 'next/navigation';
 import WellnessCalculation from './wellness-calculation';
 import StartingPoint from './starting-point';
@@ -46,7 +47,10 @@ else if(path==='/start')page=<StartRouter/>;
 else if(path==='/knowledge/chinese-wellness')page=<WellnessHome/>;
 else if(path==='/knowledge/chinese-wellness/movement')page=<WellnessCollection goal="movement"/>;
 else if(path==='/knowledge/chinese-wellness/routines')page=<WellnessCollection goal="routine"/>;
-else if(path==='/knowledge/chinese-wellness/meals')page=<WellnessMeals/>;
+else if(path==='/knowledge/chinese-wellness/meals')page=<MealPlanner/>;
+else if(path==='/knowledge/chinese-wellness/recipes')page=<RecipeLibrary/>;
+else if(path.startsWith('/knowledge/chinese-wellness/recipes/'))page=<RecipePage id={path.split('/')[4]}/>;
+else if(path==='/knowledge/chinese-wellness/solar-terms'||path.startsWith('/knowledge/chinese-wellness/solar-terms/'))page=<SolarTerms id={path.split('/')[4]}/>;
 else if(path==='/knowledge/chinese-wellness/seasons'||path.startsWith('/knowledge/chinese-wellness/seasons/'))page=<WellnessSeasons season={path.split('/')[4]||'other'}/>;
 else if(path.startsWith('/knowledge')||path==='/search')page=<KnowledgeLibrary path={path} query={query}/>;
 else if(path.startsWith('/answers/'))page=<><AnswerPage path={path}/><ArticleWellnessAction slug={path.split('/').pop()}/></>;
@@ -62,6 +66,7 @@ else if(path==='/login')page=<GoogleLogin/>;
 else if(path==='/checkout/return')page=<CheckoutReturn/>;
 else if(path==='/404')page=<><I label="404" title="That page is not here"/><B to="/">Back to home</B></>;
 else page=<Unavailable title={path==='/checkout/return'?'Unable to verify an order':path==='/auth/callback'?'Sign-in is not available yet':'Your space is coming soon'}/>;
+if(path.startsWith('/knowledge/chinese-wellness/recipes')||path==='/knowledge/chinese-wellness/meals')page=<MealPublication>{page}</MealPublication>;
 return <KnowledgeProvider value={editorial}><a className="skip" href="#main">Skip to content</a><div className="release-status">Free starting points and fitness answers with sources you can check.</div><header><L to="/" className="brand">FitRooted</L><button ref={menuButton} className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-nav"><List size={25}/></button><nav onClick={e=>{if(e.target.closest('a'))setMenu(false);}} id="primary-nav" className={menu?'open':''}><L to="/knowledge">Knowledge</L><L to="/start">Start Here</L><L to="/guides">Digital Shop</L><L to="/knowledge/chinese-wellness">Chinese Wellness</L><L to="/ai">AI Assistant</L><L to="/pricing">AI Plans</L><MySpaceMenu/></nav><AccountLink/></header><main id="main" tabIndex={-1}>{path==='/'?page:<div className="page">{page}</div>}</main><Footer/>{['/','/start','/ai','/knowledge','/search'].includes(path)||path.startsWith('/answers/')||path.startsWith('/knowledge/')?<AssistantPanel contextSlug={path.startsWith('/answers/')?path.split('/').pop():''}/>:null}</KnowledgeProvider>;
 }
 
