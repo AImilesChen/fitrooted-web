@@ -7,9 +7,9 @@ import {publicationIssues} from '../lib/content-gate.mjs';
 import {routeMap} from '../lib/routes.mjs';
 
 test('full content baseline keeps twenty core answers plus three auxiliary wellness answers',()=>{
- assert.equal(contentCoverage.core_answers,20);
- assert.equal(contentCoverage.wellness_answers,3);
- assert.equal(contentCoverage.public_answers,23);
+ assert.equal(contentCoverage.core_answers,25);
+ assert.equal(contentCoverage.wellness_answers,6);
+ assert.equal(contentCoverage.public_answers,31);
  assert.ok(contentCoverage.evidence_records>=40);
  assert.equal(contentCoverage.independent_professionally_reviewed,0);
  assert.equal(new Set(knowledgeNodes.map(node=>node.slug)).size,knowledgeNodes.length);

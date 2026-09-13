@@ -4,6 +4,10 @@ import Link from 'next/link';
 import {GoogleLogin} from './member-app';
 import {KnowledgeProvider,useKnowledge} from './knowledge-context';
 import {GuideStore} from './guide-store';
+import {WellnessHome,WellnessStart,ArticleWellnessAction} from './wellness';
+import {WellnessMeals,WellnessSeasons} from './wellness-meals';
+import {useSearchParams} from 'next/navigation';
+import WellnessCalculation from './wellness-calculation';
 import StartingPoint from './starting-point';
 import MySpaceMenu from './my-space-menu';
 import HomeStartingGoals from './home-starting-goals';
@@ -38,16 +42,19 @@ function Unavailable({title='Not open yet'}){return <><I label="FITROOTED / COMI
 function Contact({withdraw}){return <><I label="SUPPORT" title={withdraw?'Contract withdrawal':'Contact FitRooted'}/><N>For questions or corrections, email hello@fitrooted.com. Purchases are not open yet.</N><p><a href="mailto:hello@fitrooted.com">Open your email app to contact FitRooted</a></p><B secondary to="/">Back to home</B></>}
 export default function Site({path,query='',editorial={knowledgeNodes:[],sources:[]}}){const [menu,setMenu]=useState(false);const menuButton=useRef(null);useEffect(()=>{if(!menu)return;const close=e=>{if(e.key==='Escape'){setMenu(false);menuButton.current?.focus();}};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close);},[menu]);let page;
 if(path==='/')page=<Home/>;
-else if(path==='/start')page=<StartingPoint/>;
+else if(path==='/start')page=<StartRouter/>;
+else if(path==='/knowledge/chinese-wellness')page=<WellnessHome/>;
+else if(path==='/knowledge/chinese-wellness/meals')page=<WellnessMeals/>;
+else if(path==='/knowledge/chinese-wellness/seasons'||path.startsWith('/knowledge/chinese-wellness/seasons/'))page=<WellnessSeasons season={path.split('/')[4]||'other'}/>;
 else if(path.startsWith('/knowledge')||path==='/search')page=<KnowledgeLibrary path={path} query={query}/>;
-else if(path.startsWith('/answers/'))page=<AnswerPage path={path}/>;
+else if(path.startsWith('/answers/'))page=<><AnswerPage path={path}/><ArticleWellnessAction slug={path.split('/').pop()}/></>;
 else if(path.startsWith('/guides'))page=<GuideStore detail={path!=='/guides'}/>;
 else if(path==='/ai')page=<Ai/>;
 else if(path==='/pricing')page=<><I label="AI MEMBERSHIP" title="Keep asking. Keep learning.">Choose an AI allowance for your knowledge-library questions. Public articles are free. Downloadable guides are sold separately in Digital Shop.</I><Prices/><Faq/></>;
 else if(path==='/contact'||path==='/withdraw')page=<Contact withdraw={path==='/withdraw'}/>;
 else if(policies[path])page=<Policy path={path}/>;
 else if(path==='/methodology')page=<ReadingMethodology/>;
-else if(path==='/sources'||path.startsWith('/sources/'))page=<SourceLibrary path={path}/>;
+else if(path==='/sources'||path.startsWith('/sources/'))page=<><SourceLibrary path={path}/>{path==='/sources/wellness-cofid'&&<WellnessCalculation/>}</>;
 else if(['/about'].includes(path))page=<Editorial path={path}/>;
 else if(path==='/login')page=<GoogleLogin/>;
 else if(path==='/checkout/return')page=<CheckoutReturn/>;
@@ -56,3 +63,5 @@ else page=<Unavailable title={path==='/checkout/return'?'Unable to verify an ord
 return <KnowledgeProvider value={editorial}><a className="skip" href="#main">Skip to content</a><div className="release-status">Free starting points and fitness answers with sources you can check.</div><header><L to="/" className="brand">FitRooted</L><button ref={menuButton} className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-nav"><List size={25}/></button><nav onClick={e=>{if(e.target.closest('a'))setMenu(false);}} id="primary-nav" className={menu?'open':''}><L to="/knowledge">Knowledge</L><L to="/start">Start Here</L><L to="/guides">Digital Shop</L><L to="/knowledge/chinese-wellness">Chinese Wellness</L><L to="/ai">AI Assistant</L><L to="/pricing">AI Plans</L><MySpaceMenu/></nav><AccountLink/></header><main id="main" tabIndex={-1}>{path==='/'?page:<div className="page">{page}</div>}</main><Footer/>{['/','/start','/ai','/knowledge','/search'].includes(path)||path.startsWith('/answers/')||path.startsWith('/knowledge/')?<AssistantPanel contextSlug={path.startsWith('/answers/')?path.split('/').pop():''}/>:null}</KnowledgeProvider>;
 }
 
+
+function StartRouter(){const params=useSearchParams();return params.get('topic')==='wellness'?<WellnessStart/>:<StartingPoint/>;}

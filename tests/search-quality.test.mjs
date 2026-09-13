@@ -42,8 +42,8 @@ test('weak related reading is distinct from direct results and respects publicat
  assert.equal(direct.length,0);assert.ok(related.length>0);
  assert.ok(related.every(item=>!direct.some(answer=>answer.slug===item.slug)));
  const unavailable=sources.map(source=>source.id==='hhs-2018'?{...source,withdrawn_at:'2026-09-07'}:source);
- assert.deepEqual(relatedSearch(knowledgeNodes,unavailable,question),[]);
- assert.deepEqual(publicSearch(knowledgeNodes,unavailable,'beginner'),[]);
+ assert.ok(relatedSearch(knowledgeNodes,unavailable,question).every(r=>!knowledgeNodes.find(n=>n.slug===r.slug).claims.some(c=>c.source_id==='hhs-2018')));
+ assert.ok(publicSearch(knowledgeNodes,unavailable,'beginner').every(r=>!knowledgeNodes.find(n=>n.slug===r.slug).claims.some(c=>c.source_id==='hhs-2018')));
  assert.equal(publicSearch(knowledgeNodes,sources,'').length,knowledgeNodes.length);
  assert.deepEqual(relatedSearch(knowledgeNodes,sources,''),[]);
 });

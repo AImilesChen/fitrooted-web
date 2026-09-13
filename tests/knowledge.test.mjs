@@ -22,7 +22,9 @@ test('ordinary beginner questions and common variants rank the intended answer f
  assert.equal(publicSearch(knowledgeNodes,sources,'').length,knowledgeNodes.length);
 });
 test('a withdrawn handbook removes its answers from retrieval and internal evidence is not serialized',()=>{
- assert.deepEqual(publicSearch(knowledgeNodes,sources.map(s=>s.id==='hhs-2018'?{...s,withdrawn_at:'2026-09-07'}:s),''),[]);
+ const remaining=publicSearch(knowledgeNodes,sources.map(s=>s.id==='hhs-2018'?{...s,withdrawn_at:'2026-09-07'}:s),'');
+ assert.equal(remaining.length,8);
+ assert.ok(remaining.every(r=>!knowledgeNodes.find(n=>n.slug===r.slug).claims.some(c=>c.source_id==='hhs-2018')));
  const result=publicSearch(knowledgeNodes,sources,'beginner')[0];
  assert.equal('claims' in result,false);assert.equal('reviewer' in result,false);
 });

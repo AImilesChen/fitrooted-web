@@ -24,6 +24,6 @@ test('verified stream completes with full source data; failed requests never lea
  await assert.rejects(()=>readChatStream(new Response('event: text\ndata: {"text":"incomplete"}\n\n',{headers:{'Content-Type':'text/event-stream'}})),/Incomplete stream/);
 });
 test('public editorial payload excludes private rights evidence and withdrawn source articles',()=>{
- const payload=publicEditorial({knowledgeNodes,sources:sources.map(s=>({...s,proof_ref:'private-proof',rights_owner:'private-owner'}))});assert.equal(payload.knowledgeNodes.length,23);assert.doesNotMatch(JSON.stringify(payload),/private-proof|private-owner|proof_ref/);
+ const payload=publicEditorial({knowledgeNodes,sources:sources.map(s=>({...s,proof_ref:'private-proof',rights_owner:'private-owner'}))});assert.equal(payload.knowledgeNodes.length,31);assert.doesNotMatch(JSON.stringify(payload),/private-proof|private-owner|proof_ref/);
  const withdrawn=publicEditorial({knowledgeNodes,sources:sources.map(s=>({...s,withdrawn_at:'2026-09-07'}))});assert.equal(withdrawn.knowledgeNodes.length,0);
 });
