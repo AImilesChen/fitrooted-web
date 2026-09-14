@@ -1,4 +1,5 @@
 "use client";
+import {MovementHome,MovementCourse} from './movement-courses';
 import {MealPublication,MealPlanner,RecipeLibrary,RecipePage,SolarTerms} from './meal-center';
 import React,{useState,useEffect,useRef} from 'react';
 import Link from 'next/link';
@@ -45,7 +46,8 @@ export default function Site({path,query='',editorial={knowledgeNodes:[],sources
 if(path==='/')page=<Home/>;
 else if(path==='/start')page=<StartRouter/>;
 else if(path==='/knowledge/chinese-wellness')page=<WellnessHome/>;
-else if(path==='/knowledge/chinese-wellness/movement')page=<WellnessCollection goal="movement"/>;
+else if(path==='/knowledge/chinese-wellness/movement')page=<MovementHome/>;
+else if(path.startsWith('/knowledge/chinese-wellness/movement/'))page=<MovementCourse key={path} courseId={path.split('/')[4]} lessonId={path.split('/')[5]}/>;
 else if(path==='/knowledge/chinese-wellness/routines')page=<WellnessCollection goal="routine"/>;
 else if(path==='/knowledge/chinese-wellness/meals')page=<MealPlanner/>;
 else if(path==='/knowledge/chinese-wellness/recipes')page=<RecipeLibrary/>;

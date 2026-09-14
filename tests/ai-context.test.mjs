@@ -6,6 +6,8 @@ const node={id:'n',slug:'two-days-a-week',title:'Two workout days',description:'
 const fixture=(overrides={})=>({nodes:[structuredClone(node)],sources:[structuredClone(book)],...overrides});
 function provider(){const calls=[];const results=[{allowed:true},{answer:'As a scheduling suggestion, pick a familiar appointment.',source_ids:['n']},{safe:true,supported:true}];return {calls,call:async messages=>{calls.push(messages);return results.shift();}};}
 
+test('current course notes reach generation and review, and a newer unit takes precedence over history',async()=>{const p=provider();const n={...structuredClone(node),slug:'wellness-baduanjin'};const q='[course:baduanjin] [lesson:movements-5-6] Help me plan my learning.';const result=await answerQuestion({},q,[{question:'[course:baduanjin] [lesson:prepare] Previous unit',answer:'Old discussion.'}],{},fixture({nodes:[n],contextSlug:n.slug,call:p.call}));for(const i of [1,2]){const d=JSON.parse(p.calls[i][1].content);assert.equal(d.evidence[0].content.movement_study_notes[0].title,'Baduanjin · 八段锦 — 5–6 · Shift the body & lower the hands');}assert.ok(result.sources.some(s=>s.url.endsWith('/baduanjin/movements-5-6')));});
+
 test('unknown follow-up needs an article or a relevant prior user question',async()=>{
  const p=provider();await assert.rejects(()=>answerQuestion({},'What about that?',[],{},fixture({call:p.call})),e=>e.code==='SOURCE_UNAVAILABLE');assert.equal(p.calls.length,0);
  const answer=await answerQuestion({},'What about that?',[],{},fixture({call:p.call,contextSlug:node.slug}));assert.equal(answer.sources[0].url,'/answers/two-days-a-week');
