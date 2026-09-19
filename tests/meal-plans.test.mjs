@@ -11,13 +11,32 @@ import {routeMap} from '../lib/routes.mjs';
 import {handleMember} from '../lib/member-api.mjs';
 import {sha256} from '../lib/member-store.mjs';
 import {CONSENT_VERSION} from '../lib/member-domain.mjs';
+import {appendToWeek} from '../lib/dish-plan.mjs';
 function db(){const sql=new DatabaseSync(':memory:');for(const f of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')).sort())sql.exec(readFileSync(new URL('../migrations/'+f,import.meta.url),'utf8'));for(const id of ['a','b'])sql.prepare('INSERT INTO users(id,google_sub,email,created_at) VALUES(?,?,?,?)').run(id,id,id,'2026-01-01');return {sql,prepare:q=>({bind:(...v)=>({run:async()=>({meta:{changes:Number(sql.prepare(q).run(...v).changes)}}),first:async()=>sql.prepare(q).get(...v)||null,all:async()=>({results:sql.prepare(q).all(...v)})})})};}
+test('two authenticated sessions save, append and reload ticks, with stale updates rejected',async()=>{
+ const DB=db();try{
+  DB.sql.prepare('UPDATE users SET adult_confirmed_at=?,consent_version=? WHERE id=?').run('2026-09-13',CONSENT_VERSION,'a');
+  for(const token of ['c','d'])DB.sql.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,csrf) VALUES(?,?,?,?)').run(await sha256(token.repeat(64)),'a','2099-01-01T00:00:00Z','csrf-'+token);
+  const env={DB,AUTH_ENABLED:'true',PRIVACY_READY:'true',GOOGLE_CLIENT_ID:'test',GOOGLE_CLIENT_SECRET:'test',SITE_URL:'https://fitrooted.com'};
+  const request=(token,body)=>handleMember(new Request('https://fitrooted.com/api/meal-plans',{method:'POST',headers:{cookie:'__Host-fitrooted='+token.repeat(64),origin:'https://fitrooted.com','x-csrf-token':'csrf-'+token,'content-type':'application/json'},body:JSON.stringify(body)}),env);
+  const dishes=emptyDishWeek();dishes[0][1]=[{id:'mushroom-steamed-chicken',servings:2}];
+  const shoppingState={chicken:{state:'bought',grams:300}};
+  assert.equal((await request('c',{op:'save',dishes,week:'2026-09-21',servings:2,revision:0,shoppingState})).status,200);
+  const first=(await (await request('d',{op:'list'})).json()).plans[0];assert.deepEqual(first.shoppingState,shoppingState);
+  const next=appendToWeek({week:'2026-09-14',dirty:false,dishes:emptyDishWeek()},first,{week:first.week,day:0,slot:1,entry:{id:'garlic-broccoli',servings:1},all:recipes});
+  const payload={op:'save',week:next.week,dishes:next.dishes,servings:2,revision:next.revision,shoppingState:next.shoppingState};
+  assert.equal((await request('d',payload)).status,200);
+  const reloaded=(await (await request('c',{op:'list'})).json()).plans[0];assert.equal(reloaded.dishes[0][1].length,2);assert.deepEqual(reloaded.shoppingState,shoppingState);assert.equal(reloaded.snapshot.length,2);
+  assert.equal((await request('c',payload)).status,409);
+  assert.deepEqual((await (await request('d',{op:'list'})).json()).plans[0],reloaded);
+ }finally{DB.sql.close();}
+});
 test('curated catalogue has illustrated independent methods, valid routes and honest repeat handling',()=>{
  assert.equal(catalogRecipes.filter(r=>r.cuisine==='chinese').length,60);
- assert.equal(catalogRecipes.length,79);
- assert.equal(catalogRecipes.filter(r=>r.kind==='breakfast').length,19);
+ assert.equal(catalogRecipes.length,80);
+ assert.equal(catalogRecipes.filter(r=>r.kind==='breakfast').length,20);
  assert.ok(new Set(catalogRecipes.map(r=>r.method)).size>=20);
- for(const r of catalogRecipes){assert.ok(!r.legacy);assert.ok(existsSync(new URL('../public/images/wellness/'+r.image+'.webp',import.meta.url)));assert.ok(routeMap.has('/knowledge/chinese-wellness/recipes/'+r.id));assert.ok(nutrition(r).kcal>0);assert.ok(mealQuestion(r).length<=1200);}
+ for(const r of catalogRecipes){assert.ok(!r.legacy);assert.ok(r.image?existsSync(new URL('../public/images/wellness/'+r.image+'.webp',import.meta.url)):r.family==='oat porridge');assert.ok(routeMap.has('/knowledge/chinese-wellness/recipes/'+r.id));assert.ok(nutrition(r).kcal>0);assert.ok(mealQuestion(r).length<=1200);}
  const first=createWeek(recipes);assert.equal(new Set(first.menu.flat()).size,21);assert.deepEqual(first.warnings,[]);
  const second=createWeek(recipes,{},first.menu.flat());assert.equal(new Set(second.menu.flat()).size,21);assert.ok(Array.isArray(second.warnings));
  assert.ok(new Set([...first.menu.flat(),...second.menu.flat()]).size>21);
@@ -29,7 +48,7 @@ test('curated catalogue has illustrated independent methods, valid routes and ho
 test('meal candidates rotate, retain access to all dishes and avoid the same-day choice',()=>{
  const menu=createWeek(recipes).menu;
  const lunch=mealCandidates(recipes,menu,0,1),dinner=mealCandidates(recipes,menu,0,2),tuesday=mealCandidates(recipes,menu,1,1);
- assert.equal(lunch.length,42);assert.equal(new Set(lunch.map(r=>r.id)).size,42);
+ assert.equal(lunch.length,41);assert.equal(new Set(lunch.map(r=>r.id)).size,41);assert.ok(!lunch.some(r=>r.id==='tofu-oat-patties'));assert.equal(mealCandidates(recipes,menu,0,1,{maxTime:10000}).length,43);
  assert.notDeepEqual(lunch.slice(0,5).map(r=>r.id),dinner.slice(0,5).map(r=>r.id));
  assert.notDeepEqual(lunch.slice(0,5).map(r=>r.id),tuesday.slice(0,5).map(r=>r.id));
  assert.ok(!lunch.slice(0,5).some(r=>menu[0].includes(r.id)));

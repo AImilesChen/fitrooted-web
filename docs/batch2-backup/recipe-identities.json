@@ -1,0 +1,4663 @@
+[
+  {
+    "id": "banana-oats",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "milk",
+        200
+      ],
+      [
+        "banana",
+        100
+      ]
+    ],
+    "time": 10
+  },
+  {
+    "id": "apple-oats",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "milk",
+        200
+      ],
+      [
+        "apple",
+        120
+      ]
+    ],
+    "time": 12
+  },
+  {
+    "id": "egg-congee",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        60
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        80
+      ],
+      [
+        "carrot",
+        80
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "tofu-rice",
+    "legacy": false,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        150
+      ],
+      [
+        "carrot",
+        80
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "tomato-egg",
+    "legacy": false,
+    "items": [
+      [
+        "egg",
+        150
+      ],
+      [
+        "tomato",
+        200
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "mushroom-noodles",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        80
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "mushroom",
+        150
+      ],
+      [
+        "cabbage",
+        150
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "pea-rice",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        80
+      ],
+      [
+        "egg",
+        150
+      ],
+      [
+        "peas",
+        120
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "cabbage-tofu",
+    "legacy": false,
+    "items": [
+      [
+        "tofu",
+        200
+      ],
+      [
+        "cabbage",
+        200
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "broccoli-noodles",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        80
+      ],
+      [
+        "egg",
+        150
+      ],
+      [
+        "broccoli",
+        180
+      ],
+      [
+        "carrot",
+        80
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "garlic-spinach",
+    "legacy": false,
+    "items": [
+      [
+        "spinach",
+        200
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "oil",
+        5
+      ],
+      [
+        "soy-sauce",
+        4
+      ]
+    ],
+    "time": 12
+  },
+  {
+    "id": "hand-torn-cabbage",
+    "legacy": false,
+    "items": [
+      [
+        "cabbage",
+        250
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "oil",
+        6
+      ],
+      [
+        "vinegar",
+        5
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 15
+  },
+  {
+    "id": "vinegar-potato-shreds",
+    "legacy": false,
+    "items": [
+      [
+        "potato",
+        200
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "oil",
+        6
+      ],
+      [
+        "vinegar",
+        8
+      ],
+      [
+        "spring-onion",
+        10
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "celery-tofu-stir-fry",
+    "legacy": false,
+    "items": [
+      [
+        "celery",
+        150
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "soy-sauce",
+        5
+      ],
+      [
+        "oil",
+        6
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "sesame-spinach-salad",
+    "legacy": false,
+    "items": [
+      [
+        "spinach",
+        200
+      ],
+      [
+        "sesame",
+        5
+      ],
+      [
+        "vinegar",
+        5
+      ],
+      [
+        "soy-sauce",
+        4
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "steamed-garlic-aubergine",
+    "legacy": false,
+    "items": [
+      [
+        "aubergine",
+        250
+      ],
+      [
+        "garlic",
+        6
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "vinegar",
+        5
+      ],
+      [
+        "oil",
+        4
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "scallion-tofu",
+    "legacy": false,
+    "items": [
+      [
+        "tofu",
+        200
+      ],
+      [
+        "spring-onion",
+        20
+      ],
+      [
+        "soy-sauce",
+        5
+      ],
+      [
+        "sesame",
+        3
+      ]
+    ],
+    "time": 15
+  },
+  {
+    "id": "stir-fried-beansprouts",
+    "legacy": false,
+    "items": [
+      [
+        "beansprouts",
+        200
+      ],
+      [
+        "carrot",
+        50
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "oil",
+        5
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 15
+  },
+  {
+    "id": "radish-pork-soup",
+    "legacy": false,
+    "items": [
+      [
+        "radish",
+        200
+      ],
+      [
+        "pork",
+        120
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "chicken-sweetcorn-soup",
+    "legacy": false,
+    "items": [
+      [
+        "chicken",
+        100
+      ],
+      [
+        "sweetcorn",
+        120
+      ],
+      [
+        "egg",
+        50
+      ],
+      [
+        "spring-onion",
+        10
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "fish-tofu-soup",
+    "legacy": false,
+    "items": [
+      [
+        "fish",
+        140
+      ],
+      [
+        "tofu",
+        120
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "spring-onion",
+        10
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "shrimp-tofu-pot",
+    "legacy": false,
+    "items": [
+      [
+        "prawns",
+        120
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        5
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "scallion-beef",
+    "legacy": false,
+    "items": [
+      [
+        "beef",
+        150
+      ],
+      [
+        "spring-onion",
+        60
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        7
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "steamed-pork-patty",
+    "legacy": false,
+    "items": [
+      [
+        "pork",
+        150
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "oil",
+        3
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "chicken-potato-braise",
+    "legacy": false,
+    "items": [
+      [
+        "chicken",
+        150
+      ],
+      [
+        "potato",
+        150
+      ],
+      [
+        "carrot",
+        80
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "pork-egg-stir-fry",
+    "legacy": false,
+    "items": [
+      [
+        "pork",
+        100
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "cucumber",
+        120
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "oil",
+        7
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "pork-cabbage-dumplings",
+    "legacy": false,
+    "items": [
+      [
+        "flour",
+        100
+      ],
+      [
+        "pork",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "ginger",
+        4
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "oil",
+        3
+      ]
+    ],
+    "time": 65
+  },
+  {
+    "id": "pork-spinach-wontons",
+    "legacy": false,
+    "items": [
+      [
+        "flour",
+        80
+      ],
+      [
+        "pork",
+        80
+      ],
+      [
+        "spinach",
+        80
+      ],
+      [
+        "ginger",
+        4
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "spring-onion",
+        10
+      ]
+    ],
+    "time": 60
+  },
+  {
+    "id": "scallion-flatbread",
+    "legacy": false,
+    "items": [
+      [
+        "flour",
+        100
+      ],
+      [
+        "spring-onion",
+        25
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "potato-egg-pancakes",
+    "legacy": false,
+    "items": [
+      [
+        "potato",
+        180
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "flour",
+        20
+      ],
+      [
+        "spring-onion",
+        15
+      ],
+      [
+        "oil",
+        6
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "scallion-oil-noodles",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        80
+      ],
+      [
+        "spring-onion",
+        40
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "tomato-egg-noodle-soup",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        60
+      ],
+      [
+        "tomato",
+        180
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "oil",
+        4
+      ],
+      [
+        "soy-sauce",
+        4
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "radish-egg-pancakes",
+    "legacy": false,
+    "items": [
+      [
+        "radish",
+        180
+      ],
+      [
+        "flour",
+        60
+      ],
+      [
+        "egg",
+        50
+      ],
+      [
+        "spring-onion",
+        15
+      ],
+      [
+        "oil",
+        6
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "mung-bean-soup",
+    "legacy": false,
+    "items": [
+      [
+        "mung-beans",
+        50
+      ],
+      [
+        "sugar",
+        8
+      ]
+    ],
+    "time": 65
+  },
+  {
+    "id": "ginger-sweet-potato-soup",
+    "legacy": false,
+    "items": [
+      [
+        "sweet-potato",
+        180
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "sugar",
+        6
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "pumpkin-milk-soup",
+    "legacy": false,
+    "items": [
+      [
+        "pumpkin",
+        180
+      ],
+      [
+        "milk",
+        150
+      ],
+      [
+        "sugar",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "sesame-sweet-potato-cakes",
+    "legacy": false,
+    "items": [
+      [
+        "sweet-potato",
+        180
+      ],
+      [
+        "flour",
+        40
+      ],
+      [
+        "sesame",
+        6
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "radish-beef-pot",
+    "legacy": false,
+    "items": [
+      [
+        "radish",
+        200
+      ],
+      [
+        "beef",
+        140
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "egg-stuffed-aubergine",
+    "legacy": false,
+    "items": [
+      [
+        "aubergine",
+        200
+      ],
+      [
+        "pork",
+        120
+      ],
+      [
+        "ginger",
+        4
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "oil",
+        6
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "sesame-cucumber-noodles",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        80
+      ],
+      [
+        "cucumber",
+        120
+      ],
+      [
+        "sesame",
+        10
+      ],
+      [
+        "soy-sauce",
+        6
+      ],
+      [
+        "vinegar",
+        6
+      ],
+      [
+        "oil",
+        3
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "steamed-radish-meatballs",
+    "legacy": false,
+    "items": [
+      [
+        "radish",
+        100
+      ],
+      [
+        "pork",
+        140
+      ],
+      [
+        "flour",
+        10
+      ],
+      [
+        "ginger",
+        4
+      ],
+      [
+        "soy-sauce",
+        6
+      ]
+    ],
+    "time": 35
+  },
+  {
+    "id": "chicken-ginger-congee",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "chicken",
+        100
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "spring-onion",
+        10
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 50
+  },
+  {
+    "id": "pumpkin-rice-breakfast",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "pumpkin",
+        150
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "spring-onion-egg-pancake",
+    "legacy": false,
+    "items": [
+      [
+        "flour",
+        60
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spring-onion",
+        20
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "corn-egg-noodle-breakfast",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "sweetcorn",
+        80
+      ],
+      [
+        "spring-onion",
+        10
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "mushroom-steamed-chicken",
+    "legacy": false,
+    "items": [
+      [
+        "chicken",
+        150
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 35
+  },
+  {
+    "id": "ginger-steamed-fish",
+    "legacy": false,
+    "items": [
+      [
+        "fish",
+        160
+      ],
+      [
+        "ginger",
+        8
+      ],
+      [
+        "spring-onion",
+        15
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "broccoli-beef-rice",
+    "legacy": false,
+    "items": [
+      [
+        "beef",
+        140
+      ],
+      [
+        "broccoli",
+        180
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "carrot-pork-noodles",
+    "legacy": false,
+    "items": [
+      [
+        "pork",
+        130
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "noodles",
+        70
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "shrimp-egg-rice",
+    "legacy": false,
+    "items": [
+      [
+        "prawns",
+        120
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "rice",
+        70
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "spring-onion",
+        15
+      ],
+      [
+        "oil",
+        7
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "aubergine-tofu-rice",
+    "legacy": false,
+    "items": [
+      [
+        "aubergine",
+        180
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        7
+      ]
+    ],
+    "time": 35
+  },
+  {
+    "id": "chicken-cabbage-noodle-soup",
+    "legacy": false,
+    "items": [
+      [
+        "chicken",
+        140
+      ],
+      [
+        "cabbage",
+        180
+      ],
+      [
+        "noodles",
+        70
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "spring-onion",
+        15
+      ],
+      [
+        "soy-sauce",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "tomato-potato-beef",
+    "legacy": false,
+    "items": [
+      [
+        "beef",
+        140
+      ],
+      [
+        "tomato",
+        180
+      ],
+      [
+        "potato",
+        120
+      ],
+      [
+        "ginger",
+        5
+      ],
+      [
+        "soy-sauce",
+        8
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 55
+  },
+  {
+    "id": "garlic-broccoli",
+    "legacy": false,
+    "items": [
+      [
+        "broccoli",
+        200
+      ],
+      [
+        "garlic",
+        5
+      ],
+      [
+        "oil",
+        5
+      ],
+      [
+        "soy-sauce",
+        4
+      ]
+    ],
+    "time": 15
+  },
+  {
+    "id": "cucumber-vinegar-salad",
+    "legacy": false,
+    "items": [
+      [
+        "cucumber",
+        200
+      ],
+      [
+        "garlic",
+        3
+      ],
+      [
+        "vinegar",
+        10
+      ],
+      [
+        "soy-sauce",
+        5
+      ]
+    ],
+    "time": 15
+  },
+  {
+    "id": "ginger-steamed-pumpkin",
+    "legacy": false,
+    "items": [
+      [
+        "pumpkin",
+        200
+      ],
+      [
+        "ginger",
+        4
+      ],
+      [
+        "oil",
+        3
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "tomato-egg-soup",
+    "legacy": false,
+    "items": [
+      [
+        "tomato",
+        150
+      ],
+      [
+        "egg",
+        50
+      ],
+      [
+        "spring-onion",
+        10
+      ],
+      [
+        "oil",
+        3
+      ],
+      [
+        "soy-sauce",
+        4
+      ]
+    ],
+    "time": 15
+  },
+  {
+    "id": "steamed-pear",
+    "legacy": false,
+    "items": [
+      [
+        "pear",
+        180
+      ],
+      [
+        "sugar",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "steamed-milk-egg",
+    "legacy": false,
+    "items": [
+      [
+        "milk",
+        120
+      ],
+      [
+        "egg",
+        50
+      ],
+      [
+        "sugar",
+        8
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "banana-oat-pancakes",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "banana",
+        120
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "apple-oat-bake",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "apple",
+        120
+      ],
+      [
+        "milk",
+        180
+      ],
+      [
+        "egg",
+        50
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "spinach-omelette-rice",
+    "legacy": false,
+    "items": [
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        80
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "carrot-oat-fritters",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "milk",
+        50
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "steamed-egg-breakfast",
+    "legacy": false,
+    "items": [
+      [
+        "egg",
+        100
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "tofu-breakfast-scramble",
+    "legacy": false,
+    "items": [
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        150
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 25
+  },
+  {
+    "id": "pea-oat-breakfast-soup",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "peas",
+        150
+      ],
+      [
+        "tofu",
+        120
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "stuffed-cabbage-rolls",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        60
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cabbage",
+        200
+      ],
+      [
+        "carrot",
+        80
+      ],
+      [
+        "tomato",
+        150
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "stuffed-tomatoes",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        60
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        300
+      ],
+      [
+        "spinach",
+        80
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "tofu-oat-patties",
+    "legacy": false,
+    "items": [
+      [
+        "oats",
+        65
+      ],
+      [
+        "tofu",
+        200
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "broccoli-frittata",
+    "legacy": false,
+    "items": [
+      [
+        "egg",
+        150
+      ],
+      [
+        "broccoli",
+        150
+      ],
+      [
+        "milk",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 35
+  },
+  {
+    "id": "mushroom-rice-bake",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        70
+      ],
+      [
+        "mushroom",
+        150
+      ],
+      [
+        "peas",
+        120
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "milk",
+        80
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "roasted-tofu-tray",
+    "legacy": false,
+    "items": [
+      [
+        "tofu",
+        200
+      ],
+      [
+        "broccoli",
+        150
+      ],
+      [
+        "carrot",
+        120
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "egg-drop-noodle-soup",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        70
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        200
+      ],
+      [
+        "spinach",
+        80
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "cabbage-noodle-pancake",
+    "legacy": false,
+    "items": [
+      [
+        "noodles",
+        65
+      ],
+      [
+        "egg",
+        150
+      ],
+      [
+        "cabbage",
+        150
+      ],
+      [
+        "carrot",
+        80
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "pea-soup-oatcakes",
+    "legacy": false,
+    "items": [
+      [
+        "peas",
+        180
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "stuffed-mushrooms",
+    "legacy": false,
+    "items": [
+      [
+        "mushroom",
+        200
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 40
+  },
+  {
+    "id": "tomato-baked-eggs",
+    "legacy": false,
+    "items": [
+      [
+        "egg",
+        150
+      ],
+      [
+        "tomato",
+        250
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "spinach-rice-cakes",
+    "legacy": false,
+    "items": [
+      [
+        "rice",
+        65
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        8
+      ]
+    ],
+    "time": 35
+  },
+  {
+    "id": "carrot-tofu-soup",
+    "legacy": false,
+    "items": [
+      [
+        "carrot",
+        220
+      ],
+      [
+        "tofu",
+        200
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "steamed-tofu-mushrooms",
+    "legacy": false,
+    "items": [
+      [
+        "tofu",
+        220
+      ],
+      [
+        "mushroom",
+        150
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "breakfast-oats-egg-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-egg-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-oats-tofu-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "breakfast-rice-egg-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-egg-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "carrot",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        60
+      ],
+      [
+        "cabbage",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "breakfast-rice-tofu-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        50
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        60
+      ],
+      [
+        "mushroom",
+        60
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 45
+  },
+  {
+    "id": "main-rice-egg-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-egg-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-rice-tofu-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "rice",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 30
+  },
+  {
+    "id": "main-noodles-egg-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-egg-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-noodles-tofu-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "noodles",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-egg-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "egg",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-spinach-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-broccoli-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-mushroom-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-peas-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-tomato-spinach",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-broccoli-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "broccoli",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-cabbage-carrot",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "carrot",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-peas-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "peas",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-tomato-cabbage",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "tomato",
+        100
+      ],
+      [
+        "cabbage",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  },
+  {
+    "id": "main-oats-tofu-spinach-mushroom",
+    "legacy": true,
+    "items": [
+      [
+        "oats",
+        75
+      ],
+      [
+        "tofu",
+        180
+      ],
+      [
+        "spinach",
+        100
+      ],
+      [
+        "mushroom",
+        100
+      ],
+      [
+        "oil",
+        5
+      ]
+    ],
+    "time": 20
+  }
+]

@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {catalogRecipes} from '../lib/wellness-meals.mjs';
+import {findByIngredients} from '../lib/ingredient-finder.mjs';
+const root=new URL('../',import.meta.url);
+const before=JSON.parse(readFileSync(new URL('docs/batch3-backup/coverage.json',root),'utf8'));
+const comparison=before.map(row=>{const found=findByIngredients(catalogRecipes,[],{cuisine:'all',...row.filters}).map(x=>x.recipe);return {...row,before:row.ids.length,after:found.length,added:found.filter(r=>!row.ids.includes(r.id)).map(r=>r.id),removed:row.ids.filter(id=>!found.some(r=>r.id===id)),roles:found.reduce((out,r)=>(out[r.kind]=(out[r.kind]||0)+1,out),{}),ids:found.map(r=>r.id)};});
+writeFileSync(new URL('docs/RECIPES-BATCH3-COVERAGE.json',root),JSON.stringify(comparison,null,2)+'\n');
+let md='# 逐项器具与时间核对（2026-09-19）\n\n依据：当前已应用 recipe-revisions 的实际步骤。以下为文本核对，不是厨房实测。既有总时间不改短；不再按总时间比例猜测准备时间。器具列为主要烹饪器具，常用称量、清洗和切配工具还需按步骤备齐。场景按主要做法核对，不因炒香配料就把烤菜归入平底锅场景。\n\n| ID | 原总时间（分钟） | 时间状态 | 场景 | 器具 | 步骤依据 / 时间依赖 |\n|---|---:|---|---|---|---|\n';
+for(const r of catalogRecipes)md+=`| ${r.id} | ${r.time} | ${r.preparationReview.timeStatus} | ${r.preparationReview.scenes.join(', ')||'无现有快捷场景'} | ${r.equipment.join('; ')} | ${r.preparationReview.timeNote} |\n`;
+writeFileSync(new URL('docs/RECIPES-BATCH3-PREPARATION-AUDIT.md',root),md);
+console.log(comparison.map(r=>`${r.label}: ${r.before} → ${r.after} (${JSON.stringify(r.roles)})`).join('\n'));

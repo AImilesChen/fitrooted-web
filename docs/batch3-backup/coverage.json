@@ -1,0 +1,142 @@
+[
+  {
+    "label": "Breakfast <=20",
+    "filters": {
+      "meal": "breakfast",
+      "maxTime": 20
+    },
+    "ids": [
+      "tomato-egg-noodle-soup",
+      "spring-onion-egg-pancake",
+      "corn-egg-noodle-breakfast",
+      "banana-oats",
+      "apple-oats",
+      "banana-oat-pancakes",
+      "pea-oat-breakfast-soup"
+    ]
+  },
+  {
+    "label": "Plant breakfast <=20",
+    "filters": {
+      "meal": "breakfast",
+      "maxTime": 20,
+      "style": "plant"
+    },
+    "ids": [
+      "pea-oat-breakfast-soup"
+    ]
+  },
+  {
+    "label": "Pan <=30",
+    "filters": {
+      "technique": "pan",
+      "maxTime": 30
+    },
+    "ids": [
+      "tofu-rice",
+      "garlic-spinach",
+      "hand-torn-cabbage",
+      "vinegar-potato-shreds",
+      "celery-tofu-stir-fry",
+      "stir-fried-beansprouts",
+      "shrimp-tofu-pot",
+      "scallion-beef",
+      "pork-egg-stir-fry",
+      "potato-egg-pancakes",
+      "radish-egg-pancakes",
+      "spring-onion-egg-pancake",
+      "broccoli-beef-rice",
+      "shrimp-egg-rice",
+      "banana-oat-pancakes",
+      "cabbage-noodle-pancake"
+    ]
+  },
+  {
+    "label": "Plant pan <=30",
+    "filters": {
+      "technique": "pan",
+      "maxTime": 30,
+      "style": "plant"
+    },
+    "ids": [
+      "tofu-rice",
+      "garlic-spinach",
+      "hand-torn-cabbage",
+      "vinegar-potato-shreds",
+      "celery-tofu-stir-fry",
+      "stir-fried-beansprouts"
+    ]
+  },
+  {
+    "label": "Steam <=30",
+    "filters": {
+      "technique": "steam",
+      "maxTime": 30
+    },
+    "ids": [
+      "steamed-garlic-aubergine",
+      "steamed-pork-patty",
+      "ginger-steamed-fish",
+      "garlic-broccoli",
+      "ginger-steamed-pumpkin",
+      "steamed-pear",
+      "steamed-milk-egg",
+      "steamed-egg-breakfast",
+      "steamed-tofu-mushrooms"
+    ]
+  },
+  {
+    "label": "Plant steam <=30",
+    "filters": {
+      "technique": "steam",
+      "maxTime": 30,
+      "style": "plant"
+    },
+    "ids": [
+      "steamed-garlic-aubergine",
+      "garlic-broccoli",
+      "ginger-steamed-pumpkin",
+      "steamed-pear",
+      "steamed-tofu-mushrooms"
+    ]
+  },
+  {
+    "label": "Chicken <=30",
+    "filters": {
+      "protein": "chicken",
+      "maxTime": 30
+    },
+    "ids": [
+      "chicken-sweetcorn-soup",
+      "chicken-cabbage-noodle-soup"
+    ]
+  },
+  {
+    "label": "Tofu <=20",
+    "filters": {
+      "protein": "tofu",
+      "maxTime": 20
+    },
+    "ids": [
+      "celery-tofu-stir-fry",
+      "scallion-tofu",
+      "pea-oat-breakfast-soup"
+    ]
+  },
+  {
+    "label": "Soup <=20",
+    "filters": {
+      "technique": "soup",
+      "maxTime": 20
+    },
+    "ids": [
+      "tomato-egg-noodle-soup",
+      "corn-egg-noodle-breakfast",
+      "tomato-egg-soup",
+      "egg-drop-noodle-soup",
+      "banana-oats",
+      "apple-oats",
+      "pea-oat-breakfast-soup"
+    ]
+  }
+]

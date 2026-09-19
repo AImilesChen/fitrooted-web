@@ -1,0 +1,258 @@
+[
+  {
+    "label": "Breakfast <=20",
+    "filters": {
+      "meal": "breakfast",
+      "maxTime": 20
+    },
+    "ids": [
+      "tomato-egg-noodle-soup",
+      "spring-onion-egg-pancake",
+      "corn-egg-noodle-breakfast",
+      "banana-oats",
+      "apple-oats",
+      "banana-oat-pancakes",
+      "pea-oat-breakfast-soup",
+      "water-oat-porridge"
+    ],
+    "before": 7,
+    "after": 8,
+    "added": [
+      "water-oat-porridge"
+    ],
+    "removed": [],
+    "roles": {
+      "breakfast": 8
+    }
+  },
+  {
+    "label": "Plant breakfast <=20",
+    "filters": {
+      "meal": "breakfast",
+      "maxTime": 20,
+      "style": "plant"
+    },
+    "ids": [
+      "pea-oat-breakfast-soup",
+      "water-oat-porridge"
+    ],
+    "before": 1,
+    "after": 2,
+    "added": [
+      "water-oat-porridge"
+    ],
+    "removed": [],
+    "roles": {
+      "breakfast": 2
+    }
+  },
+  {
+    "label": "Pan <=30",
+    "filters": {
+      "technique": "pan",
+      "maxTime": 30
+    },
+    "ids": [
+      "tofu-rice",
+      "tomato-egg",
+      "mushroom-noodles",
+      "pea-rice",
+      "broccoli-noodles",
+      "garlic-spinach",
+      "hand-torn-cabbage",
+      "vinegar-potato-shreds",
+      "celery-tofu-stir-fry",
+      "stir-fried-beansprouts",
+      "shrimp-tofu-pot",
+      "scallion-beef",
+      "pork-egg-stir-fry",
+      "potato-egg-pancakes",
+      "scallion-oil-noodles",
+      "radish-egg-pancakes",
+      "spring-onion-egg-pancake",
+      "broccoli-beef-rice",
+      "carrot-pork-noodles",
+      "shrimp-egg-rice",
+      "garlic-broccoli",
+      "tofu-breakfast-scramble",
+      "banana-oat-pancakes",
+      "spinach-omelette-rice",
+      "carrot-oat-fritters",
+      "cabbage-noodle-pancake",
+      "tomato-baked-eggs"
+    ],
+    "before": 16,
+    "after": 27,
+    "added": [
+      "tomato-egg",
+      "mushroom-noodles",
+      "pea-rice",
+      "broccoli-noodles",
+      "scallion-oil-noodles",
+      "carrot-pork-noodles",
+      "garlic-broccoli",
+      "tofu-breakfast-scramble",
+      "spinach-omelette-rice",
+      "carrot-oat-fritters",
+      "tomato-baked-eggs"
+    ],
+    "removed": [],
+    "roles": {
+      "main": 15,
+      "side": 5,
+      "breakfast": 7
+    }
+  },
+  {
+    "label": "Plant pan <=30",
+    "filters": {
+      "technique": "pan",
+      "maxTime": 30,
+      "style": "plant"
+    },
+    "ids": [
+      "tofu-rice",
+      "garlic-spinach",
+      "hand-torn-cabbage",
+      "vinegar-potato-shreds",
+      "celery-tofu-stir-fry",
+      "stir-fried-beansprouts",
+      "garlic-broccoli",
+      "tofu-breakfast-scramble"
+    ],
+    "before": 6,
+    "after": 8,
+    "added": [
+      "garlic-broccoli",
+      "tofu-breakfast-scramble"
+    ],
+    "removed": [],
+    "roles": {
+      "main": 2,
+      "side": 5,
+      "breakfast": 1
+    }
+  },
+  {
+    "label": "Steam <=30",
+    "filters": {
+      "technique": "steam",
+      "maxTime": 30
+    },
+    "ids": [
+      "steamed-garlic-aubergine",
+      "steamed-pork-patty",
+      "pumpkin-milk-soup",
+      "ginger-steamed-fish",
+      "garlic-broccoli",
+      "ginger-steamed-pumpkin",
+      "steamed-pear",
+      "steamed-tofu-mushrooms"
+    ],
+    "before": 9,
+    "after": 8,
+    "added": [
+      "pumpkin-milk-soup"
+    ],
+    "removed": [
+      "steamed-milk-egg",
+      "steamed-egg-breakfast"
+    ],
+    "roles": {
+      "side": 3,
+      "main": 3,
+      "dessert": 2
+    }
+  },
+  {
+    "label": "Plant steam <=30",
+    "filters": {
+      "technique": "steam",
+      "maxTime": 30,
+      "style": "plant"
+    },
+    "ids": [
+      "steamed-garlic-aubergine",
+      "garlic-broccoli",
+      "ginger-steamed-pumpkin",
+      "steamed-pear",
+      "steamed-tofu-mushrooms"
+    ],
+    "before": 5,
+    "after": 5,
+    "added": [],
+    "removed": [],
+    "roles": {
+      "side": 3,
+      "dessert": 1,
+      "main": 1
+    }
+  },
+  {
+    "label": "Chicken <=30",
+    "filters": {
+      "protein": "chicken",
+      "maxTime": 30
+    },
+    "ids": [
+      "chicken-sweetcorn-soup",
+      "chicken-cabbage-noodle-soup"
+    ],
+    "before": 2,
+    "after": 2,
+    "added": [],
+    "removed": [],
+    "roles": {
+      "main": 2
+    }
+  },
+  {
+    "label": "Tofu <=20",
+    "filters": {
+      "protein": "tofu",
+      "maxTime": 20
+    },
+    "ids": [
+      "celery-tofu-stir-fry",
+      "scallion-tofu",
+      "pea-oat-breakfast-soup"
+    ],
+    "before": 3,
+    "after": 3,
+    "added": [],
+    "removed": [],
+    "roles": {
+      "main": 1,
+      "side": 1,
+      "breakfast": 1
+    }
+  },
+  {
+    "label": "Soup <=20",
+    "filters": {
+      "technique": "soup",
+      "maxTime": 20
+    },
+    "ids": [
+      "tomato-egg-noodle-soup",
+      "corn-egg-noodle-breakfast",
+      "tomato-egg-soup",
+      "egg-drop-noodle-soup",
+      "banana-oats",
+      "apple-oats",
+      "pea-oat-breakfast-soup",
+      "water-oat-porridge"
+    ],
+    "before": 7,
+    "after": 8,
+    "added": [
+      "water-oat-porridge"
+    ],
+    "removed": [],
+    "roles": {
+      "breakfast": 6,
+      "side": 1,
+      "main": 1
+    }
+  }
+]

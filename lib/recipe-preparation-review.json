@@ -1,0 +1,1071 @@
+{
+  "egg-congee": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Second saucepan for eggs"
+    ],
+    "timeNote": "Rice softening has no fixed duration; eggs cook separately for 10–12 minutes in parallel.",
+    "timeStatus": "estimate"
+  },
+  "tofu-rice": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves"
+    ],
+    "timeNote": "Steam vegetables 5–8 minutes, then heat through 3–5 minutes; add tofu package preparation.",
+    "timeStatus": "estimate"
+  },
+  "tomato-egg": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Tomatoes take 4–5 minutes plus one minute reheating; preparation and scrambling are additional.",
+    "timeStatus": "estimate"
+  },
+  "mushroom-noodles": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve"
+    ],
+    "timeNote": "Noodle and tofu package preparation precedes final pan heating.",
+    "timeStatus": "estimate"
+  },
+  "pea-rice": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Cook raw rice and peas before frying; package timing is part of the total.",
+    "timeStatus": "estimate"
+  },
+  "cabbage-tofu": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Two minutes stirring, 8–12 minutes simmering and five minutes heating tofu, plus preparation.",
+    "timeStatus": "estimate"
+  },
+  "broccoli-noodles": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Colander or sieve"
+    ],
+    "timeNote": "Noodles and steamed vegetables are prepared before the final pan stage.",
+    "timeStatus": "estimate"
+  },
+  "garlic-spinach": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Tongs"
+    ],
+    "timeNote": "Leaves cook 3–5 minutes after washing; more servings need batches.",
+    "timeStatus": "estimate"
+  },
+  "hand-torn-cabbage": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula"
+    ],
+    "timeNote": "Stems 2–3 minutes, leaves 3–4 minutes, then one minute finishing.",
+    "timeStatus": "estimate"
+  },
+  "vinegar-potato-shreds": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Colander or sieve"
+    ],
+    "timeNote": "Thin cutting and rinsing precede 5–7 minutes cooking plus one minute finishing.",
+    "timeStatus": "estimate"
+  },
+  "celery-tofu-stir-fry": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula"
+    ],
+    "timeNote": "Tofu cooks six minutes before three minutes covered and final heating; package preparation adds time.",
+    "timeStatus": "estimate"
+  },
+  "sesame-spinach-salad": {
+    "scenes": [],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Colander or sieve",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Blanch 1–2 minutes and toast sesame 1–2 minutes; washing, draining and cooling are additional.",
+    "timeStatus": "estimate"
+  },
+  "steamed-garlic-aubergine": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Wide non-stick frying pan",
+      "Spatula"
+    ],
+    "timeNote": "Steam 12–15 minutes; a separate pan heats the garlic dressing.",
+    "timeStatus": "estimate"
+  },
+  "scallion-tofu": {
+    "scenes": [],
+    "equipment": [
+      "Clean plate",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Follow tofu package preparation before cooling and dressing; this is not a raw-tofu assumption.",
+    "timeStatus": "estimate"
+  },
+  "stir-fried-beansprouts": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Colander or sieve"
+    ],
+    "timeNote": "Vegetables cook 1–2 minutes, sprouts 4–5 minutes, then one minute finishing; follow any longer package time.",
+    "timeStatus": "estimate"
+  },
+  "radish-pork-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Radish simmers 20 minutes before pork cooks 8–10 minutes; preparation is additional.",
+    "timeStatus": "estimate"
+  },
+  "chicken-sweetcorn-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Chicken simmers 8–10 minutes; chopping, bringing water to a simmer and setting egg ribbons are additional.",
+    "timeStatus": "estimate"
+  },
+  "fish-tofu-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Ginger simmers five minutes, fish 6–10 minutes, then one minute finishing; tofu preparation is additional.",
+    "timeStatus": "estimate"
+  },
+  "shrimp-tofu-pot": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula"
+    ],
+    "timeNote": "Tomato cooks 3–4 minutes before five minutes of tofu simmering; prawn cooking and preparation add time.",
+    "timeStatus": "estimate"
+  },
+  "scallion-beef": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula"
+    ],
+    "timeNote": "Thin slicing and batch size affect the time; follow the cooked-through checks in the method.",
+    "timeStatus": "estimate"
+  },
+  "steamed-pork-patty": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Mincing and mixing precede 15–18 minutes steaming; thicker or larger batches take longer.",
+    "timeStatus": "estimate"
+  },
+  "chicken-potato-braise": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula"
+    ],
+    "timeNote": "Chicken cooks three minutes before 18–22 minutes simmering and sauce reduction.",
+    "timeStatus": "estimate"
+  },
+  "pork-egg-stir-fry": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Clean plate"
+    ],
+    "timeNote": "Scramble and remove eggs before cooking pork; the final combined stage takes 2–3 minutes.",
+    "timeStatus": "estimate"
+  },
+  "pork-cabbage-dumplings": {
+    "scenes": [],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Rolling pin",
+      "Slotted spoon"
+    ],
+    "timeNote": "Include 20 minutes dough rest, rolling and filling; boiling takes 8–10 minutes after water returns to a boil.",
+    "timeStatus": "estimate"
+  },
+  "pork-spinach-wontons": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Rolling pin",
+      "Slotted spoon",
+      "Colander or sieve"
+    ],
+    "timeNote": "Include 20 minutes dough rest, blanching, rolling and filling; wontons simmer 8–10 minutes.",
+    "timeStatus": "estimate"
+  },
+  "scallion-flatbread": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Rolling pin"
+    ],
+    "timeNote": "Include 20 minutes dough rest, shaping, then 4–5 minutes cooking per side.",
+    "timeStatus": "estimate"
+  },
+  "potato-egg-pancakes": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Grater",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Grating and mixing precede 4–5 minutes per side; additional batches add time.",
+    "timeStatus": "estimate"
+  },
+  "scallion-oil-noodles": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve"
+    ],
+    "timeNote": "Spring onion whites cook three minutes, greens another 2–3 minutes; noodles follow package timing.",
+    "timeStatus": "estimate"
+  },
+  "tomato-egg-noodle-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Tomato cooks 4–5 minutes before water boils and noodles cook; follow the noodle package time.",
+    "timeStatus": "estimate"
+  },
+  "radish-egg-pancakes": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Grater",
+      "Clean cloth for squeezing",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Grating and squeezing precede about five minutes per side; keep pancakes thin.",
+    "timeStatus": "estimate"
+  },
+  "mung-bean-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve"
+    ],
+    "timeNote": "Ten minutes boiling plus 35–50 minutes simmering, excluding preparation and heating water; longer package times take priority.",
+    "timeStatus": "estimate"
+  },
+  "ginger-sweet-potato-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Peeling and heating water precede 15–20 minutes simmering.",
+    "timeStatus": "estimate"
+  },
+  "pumpkin-milk-soup": {
+    "scenes": [
+      "steam",
+      "soup"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Fine sieve"
+    ],
+    "timeNote": "Steam 12–18 minutes, then heat pumpkin and milk 3–5 minutes; preparation is additional.",
+    "timeStatus": "estimate"
+  },
+  "sesame-sweet-potato-cakes": {
+    "scenes": [
+      "steam",
+      "pan"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Steam about 15 minutes, cool enough to handle, shape, then cook 4–5 minutes per side. Cooling is additional elapsed time.",
+    "timeStatus": "estimate"
+  },
+  "radish-beef-pot": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Radish simmers 20 minutes before beef cooks 5–8 minutes; cutting and reduction add time.",
+    "timeStatus": "estimate"
+  },
+  "egg-stuffed-aubergine": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Hollowing and filling precede 15–20 minutes covered simmering; check the thickest filling.",
+    "timeStatus": "estimate"
+  },
+  "sesame-cucumber-noodles": {
+    "scenes": [],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve",
+      "Mortar and pestle",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Toast and cool sesame; boil noodles according to their package and drain before tossing.",
+    "timeStatus": "estimate"
+  },
+  "steamed-radish-meatballs": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Grater",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Grating, squeezing, mincing and shaping precede 15–20 minutes steaming.",
+    "timeStatus": "estimate"
+  },
+  "chicken-ginger-congee": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "35 minutes rice simmering plus 8–10 minutes chicken cooking and one minute finishing leave little allowance within 50 minutes for preparation and bringing water to a boil.",
+    "timeStatus": "needs-timing"
+  },
+  "pumpkin-rice-breakfast": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Rice simmers 20 minutes, then pumpkin another 15–20 minutes; peeling and heating water are additional.",
+    "timeStatus": "estimate"
+  },
+  "spring-onion-egg-pancake": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Two pancakes per serving, each 2–3 minutes per side: 8–12 minutes pan time plus preparation.",
+    "timeStatus": "estimate"
+  },
+  "corn-egg-noodle-breakfast": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Water heating and noodle package timing precede the egg-setting stage.",
+    "timeStatus": "estimate"
+  },
+  "mushroom-steamed-chicken": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Cutting and heating the steamer precede 15–20 minutes steaming; follow doneness checks.",
+    "timeStatus": "estimate"
+  },
+  "ginger-steamed-fish": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves"
+    ],
+    "timeNote": "Fish steams 10–15 minutes, then another minute with spring onion; preparation and water heating are additional.",
+    "timeStatus": "estimate"
+  },
+  "broccoli-beef-rice": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Wide non-stick frying pan",
+      "Spatula"
+    ],
+    "timeNote": "Steam broccoli 4–6 minutes before finishing in a pan with beef. Extra servings need batches.",
+    "timeStatus": "estimate"
+  },
+  "carrot-pork-noodles": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve"
+    ],
+    "timeNote": "Cook and drain noodles before frying; cutting and pork doneness determine the remaining time.",
+    "timeStatus": "estimate"
+  },
+  "shrimp-egg-rice": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Raw rice and peas must be cooked before the final stir-fry; allow package cooking time.",
+    "timeStatus": "estimate"
+  },
+  "aubergine-tofu-rice": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula"
+    ],
+    "timeNote": "Aubergine simmers 10–15 minutes before five minutes heating tofu and reducing sauce.",
+    "timeStatus": "estimate"
+  },
+  "chicken-cabbage-noodle-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Chicken cooks 8–10 minutes before noodles are added for their full package cooking time.",
+    "timeStatus": "estimate"
+  },
+  "tomato-potato-beef": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Tomato cooks five minutes, potatoes 20–25 minutes, then beef cooks and sauce reduces.",
+    "timeStatus": "estimate"
+  },
+  "garlic-broccoli": {
+    "scenes": [
+      "steam",
+      "pan"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Wide non-stick frying pan",
+      "Spatula"
+    ],
+    "timeNote": "Steam broccoli 5–7 minutes, then briefly heat garlic and toss for one minute.",
+    "timeStatus": "estimate"
+  },
+  "cucumber-vinegar-salad": {
+    "scenes": [],
+    "equipment": [
+      "Mixing bowl",
+      "Fork or whisk",
+      "Rolling pin",
+      "Clean food bag"
+    ],
+    "timeNote": "Preparation is followed by five minutes standing in the refrigerator; no frying pan is used.",
+    "timeStatus": "estimate"
+  },
+  "ginger-steamed-pumpkin": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves"
+    ],
+    "timeNote": "Peeling and cutting precede 12–18 minutes steaming.",
+    "timeStatus": "estimate"
+  },
+  "tomato-egg-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Tomato cooks 3–4 minutes before bringing water to a boil and setting the egg ribbons.",
+    "timeStatus": "estimate"
+  },
+  "steamed-pear": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves"
+    ],
+    "timeNote": "Cut and core the pear before 15–20 minutes steaming; allow it to cool slightly before eating.",
+    "timeStatus": "estimate"
+  },
+  "steamed-milk-egg": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Fine sieve",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "15–20 minutes steaming plus five minutes standing already uses 20–25 minutes, before mixing, straining and heating the steamer. The previous 25-minute total needs retiming.",
+    "timeStatus": "needs-timing"
+  },
+  "steamed-egg-breakfast": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves",
+      "Fine sieve",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "15–20 minutes steaming plus two minutes rest, in addition to mixing, straining and heating the steamer. The 25-minute total needs retiming.",
+    "timeStatus": "needs-timing"
+  },
+  "tofu-breakfast-scramble": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula"
+    ],
+    "timeNote": "Tomato cooks five minutes, then tofu and spinach 4–5 minutes; tofu package preparation is additional.",
+    "timeStatus": "estimate"
+  },
+  "egg-drop-noodle-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Tomato cooks 4–5 minutes before noodles cook for their package time; egg-setting is additional.",
+    "timeStatus": "estimate"
+  },
+  "steamed-tofu-mushrooms": {
+    "scenes": [
+      "steam"
+    ],
+    "equipment": [
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Oven gloves"
+    ],
+    "timeNote": "Tofu preparation and vegetable cutting precede 12–15 minutes steaming.",
+    "timeStatus": "estimate"
+  },
+  "banana-oats": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Use rolled porridge oats and follow their package time; the total also includes heating the milk and slicing banana.",
+    "timeStatus": "estimate"
+  },
+  "apple-oats": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon"
+    ],
+    "timeNote": "Apple preparation and softening are part of the total; follow the oats package cooking time.",
+    "timeStatus": "estimate"
+  },
+  "banana-oat-pancakes": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Oat-capable grinder or food processor",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Grinding and mixing, five minutes batter rest, then 5–6 minutes per pan batch; the estimate assumes three small pancakes fit together.",
+    "timeStatus": "estimate"
+  },
+  "apple-oat-bake": {
+    "scenes": [],
+    "equipment": [
+      "Oven",
+      "Oven gloves",
+      "Shallow ovenproof dish",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Foil for loose covering if needed"
+    ],
+    "timeNote": "25–30 minutes baking plus five minutes standing; oven preheating and preparation must also fit. Use individual dishes for extra portions.",
+    "timeStatus": "estimate"
+  },
+  "spinach-omelette-rice": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Clean plate"
+    ],
+    "timeNote": "Spinach cooks 2–3 minutes before folding and fully setting the egg; no rice is part of the current recipe.",
+    "timeStatus": "estimate"
+  },
+  "carrot-oat-fritters": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Oat-capable grinder or food processor",
+      "Grater",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Grinding and grating precede five minutes rest and about eight minutes per pan batch.",
+    "timeStatus": "estimate"
+  },
+  "pea-oat-breakfast-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Stick blender (do not use a sealed blender for hot soup)"
+    ],
+    "timeNote": "Tofu preparation, oats cooking, then peas cooking follow their packages; blending and reheating add time. Twenty minutes depends on those package timings.",
+    "timeStatus": "estimate"
+  },
+  "stuffed-cabbage-rolls": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve",
+      "Grater",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Cook raw rice, blanch leaves 2–3 minutes, cook filling and shape rolls before 12–15 minutes simmering.",
+    "timeStatus": "estimate"
+  },
+  "stuffed-tomatoes": {
+    "scenes": [],
+    "equipment": [
+      "Oven",
+      "Oven gloves",
+      "Shallow ovenproof dish",
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Cook raw rice and the egg filling before stuffing and 15–20 minutes baking; preheating can overlap preparation.",
+    "timeStatus": "estimate"
+  },
+  "tofu-oat-patties": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Oat-capable grinder or food processor",
+      "Grater",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Ten minutes rest plus 10–12 minutes frying leaves only 8–10 minutes for tofu preparation, grinding, grating and shaping. The total needs retiming.",
+    "timeStatus": "needs-timing"
+  },
+  "broccoli-frittata": {
+    "scenes": [],
+    "equipment": [
+      "Oven",
+      "Oven gloves",
+      "Shallow ovenproof dish",
+      "Steamer with lid",
+      "Shallow heatproof dish",
+      "Heatproof plate or cover",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Steam broccoli before 20–25 minutes baking and three minutes rest; preheating and preparation add time.",
+    "timeStatus": "estimate"
+  },
+  "mushroom-rice-bake": {
+    "scenes": [],
+    "equipment": [
+      "Oven",
+      "Oven gloves",
+      "Shallow ovenproof dish",
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Cook rice and peas, cook mushrooms, then bake about 20 minutes; these are not all parallel stages.",
+    "timeStatus": "estimate"
+  },
+  "roasted-tofu-tray": {
+    "scenes": [],
+    "equipment": [
+      "Oven",
+      "Oven gloves",
+      "Baking tray",
+      "Baking parchment",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Tofu preparation and vegetable cutting precede 25–30 minutes roasting; preheating can overlap preparation.",
+    "timeStatus": "estimate"
+  },
+  "cabbage-noodle-pancake": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve",
+      "Grater",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Clean plate"
+    ],
+    "timeNote": "Cook noodles and soften vegetables before 9–10 minutes frying both sides; preparation is additional.",
+    "timeStatus": "estimate"
+  },
+  "pea-soup-oatcakes": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Stick blender (do not use a sealed blender for hot soup)"
+    ],
+    "timeNote": "Current recipe has no oatcakes: prepare tofu, cook peas according to package, blend and reheat.",
+    "timeStatus": "estimate"
+  },
+  "stuffed-mushrooms": {
+    "scenes": [],
+    "equipment": [
+      "Oven",
+      "Oven gloves",
+      "Shallow ovenproof dish",
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Mixing bowl",
+      "Fork or whisk"
+    ],
+    "timeNote": "Prepare tofu and cook the filling before stuffing and 20–25 minutes baking; preheating can overlap preparation.",
+    "timeStatus": "estimate"
+  },
+  "tomato-baked-eggs": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide frying pan with lid",
+      "Spatula"
+    ],
+    "timeNote": "Tomato simmers 8–10 minutes before eggs cook 8–12 minutes; chopping and heating the pan are additional.",
+    "timeStatus": "estimate"
+  },
+  "spinach-rice-cakes": {
+    "scenes": [
+      "pan"
+    ],
+    "equipment": [
+      "Wide non-stick frying pan",
+      "Spatula",
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Colander or sieve",
+      "Mixing bowl",
+      "Fork or whisk",
+      "Clean plate"
+    ],
+    "timeNote": "Cook raw rice, wilt spinach and briefly cool rice before shaping and 8–10 minutes frying.",
+    "timeStatus": "estimate"
+  },
+  "carrot-tofu-soup": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan with lid",
+      "Cooking spoon",
+      "Stick blender (do not use a sealed blender for hot soup)"
+    ],
+    "timeNote": "Slice carrots and prepare tofu before 15–20 minutes simmering, blending and reheating.",
+    "timeStatus": "estimate"
+  },
+  "water-oat-porridge": {
+    "scenes": [
+      "soup"
+    ],
+    "equipment": [
+      "Saucepan",
+      "Cooking spoon",
+      "Kitchen scales",
+      "Measuring jug"
+    ],
+    "timeNote": "The source lists five minutes preparation and 5–10 minutes cooking. The displayed 15 minutes uses the upper total, with the water-only method and no toppings. Package cooking times take priority.",
+    "timeStatus": "source-estimate"
+  }
+}

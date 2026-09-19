@@ -26,3 +26,49 @@
 @media print{.dish-planner>.planner-week-overview{display:block!important}.planner-week-overview>.dish-week-grid{display:grid!important}.planner-week-overview>summary{display:block!important}.planner-week-overview .dish-week-grid{grid-template-columns:repeat(2,1fr)!important}.dish-planner #shopping-list{margin:0;padding:0;background:white}.planner-shopping-heading{display:flex!important}}
 
 .dish-planner .meal-day-tabs button{min-width:0}.dish-planner .meal-day-tabs small,.dish-planner .meal-slot-tabs small{color:inherit}.dish-planner .meal-slot-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.dish-planner .meal-slot-tabs button{min-width:0;justify-content:center}.dish-planner .meal-day-tabs{overflow:visible}@media(max-width:760px){.dish-planner .meal-day-tabs{gap:2px}.dish-planner .meal-day-tabs small{font-size:9px;letter-spacing:-.2px}.dish-planner .meal-slot-tabs button{padding:10px 3px;gap:4px;font-size:12px}.dish-planner .meal-slot-tabs svg{width:17px;flex-shrink:0}.dish-planner .meal-slot-tabs small{display:none}}
+/* Recipes V2, batch one: compact discovery and shared cards. */
+.recipe-breadcrumb{margin:8px 0 12px;font-size:14px}.recipe-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
+.meal-nav a{display:inline-flex;align-items:center;min-height:44px}
+.recipe-library .recipe-library-intro{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start;padding:28px;background:#f3f6ef;margin:24px 0}
+.recipe-library-intro>div{min-width:0}.recipe-library .recipe-library-intro h1{font-size:clamp(36px,4vw,56px);margin:12px 0}.recipe-library .recipe-library-intro>.wv-photo{height:auto;aspect-ratio:3/2;object-fit:cover;width:100%;margin-top:8px}
+.recipe-library .ingredient-finder{padding:0;border:0;margin:22px 0 0;background:transparent}.recipe-library .recipe-search-modes{margin:12px 0}.recipe-library .ingredient-finder>p{font-size:14px}.recipe-library .ingredient-examples{margin-bottom:0}
+.recipe-library .recipe-scenes{margin:22px 0 30px}.recipe-library .recipe-scenes h2{font-family:inherit;font-size:16px;margin:0 0 10px}.recipe-library .recipe-scenes .recipe-category-buttons{margin:0}.recipe-library .recipe-scenes button{border-radius:24px;font-size:14px}
+.recipe-library .meal-filters{gap:16px}.recipe-library .meal-filters label{font-size:14px}.recipe-library select{font:inherit;min-height:44px}
+.recipe-library .meal-cards,.wellness-recipe-selection .meal-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.recipe-library .meal-card,.wellness-recipe-selection .meal-card{height:100%;display:flex;flex-direction:column;min-width:0;border:1px solid #d6e0da;background:white;overflow:hidden}
+.recipe-library .meal-card .wv-photo,.wellness-recipe-selection .meal-card .wv-photo{height:auto;width:100%;aspect-ratio:3/2;object-fit:cover}
+.recipe-library .meal-card>div,.wellness-recipe-selection .meal-card>div{display:flex;flex:1;flex-direction:column;padding:20px;min-width:0}
+.recipe-library .meal-card h3,.wellness-recipe-selection .meal-card h3{font-family:inherit;font-size:20px;line-height:1.35;margin:0 0 8px;overflow-wrap:anywhere}
+.recipe-library .meal-card p,.wellness-recipe-selection .meal-card p{font-size:16px;line-height:1.5;margin:6px 0}.recipe-library .meal-card small,.wellness-recipe-selection .meal-card small{font-size:13px;margin:4px 0}
+.recipe-library .meal-card a,.wellness-recipe-selection .meal-card a{margin-top:auto;padding-top:16px;min-height:44px;display:flex;align-items:center;font-weight:600}
+.recipe-library .meal-card-type,.wellness-recipe-selection .meal-card-type{color:#486558}.recipe-count{font-size:14px;margin-top:24px}
+.recipe-bookmarks{scroll-margin-top:100px}.recipe-menu-summary{padding:24px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}.recipe-menu-summary h2{font-size:24px}.recipe-menu-summary p{flex-basis:100%;margin:0}.recipe-menu-summary p:empty{display:none}
+.wellness-tutorials,.wellness-recipe-selection{margin:48px 0}.wellness-tutorials .course-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.wellness-more-reading{margin-top:24px}.wellness-more-reading summary{cursor:pointer;min-height:44px;padding:12px 0}.wv-home .well-buttons{margin:20px 0 14px}.wv-home .wv-journey{margin-top:40px}
+@media(max-width:1000px){.recipe-library .meal-cards,.wellness-recipe-selection .meal-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.recipe-library .recipe-library-intro{grid-template-columns:minmax(0,2fr) minmax(0,1fr);padding:20px;gap:20px}}
+@media(max-width:700px){.recipe-library .recipe-library-intro{display:block;padding:20px}.recipe-library .recipe-library-intro>.wv-photo{display:none}.recipe-library .ingredient-search-row{flex-direction:column}.recipe-library .recipe-search-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.recipe-library .recipe-search-modes button{padding:10px;font-size:14px}.wellness-tutorials .course-catalog{grid-template-columns:1fr}.recipe-library .recipe-category-buttons{gap:8px}.recipe-library .recipe-category-buttons button{font-size:14px;padding:10px 12px}}
+@media(max-width:600px){.recipe-library .meal-cards,.wellness-recipe-selection .meal-cards{grid-template-columns:1fr}.recipe-library .meal-card>div,.wellness-recipe-selection .meal-card>div{padding:18px}.recipe-library .recipe-library-intro{padding:16px}.recipe-library .recipe-library-intro h1{font-size:36px}.recipe-library .ingredient-pantry{grid-template-columns:1fr}}
+
+.recipe-library .meal-nav{margin:0 0 16px;padding:0 0 12px;gap:12px 24px}.recipe-library .recipe-breadcrumb{margin:0 0 4px}
+
+.recipe-library .recipe-scenes button[aria-pressed=true]{background:#084f3e;color:white;border-color:#084f3e}
+
+/* Recipe library interaction state and explicit menu append. */
+.recipe-active-filters,.recipe-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.recipe-active-filters button,.ingredient-review button{white-space:normal}
+.ingredient-review{padding:18px;border:1px solid #b9c8ac;border-radius:12px;margin-top:18px}
+.planner-edit-lock{border:0;padding:0;margin:0;min-width:0}
+.planner-edit-lock:disabled{opacity:.7}
+.recipe-library .meal-card .recipe-actions small{flex-basis:100%}
+
+.mobile-filter-trigger{display:none!important}
+.recipe-filter-dialog{width:min(600px,94vw);max-height:85dvh;overflow:auto;border:1px solid #80977b;border-radius:16px;padding:24px;color:#173d31;background:#fffef8}
+.recipe-filter-dialog::backdrop{background:#142e2866}
+.recipe-filter-dialog .meal-filters{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.mobile-filter-trigger{display:inline-flex!important}.desktop-recipe-filters{display:none}.recipe-filter-dialog .meal-filters{grid-template-columns:1fr}.recipe-filter-dialog .recipe-actions{position:sticky;bottom:0;padding:12px 0;background:#fffef8}}
+/* Keep append controls readable inside the planner's disabled-state fieldset. */
+.dish-planner .meal-note .meal-filters>label{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.dish-planner .meal-note .meal-filters{padding:0}
+@media(max-width:640px){.dish-planner .meal-note .meal-filters>label{flex-basis:100%}}
+@media print{.dish-planner .planner-week-overview{display:block!important}}
+
+.recipe-result-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;scroll-margin-top:6rem}.recipe-result-heading>p{flex:1}.recipe-result-heading>label{display:grid;gap:.4rem;min-width:15rem}.recipe-result-heading select{max-width:100%;padding:.65rem;border:1px solid #c8d2c9;border-radius:.5rem;background:#fff;color:inherit}@media(max-width:640px){.recipe-result-heading{flex-direction:column;gap:.5rem}.recipe-result-heading>label{width:100%;min-width:0}}
