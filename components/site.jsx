@@ -1,5 +1,6 @@
 "use client";
-import {MovementHome,MovementCourse} from './movement-courses';
+import {MovementHome,QigongHub,QigongBasics,MovementCourse} from './movement-courses';
+import BaduanjinMovement from './movement-detail';
 import {MealPublication,MealPlanner,RecipeLibrary,RecipePage,SolarTerms} from './meal-center';
 import React,{useState,useEffect,useRef} from 'react';
 import Link from 'next/link';
@@ -47,6 +48,9 @@ if(path==='/')page=<Home/>;
 else if(path==='/start')page=<StartRouter/>;
 else if(path==='/knowledge/chinese-wellness')page=<WellnessHome/>;
 else if(path==='/knowledge/chinese-wellness/movement')page=<MovementHome/>;
+else if(path==='/knowledge/chinese-wellness/movement/qigong')page=<QigongHub/>;
+else if(path==='/knowledge/chinese-wellness/movement/qigong/basics')page=<QigongBasics/>;
+else if(/^\/knowledge\/chinese-wellness\/movement\/baduanjin\/movement-[1-8]$/.test(path))page=<BaduanjinMovement order={path.split('-').pop()}/>;
 else if(path.startsWith('/knowledge/chinese-wellness/movement/'))page=<MovementCourse key={path} courseId={path.split('/')[4]} lessonId={path.split('/')[5]}/>;
 else if(path==='/knowledge/chinese-wellness/routines')page=<WellnessCollection goal="routine"/>;
 else if(path==='/knowledge/chinese-wellness/meals')page=<MealPlanner/>;

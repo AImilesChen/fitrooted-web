@@ -1,10 +1,11 @@
 'use client';
+import {useState} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {PersonSimpleWalk,BowlFood,MoonStars,Leaf,Compass,CalendarCheck,Clock,BookOpen,CheckCircle,ArrowRight,Sun,Snowflake,Flower,Tree,Basket,ClipboardText} from '@phosphor-icons/react';
 export const visualBase='/images/wellness/';
 export const goalVisual={movement:{image:'garden-movement',Icon:PersonSimpleWalk},meals:{image:'tofu-rice',Icon:BowlFood},routine:{image:'home-routine',Icon:MoonStars},culture:{image:'season-autumn',Icon:Leaf}};
-export function WellnessPhoto({name,alt='',priority=false,className=''}){return <Image src={visualBase+name+'.webp'} alt={alt} width={1536} height={1024} className={'wv-photo '+className} unoptimized priority={priority}/>;}
+export function WellnessPhoto({name,alt='',priority=false,className=''}){const [failed,setFailed]=useState(false);return failed?<span className={'wv-photo wv-photo-fallback '+className} aria-hidden="true"/>:<Image src={visualBase+name+'.webp'} alt={alt} width={1536} height={1024} className={'wv-photo '+className} unoptimized loading={priority?'eager':'lazy'} fetchPriority={priority?'high':'auto'} onError={()=>setFailed(true)}/>;}
 export function GoalIcon({goal,...props}){const Icon=goalVisual[goal]?.Icon||Leaf;return <Icon size={30} weight="regular" aria-hidden="true" {...props}/>;}
 export function WellnessHero({eyebrow,title,description,image,children}){return <section className="wv-hero"><div className="wv-hero-copy"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p>{children}</div><WellnessPhoto name={image} priority/></section>;}
 export function JourneyStrip(){return <section className="wv-journey"><div><h2>One small step,<br/>made clear.</h2><p>Learn the idea. Choose what fits. Review your own experience.</p></div>{[{Icon:Compass,title:'Choose a direction',text:'Explore movement, food, routines or the seasons.'},{Icon:PersonSimpleWalk,title:'Try a small action',text:'Read the steps and choose a manageable starting point.'},{Icon:CalendarCheck,title:'Reflect on your week',text:'Keep a record, then adjust your next appointment.'}].map(({Icon,title,text},i)=><div className="wv-journey-step" key={title}><span className="wv-step-number">{i+1}</span><Icon size={72} weight="duotone" aria-hidden="true"/><h3>{title}</h3><p>{text}</p></div>)}</section>;}
