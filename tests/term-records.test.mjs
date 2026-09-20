@@ -16,12 +16,12 @@ function fixture(){
 const favorite={op:'save_favorite',request_id:'favorite-request-1',term_id:'qiufen',subject:'guide',experience_id:''};
 const observation={op:'save_observation',request_id:'observe-request-1',term_id:'qiufen',experience_id:'qiufen-repeat-observation',note:'Cloud moved across the same window view; the tree stayed still.',observed_on:'2026-09-20',environment:'mild'};
 
-test('the six-term autumn editorial batch has distinct complete experiences and reviewed guides',()=>{
- const ids=['liqiu','chushu','bailu','qiufen','hanlu','shuangjiang'],experienceIds=[];
+test('all twenty-four terms have distinct complete experiences and reviewed guides',()=>{
+ const ids=['lichun','yushui','jingzhe','chunfen','qingming','guyu','lixia','xiaoman','mangzhong','xiazhi','xiaoshu','dashu','liqiu','chushu','bailu','qiufen','hanlu','shuangjiang','lidong','xiaoxue','daxue','dongzhi','xiaohan','dahan'],experienceIds=[];
  for(const id of ids){const guide=guideForTerm(id),experiences=experiencesForTerm(id);assert.ok(guide,id);assert.equal(guide.status,'published');assert.equal(guide.sections.length,3);assert.equal(experiences.length,1,id);const experience=experiences[0];experienceIds.push(experience.id);assert.equal(experience.preparation.length,2);assert.equal(experience.steps.length,3);assert.ok(experience.output);assert.ok(experience.indoorAlternative);assert.equal(experience.provenance,'editorial_activity');}
- assert.equal(new Set(experienceIds).size,6);
+ assert.equal(new Set(experienceIds).size,24);
  assert.notEqual(experiencesForTerm('liqiu')[0].steps.join(' '),experiencesForTerm('shuangjiang')[0].steps.join(' '));
- assert.equal(guideForTerm('dongzhi'),null);assert.deepEqual(experiencesForTerm('dongzhi'),[]);
+ assert.ok(guideForTerm('dongzhi'));assert.equal(experiencesForTerm('dongzhi').length,1);
 });
 
 test('term records keep favorites, observations and recent viewing owner scoped and versioned',async()=>{
@@ -46,9 +46,20 @@ test('plan associations require a real owned target and never create a completio
  }finally{db.sql.close();}
 });
 
+test('completion is created only by an explicit user action and remains separate from notes',async()=>{
+ const db=fixture();try{
+  assert.equal((await listTermRecords(db,'a')).records.some(item=>item.kind==='completed'),false);
+  const command={op:'save_completion',request_id:'term-complete-1',term_id:'dongzhi',experience_id:'dongzhi-local-observation',observed_on:'2026-09-20'};
+  await writeTermRecord(db,'a',command);await writeTermRecord(db,'a',command);
+  const owner=await listTermRecords(db,'a'),other=await listTermRecords(db,'b'),completion=owner.records.find(item=>item.kind==='completed');
+  assert.ok(completion);assert.equal(completion.term_id,'dongzhi');assert.equal(completion.observed_on,'2026-09-20');assert.equal(other.records.length,0);
+  await writeTermRecord(db,'a',{op:'remove',id:completion.id,revision:completion.revision});assert.equal((await listTermRecords(db,'a')).records.some(item=>item.kind==='completed'),false);
+ }finally{db.sql.close();}
+});
+
 test('term record validation rejects fabricated experiences, health notes and unknown fields',async()=>{
  const db=fixture();try{
-  for(const bad of [{...favorite,health:'private'},{...favorite,term_id:'missing'},{...favorite,term_id:'dongzhi',request_id:'draft-guide-1'},{...observation,experience_id:'made-up'},{...observation,note:'My blood pressure changed.'},{...observation,environment:'automatic-weather'}])await assert.rejects(()=>writeTermRecord(db,'a',bad));
+  for(const bad of [{...favorite,health:'private'},{...favorite,term_id:'missing'},{...favorite,term_id:'dongzhi',subject:'unknown',request_id:'draft-guide-1'},{...observation,experience_id:'made-up'},{...observation,note:'My blood pressure changed.'},{...observation,environment:'automatic-weather'}])await assert.rejects(()=>writeTermRecord(db,'a',bad));
  }finally{db.sql.close();}
 });
 
