@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {currentAndNextTerm,experiencesForTerm,formatTermOccurrence,guideForTerm,linksForTerm,occurrenceCalendar,solarTerms,termOccurrences} from '../lib/solar-terms.mjs';
+import {routeMap} from '../lib/routes.mjs';
+import {recipes} from '../lib/wellness-meals.mjs';
+
+const component=readFileSync(new URL('../components/solar-term-center.jsx',import.meta.url),'utf8');
+const css=readFileSync(new URL('../components/solar-term-center.css',import.meta.url),'utf8');
+
+test('S01 seasons entry has a verified current state and an honest unavailable state',()=>{assert.match(component,/CURRENT TERM · VERIFIED 2026 CALENDAR/);assert.match(component,/no current term, next date or countdown is inferred/i);assert.equal(currentAndNextTerm('2026-09-20T12:00:00Z').current.term.id,'bailu');});
+test('S02 every term is directly browseable without a season intermediary',()=>{for(const term of solarTerms)assert.ok(routeMap.has('/knowledge/chinese-wellness/solar-terms/'+term.id));});
+test('S03 four traditional groups contain six unique terms and total exactly twenty-four',()=>{for(const season of ['spring','summer','autumn','winter'])assert.equal(solarTerms.filter(term=>term.season===season).length,6);assert.equal(new Set(solarTerms.map(term=>term.id)).size,24);});
+test('S04 current and viewed labels remain separate',()=>{assert.match(component,/CURRENT TERM/);assert.match(component,/YOU ARE VIEWING/);assert.match(component,/Back to current term/);});
+test('S05 year boundaries fail honestly until adjacent verified data exists',()=>{assert.equal(currentAndNextTerm('2026-01-01T00:00:00Z').status,'unavailable');assert.equal(currentAndNextTerm('2026-12-23T00:00:00Z').status,'unavailable');assert.deepEqual(solarTerms.filter(term=>term.season==='winter').map(term=>term.id),['lidong','xiaoxue','daxue','dongzhi','xiaohan','dahan']);});
+test('S06 time-zone display changes local date but preserves UTC event identity and precision',()=>{const occurrence=termOccurrences.find(item=>item.termId==='qiufen'),identity=occurrence.startsAtUtc;assert.notEqual(formatTermOccurrence(occurrence,'Asia/Hong_Kong'),formatTermOccurrence(occurrence,'America/New_York'));assert.equal(occurrence.startsAtUtc,identity);assert.equal(occurrence.precision,'minute');});
+test('S07 southern-hemisphere and tropical readers keep the Chinese identity and receive local alternatives',()=>{assert.match(guideForTerm('qiufen').regionNote,/Southern Hemisphere/);assert.match(component,/does not rename the Chinese term/);for(const id of ['liqiu','chushu','bailu','qiufen','hanlu','shuangjiang'])assert.ok(experiencesForTerm(id)[0].indoorAlternative);});
+test('S08 recipe links are published only through verified targets and do not alter menus',()=>{assert.ok(recipes.length>0);for(const term of solarTerms)assert.deepEqual(linksForTerm(term.id,()=>true),[]);assert.match(guideForTerm('qiufen').contentLinkStatus,/No recipe/);});
+test('S09 each released experience has preparation, steps, output and a no-save reading path',()=>{for(const id of ['liqiu','chushu','bailu','qiufen','hanlu','shuangjiang']){const item=experiencesForTerm(id)[0];assert.ok(item.preparation.length);assert.ok(item.steps.length);assert.ok(item.output);assert.ok(item.indoorAlternative);}assert.match(component,/Reading and trying the experience need no account/);});
+test('S10 saved record types, failure messaging and completion separation are explicit',()=>{for(const phrase of ['Save guide','Save experience','Remember as most recent','Add an observation note','The record could not be saved','Reading this page never creates a completion record'])assert.ok(component.includes(phrase));assert.match(component,/source content withdrawn/);});
+test('S11 missing sources and unpublished depth never produce fabricated claims',()=>{assert.equal(occurrenceCalendar(2027).status,'unavailable');assert.equal(guideForTerm('dongzhi'),null);assert.deepEqual(experiencesForTerm('dongzhi'),[]);assert.match(component,/Detailed guide under review/);});
+test('S12 legacy season, Recipes and My Plan routes remain present',()=>{for(const season of ['spring','summer','autumn','winter','other'])assert.ok(routeMap.has('/knowledge/chinese-wellness/seasons/'+season));assert.ok(routeMap.has('/knowledge/chinese-wellness/recipes'));assert.ok(routeMap.has('/app/plan'));});
+test('S13 mobile and keyboard styles expose focus and remove hover-only dependencies',()=>{assert.match(css,/@media\(max-width:720px\)/);assert.match(css,/:focus-visible/);assert.match(css,/min-height:44px/);assert.doesNotMatch(component,/onMouseEnter|onMouseOver/);});
