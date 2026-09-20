@@ -23,9 +23,13 @@ test('movement content has verified sources, structured names and valid publicat
  assert.deepEqual(movementCatalog.map(item=>item.name_zh),['两手托天理三焦','左右开弓似射雕','调理脾胃须单举','五劳七伤往后瞧','摇头摆尾去心火','两手攀足固肾腰','攒拳怒目增气力','背后七颠百病消']);
  for(const item of movementCatalog){assert.ok(item.name_pinyin);assert.ok(item.name_en);assert.equal(item.status,'published');assert.match(item.verified_at,/^20\d\d-\d\d-\d\d$/);}
  const baduanjin=publishedMovementCourses.find(course=>course.id==='baduanjin');
- assert.equal(baduanjin.teaching_session_count,4);
+ assert.equal(baduanjin.teaching_session_count,0);
+ assert.equal(baduanjin.short_clip_count,4);
+ assert.deepEqual([...new Set(baduanjin.lessons.map(lesson=>lesson.video))],['LXbdrOLy79U']);
+ assert.deepEqual(baduanjin.lessons.slice(1,5).map(lesson=>lesson.video_start),[30,105,175,260]);
+ for(const lesson of baduanjin.lessons){assert.ok(lesson.duration_seconds>0);assert.ok(lesson.video_end>lesson.video_start);assert.equal(lesson.caption_status,'YouTube captions are unavailable');}
  assert.deepEqual(baduanjin.lessons.find(lesson=>lesson.id==='movements-1-2').instructors,['Faye Yip']);
- assert.deepEqual(baduanjin.lessons.find(lesson=>lesson.id==='movements-3-4').instructors,['Li Hui']);
+ assert.deepEqual(baduanjin.lessons.find(lesson=>lesson.id==='movements-3-4').instructors,['Faye Yip']);
 });
 test('learning centre publishes eight movement pages only when they map to a real published lesson',()=>{
  assert.equal(publishedMovementCatalog.length,8);
