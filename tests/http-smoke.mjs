@@ -6,7 +6,7 @@ const checks=[];
 const capabilities=await (await fetch(base+'/api/capabilities')).json();
 for(const [path] of routeMap){const r=await fetch(base+path,{redirect:'manual'});assert.equal(r.status,path.startsWith('/admin')?404:isPrivate(path)?307:200,path);if(path.startsWith('/admin')){checks.push(path);continue;}if(isPrivate(path))assert.match(r.headers.get('location'),/^\/login\?next=/);else {const body=await r.text();assert.match(body,/FitRooted/);assert.match(body,/noindex/);}checks.push(path);}
 for(const path of ['/missing-page','/answers/invented','/knowledge/invented','/api/missing'])assert.equal((await fetch(base+path)).status,404,path);
-for(const path of ['/privacy-policy','/terms-of-service'])assert.equal((await fetch(base+path,{redirect:'manual'})).status,308,path);
+for(const path of ['/privacy-policy','/terms-of-service','/guides/fat-loss-strength-starter'])assert.equal((await fetch(base+path,{redirect:'manual'})).status,308,path);
 const found=await (await fetch(base+'/api/search?q=I%20only%20have%202%20days%20a%20week')).json();assert.equal(found.answers[0].slug,'two-days-a-week');assert.equal(found.status,'ready');
 const empty=await (await fetch(base+'/api/search?q=unfindablexyz')).json();assert.deepEqual(empty.answers,[]);
 assert.equal((await fetch(base+'/api/search?q='+'a'.repeat(121))).status,400);
