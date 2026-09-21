@@ -37,6 +37,9 @@ test('Fat Loss Starter Kit has six sourced sections and seven distinct practical
  assert.equal(flagshipKit.tools.quickCards.length,6);
  assert.equal(flagshipKit.tools.spreadsheetTabs.length,6);
  assert.equal(flagshipKit.tools.knowledgeMap.flatMap(group=>group.questions).length,30);
+ const draft=readFileSync(new URL('../content/products/fat-loss-starter-kit-v1.md',import.meta.url),'utf8');
+ for(const heading of ['# Fat Loss Starter Kit','## 1. Understand fat loss','## 2. Strength foundations','## 3. Cardio and everyday activity','## 4. Everyday food structure','## 5. Common questions','## 6. Build your starting structure','# Starter Workbook','# Weekly Planner','# 12-Week Progress Tracker','# Quick Reference Cards','# Digital Tracker','# Knowledge Map','# Source register'])assert.match(draft,new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+ assert.match(draft,/sales_ready: false/);
 });
 
 test('free starter pack is a real eight-page public asset with a locked checksum',()=>{
