@@ -24,6 +24,9 @@ Adults beginning or returning to strength training who want to learn before buil
 - **Weekly Strength Planner and Review (PDF)** - Schedule learning appointments and compare plans with completed activity.
 - **Strength Knowledge Map (PDF)** - Connect common beginner strength questions to checked FitRooted Knowledge.
 - **Progress Review (PDF)** - Review four and twelve weeks without treating load as the only form of progress.
+- **Applied Beginner Strength Guide (PDF)** - Turn the core concepts into three concrete learning routes, worked examples and review decisions.
+- **Complete Edition (PDF)** - Open every guide and working tool from one bookmarked PDF while retaining the separate print files.
+- **US Letter Ink-Saver Print Pack (PDF)** - Print the working pages on US Letter paper with a white, lower-ink background.
 - **Digital Strength Tracker (XLSX)** - Keep searchable learning, planning, strength and question records in six linked worksheets.
 
 ## Sections

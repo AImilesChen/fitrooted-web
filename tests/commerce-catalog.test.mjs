@@ -21,9 +21,9 @@ test('catalog publishes only deliverable or previewable products and never expos
 
 test('three additional paid Kits have complete verified private assets while remaining hidden',()=>{
  const expected={
-  'beginner-strength-kit':{files:9,pdfs:8,sections:4,spreadsheet:true},
-  'consistency-restart-kit':{files:9,pdfs:9,sections:4,spreadsheet:false},
-  'planning-progress-kit':{files:7,pdfs:6,sections:3,spreadsheet:true}
+  'beginner-strength-kit':{files:12,pdfs:11,sections:4,spreadsheet:true},
+  'consistency-restart-kit':{files:13,pdfs:12,sections:4,spreadsheet:true},
+  'planning-progress-kit':{files:10,pdfs:9,sections:3,spreadsheet:true}
  };
  for(const [productId,shape] of Object.entries(expected)){
   const product=commerceCatalog.find(item=>item.id===productId);
@@ -32,6 +32,10 @@ test('three additional paid Kits have complete verified private assets while rem
   assert.equal(product.files.length,shape.files);
   assert.equal(product.files.filter(file=>file.format==='PDF').length,shape.pdfs);
   assert.equal(product.files.some(file=>file.format==='XLSX'),shape.spreadsheet);
+  assert.equal(product.files.filter(file=>file.role==='complete_edition').length,1);
+  assert.equal(product.files.filter(file=>file.role==='print_pack').length,1);
+  assert.ok(product.files.find(file=>file.role==='complete_edition').pages>=56);
+  assert.ok(product.files.find(file=>file.role==='print_pack').title.includes('US Letter'));
   assert.equal(product.sections.length,shape.sections);
   assert.ok(product.sections.every(section=>section.purpose&&section.knowledge.length&&section.sourceIds.length));
   assert.ok(product.sourceIds.length>=2);
@@ -122,9 +126,9 @@ test('catalog migration backfills the original paid guide without granting the n
   {id:'planning-progress-kit',status:'content_ready',visibility:'hidden'}
  ]);
  assert.deepEqual(db.prepare("SELECT product_id,COUNT(*) files FROM commerce_product_files WHERE product_id IN ('beginner-strength-kit','consistency-restart-kit','planning-progress-kit') GROUP BY product_id ORDER BY product_id").all().map(row=>({...row})),[
-  {product_id:'beginner-strength-kit',files:9},
-  {product_id:'consistency-restart-kit',files:9},
-  {product_id:'planning-progress-kit',files:7}
+  {product_id:'beginner-strength-kit',files:12},
+  {product_id:'consistency-restart-kit',files:13},
+  {product_id:'planning-progress-kit',files:10}
  ]);
  db.close();
 });

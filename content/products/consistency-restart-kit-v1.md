@@ -25,6 +25,10 @@ Adults restarting after a break or adapting a routine around recurring real-life
 - **Consistency Knowledge Map (PDF)** - Connect common consistency and restart questions to checked FitRooted Knowledge.
 - **Restart and Review Cards (PDF)** - Provide compact prompts for missed actions, busy weeks, longer breaks and weekly review.
 - **Four-Week Decision Log (PDF)** - Track one planning change across four weeks without changing several variables at once.
+- **Restart Scenario Playbook (PDF)** - Show how different barriers lead to different backup and restart decisions through worked situations.
+- **Complete Edition (PDF)** - Open every guide and working tool from one bookmarked PDF while retaining the separate print files.
+- **US Letter Ink-Saver Print Pack (PDF)** - Print the working pages on US Letter paper with a white, lower-ink background.
+- **Digital Consistency and Restart Tracker (XLSX)** - Keep barrier events, main and backup plans, restart attempts, weekly reviews and questions in six linked worksheets.
 
 ## Sections
 

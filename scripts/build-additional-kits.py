@@ -7,9 +7,10 @@ import subprocess
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor, white
-from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.pagesizes import A4, LETTER, landscape
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
+from pypdf import PdfReader, PdfWriter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,12 +80,15 @@ def draw_wrapped(c: canvas.Canvas, text: str, x: float, y: float, width: float, 
     return y
 
 
-def draw_header(c: canvas.Canvas, product: dict, title: str, eyebrow: str, page: int, total: int, size=A4) -> float:
+def draw_header(c: canvas.Canvas, product: dict, title: str, eyebrow: str, page: int, total: int, size=A4, ink_saver=False) -> float:
     w, h = size
-    c.setFillColor(CREAM)
+    c.setFillColor(WHITE if ink_saver else CREAM)
     c.rect(0, 0, w, h, fill=1, stroke=0)
     c.setFillColor(INK)
-    c.rect(0, h - 14, w, 14, fill=1, stroke=0)
+    if ink_saver:
+        c.rect(0, h - 8, w, 2, fill=1, stroke=0)
+    else:
+        c.rect(0, h - 14, w, 14, fill=1, stroke=0)
     c.setFont("Helvetica-Bold", 8)
     c.setFillColor(MUTED)
     c.drawString(42, h - 43, eyebrow.upper())
@@ -121,44 +125,66 @@ def draw_card(c: canvas.Canvas, x: float, y: float, w: float, heading: str, body
         hx = x + 14
     c.setFont("Helvetica-Bold", 11)
     c.setFillColor(INK)
-    c.drawString(hx, y - 25, heading)
-    draw_wrapped(c, body, x + 14, y - 47, w - 28, size=9.2, leading=13, color=MUTED, max_lines=4)
+    heading_lines = wrap(heading, "Helvetica-Bold", 11, w - (hx - x) - 14)[:2]
+    heading_y = y - 25
+    for line in heading_lines:
+        c.drawString(hx, heading_y, line)
+        heading_y -= 14
+    draw_wrapped(c, body, x + 14, heading_y - 8, w - 28, size=9.4, leading=13.5, color=MUTED, max_lines=6)
     return y - height
 
 
-def draw_prompt(c: canvas.Canvas, x: float, y: float, w: float, label: str, lines=3) -> float:
+def draw_prompt(c: canvas.Canvas, x: float, y: float, w: float, label: str, lines=3, field_name=None) -> float:
     c.setFont("Helvetica-Bold", 10)
     c.setFillColor(INK)
     c.drawString(x, y, label)
     y -= 18
+    field_top = y + 8
     c.setStrokeColor(LINE)
     for _ in range(lines):
         c.line(x, y, x + w, y)
         y -= 22
+    if field_name:
+        c.acroForm.textfield(
+            name=field_name,
+            tooltip=label,
+            x=x,
+            y=y + 8,
+            width=w,
+            height=max(20, field_top - y),
+            borderWidth=0.6,
+            borderColor=LINE,
+            fillColor=WHITE,
+            textColor=INK,
+            fontName="Helvetica",
+            fontSize=9,
+            fieldFlags="multiline",
+        )
     return y
 
 
-def page(c: canvas.Canvas, product: dict, spec: dict, p: int, total: int, page_size=A4):
+def page(c: canvas.Canvas, product: dict, spec: dict, p: int, total: int, page_size=A4, field_prefix="field", ink_saver=False):
     w, h = page_size
-    y = draw_header(c, product, spec["title"], spec.get("eyebrow", spec.get("kind", "PRACTICAL TOOL")), p, total, page_size)
+    y = draw_header(c, product, spec["title"], spec.get("eyebrow", spec.get("kind", "PRACTICAL TOOL")), p, total, page_size, ink_saver)
     if spec.get("lead"):
         y = draw_wrapped(c, spec["lead"], 42, y, w - 84, size=11.5, leading=17, color=MUTED, max_lines=4) - 10
     kind = spec.get("kind", "cards")
     if kind == "cover":
         c.setFillColor(INK)
         c.roundRect(42, 145, w - 84, 430, 10, fill=1, stroke=0)
-        c.setFillColor(LIME)
-        c.circle(w - 120, 490, 60, fill=1, stroke=0)
+        c.setStrokeColor(LIME)
+        c.setLineWidth(10)
+        c.circle(w - 112, 492, 48, fill=0, stroke=1)
         c.setFont("Helvetica-Bold", 13)
         c.setFillColor(WHITE)
         c.drawString(68, 535, spec.get("cover_label", "GUIDE + WORKSHEETS + TRACKER"))
         c.setFont("Helvetica-Bold", 34)
         cy = 470
-        for line in wrap(spec["cover_title"], "Helvetica-Bold", 34, w - 170):
+        for line in wrap(spec["cover_title"], "Helvetica-Bold", 34, w - 205):
             c.drawString(68, cy, line)
             cy -= 44
         c.setFont("Helvetica", 15)
-        for line in wrap(spec["cover_subtitle"], "Helvetica", 15, w - 150):
+        for line in wrap(spec["cover_subtitle"], "Helvetica", 15, w - 170):
             c.drawString(68, cy - 8, line)
             cy -= 23
         c.setFillColor(WHITE)
@@ -179,12 +205,14 @@ def page(c: canvas.Canvas, product: dict, spec: dict, p: int, total: int, page_s
             col, row = i % cols, i // cols
             xx = 42 + col * (cw + gap)
             yy = y - row * (ch + 12)
-            draw_card(c, xx, yy, cw, card[0], card[1], fill=MINT if (i + row) % 2 == 0 else WHITE, height=ch, number=i + 1 if spec.get("numbered") else None)
+            draw_card(c, xx, yy, cw, card[0], card[1], fill=WHITE if ink_saver else (MINT if (i + row) % 2 == 0 else WHITE), height=ch, number=i + 1 if spec.get("numbered") else None)
+            if len(card) > 2 and card[2]:
+                c.linkURL(card[2], (xx, yy - ch, xx + cw, yy), relative=0)
     elif kind == "worksheet":
         if spec.get("example"):
             y = draw_card(c, 42, y, w - 84, "Worked example", spec["example"], fill=MINT, height=82) - 20
-        for label, lines in spec.get("prompts", []):
-            y = draw_prompt(c, 42, y, w - 84, label, lines)
+        for prompt_index, (label, lines) in enumerate(spec.get("prompts", []), 1):
+            y = draw_prompt(c, 42, y, w - 84, label, lines, f"{field_prefix}-prompt-{prompt_index}")
             y -= 10
     elif kind == "table":
         rows = spec.get("rows", [])
@@ -203,11 +231,26 @@ def page(c: canvas.Canvas, product: dict, spec: dict, p: int, total: int, page_s
             c.drawString(xs[i] + 8, y - 20, head)
         y -= 30
         for ri, row in enumerate(rows):
-            c.setFillColor(WHITE if ri % 2 else MINT)
+            c.setFillColor(WHITE if ink_saver else (WHITE if ri % 2 else MINT))
             c.setStrokeColor(LINE)
             c.rect(42, y - rh, usable, rh, fill=1, stroke=1)
             for i, value in enumerate(row):
                 draw_wrapped(c, str(value), xs[i] + 8, y - 16, xs[i + 1] - xs[i] - 16, size=8.5, leading=11, max_lines=4)
+                if not str(value).strip():
+                    c.acroForm.textfield(
+                        name=f"{field_prefix}-row-{ri + 1}-col-{i + 1}",
+                        tooltip=headers[i],
+                        x=xs[i] + 4,
+                        y=y - rh + 4,
+                        width=xs[i + 1] - xs[i] - 8,
+                        height=rh - 8,
+                        borderWidth=0,
+                        fillColor=WHITE,
+                        textColor=INK,
+                        fontName="Helvetica",
+                        fontSize=8,
+                        fieldFlags="multiline",
+                    )
             y -= rh
     elif kind == "sources":
         y = draw_wrapped(c, "These references support the general knowledge in this Kit. Worksheets, examples and planning prompts are FitRooted applications; no source endorses this product.", 42, y, w - 84, size=10.5, leading=15, color=MUTED) - 18
@@ -233,7 +276,7 @@ def make_pdf(product: dict, file_spec: dict) -> dict:
     c.setSubject(file_spec["purpose"])
     total = len(file_spec["pages"])
     for i, spec in enumerate(file_spec["pages"], 1):
-        page(c, product, spec, i, total, page_size)
+        page(c, product, spec, i, total, page_size, f"{file_spec['id']}-page-{i}")
     c.save()
     data = path.read_bytes()
     return {
@@ -242,6 +285,74 @@ def make_pdf(product: dict, file_spec: dict) -> dict:
         "purpose": file_spec["purpose"],
         "deliveryStatus": "ready", "public": False,
         "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def make_complete_edition(product: dict, files: list[dict]) -> dict:
+    target_dir = PRIVATE / product["id"] / "1.0"
+    filename = f"{product['id']}-complete-edition-v1.pdf"
+    path = target_dir / filename
+    writer = PdfWriter()
+    total = 0
+    for file in files:
+        if file["format"] != "PDF" or file["role"] == "complete_edition":
+            continue
+        source = target_dir / file["filename"]
+        reader = PdfReader(source)
+        writer.append(reader, outline_item=file["title"], import_outline=False)
+        total += len(reader.pages)
+    writer.add_metadata({
+        "/Title": f"{product['title']} - Complete Edition",
+        "/Author": "FitRooted",
+        "/Subject": "One bookmarked file containing the complete customer edition.",
+    })
+    with path.open("wb") as output:
+        writer.write(output)
+    data = path.read_bytes()
+    return {
+        "id": f"{product['id']}-complete",
+        "role": "complete_edition",
+        "title": "Complete Edition",
+        "format": "PDF",
+        "pages": total,
+        "filename": filename,
+        "purpose": "Open every guide and working tool from one bookmarked PDF while retaining the separate print files.",
+        "deliveryStatus": "ready",
+        "public": False,
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def make_letter_print_pack(product: dict, file_specs: list[dict]) -> dict:
+    pages = [
+        cards("US Letter print pack", "Print only the working pages you need. This edition uses a white background and keeps plans separate from actual records.", [("Print", "Use US Letter paper at 100% scale."), ("Write", "Complete only the fields needed for the current decision."), ("Record", "Enter actual activity separately from plans."), ("Review", "Finish with one written keep or change decision.")]),
+    ]
+    for file_spec in file_specs:
+        for spec in file_spec["pages"]:
+            if spec.get("kind") in {"worksheet", "table"}:
+                pages.append(spec)
+    filename = f"{product['id']}-us-letter-print-pack-v1.pdf"
+    path = PRIVATE / product["id"] / "1.0" / filename
+    c = canvas.Canvas(str(path), pagesize=LETTER, pageCompression=1)
+    c.setTitle(f"{product['title']} - US Letter Print Pack")
+    c.setAuthor("FitRooted")
+    for index, spec in enumerate(pages, 1):
+        page(c, product, spec, index, len(pages), LETTER, f"{product['id']}-letter-{index}", True)
+    c.save()
+    data = path.read_bytes()
+    return {
+        "id": f"{product['id']}-letter-print-pack",
+        "role": "print_pack",
+        "title": "US Letter Ink-Saver Print Pack",
+        "format": "PDF",
+        "pages": len(pages),
+        "filename": filename,
+        "purpose": "Print the working pages on US Letter paper with a white, lower-ink background.",
+        "deliveryStatus": "ready",
+        "public": False,
+        "bytes": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
     }
 
 
@@ -340,6 +451,22 @@ strength["files"] = [
     {"id": "strength-progress-review", "role": "review", "title": "Progress Review", "filename": "beginner-strength-kit-progress-review-v1.pdf", "purpose": "Review four and twelve weeks without treating load as the only form of progress.", "pages": [cover("Strength Progress Review", "Review skill, consistency, confidence and records before changing the plan."), worksheet("Four-week review", [("What became more familiar", 3), ("Appointments completed", 2), ("Technique question still open", 3), ("One change for weeks 5-8", 2)]), worksheet("Eight-week review", [("Movement categories practised", 3), ("Barrier that changed", 3), ("Instruction or equipment still needed", 2), ("One change for weeks 9-12", 2)]), worksheet("Twelve-week review", [("What I can now explain", 3), ("What I can now set up", 3), ("Record that shows progress", 2), ("Next learning question", 2)])]},
 ]
 
+strength["files"].append({"id": "strength-applied-guide", "role": "applied_guide", "title": "Applied Beginner Strength Guide", "filename": "beginner-strength-kit-applied-guide-v1.pdf", "purpose": "Turn the core concepts into three concrete learning routes, worked examples and review decisions.", "pages": [
+    cover("Applied Beginner Strength Guide", "Three practical routes from first questions to a reviewable four-week structure.", "WORKED EXAMPLES + DECISION TOOLS"),
+    cards("What this Guide helps you do", "Use examples to make decisions without treating them as an individual prescription.", [("Choose a route", "Compare home, gym and returning routes by access, instruction and setup."), ("Learn movement families", "Use squat, hinge, push, pull and carry to organise questions and coverage."), ("Build two appointments", "See how two learning sessions can divide movement families without fixing personal loads."), ("Review before progressing", "Use technique clarity, repeatability and recovery records before changing one variable.")]),
+    table("Movement family field guide", ["Family", "Everyday idea", "Learning example", "Question to answer"], [("Squat", "Sit and stand", "Chair-supported squat pattern", "Can I control the range I chose?"), ("Hinge", "Reach toward an object", "Dowel or unloaded hinge lesson", "Am I moving from the hips as instructed?"), ("Push", "Move resistance away", "Wall or machine push lesson", "Is the setup stable and understood?"), ("Pull", "Move resistance toward you", "Band or machine row lesson", "Can I adjust the equipment correctly?"), ("Carry", "Hold and transport", "Light carry with clear space", "Can I keep the route and grip controlled?")], widths=[0.14, 0.23, 0.29, 0.34], row_height=68),
+    table("Home route · two learning appointments", ["Appointment", "Learning focus", "Preparation", "Record after"], [("A", "Squat + push examples already understood", "Clear space; stable support; selected instruction", "Variation used, repetitions if known, open question"), ("B", "Hinge + pull or carry example", "Check band, item or support; remove trip hazards", "Setup, external load if labelled, what needs instruction")], widths=[0.13, 0.31, 0.28, 0.28], row_height=105),
+    table("Gym route · two learning appointments", ["Appointment", "Learning focus", "Ask staff", "Record after"], [("A", "Induction plus one lower-body machine", "How to adjust, start, stop and select the lowest suitable setting", "Machine name, settings demonstrated, question remaining"), ("B", "One push and one pull machine", "How the seat and range are adjusted; where to stop if uncertain", "Settings used, labelled load, whether instruction is still needed")], widths=[0.13, 0.29, 0.31, 0.27], row_height=105),
+    cards("Returning route", "Use current evidence rather than recreating an old plan.", [("Keep", "Choose one or two familiar movements and the setting that is still available."), ("Reduce decisions", "Use fewer movements or a shorter familiar appointment while you rebuild the record."), ("Recheck setup", "Treat changed equipment, access or confidence as a new instruction need."), ("Review early", "After one or two attempts, decide what stays before adding load or complexity.")]),
+    table("Technique observation checklist", ["Check", "What you can record", "When to pause"], [("Setup", "Surface, support, equipment setting and clear space", "You cannot make the setup stable or understood"), ("Instruction", "Source, cue and version of the movement", "The equipment or movement is unfamiliar"), ("Control", "Range and pace you could repeat consistently", "You lose control or cannot follow the cue"), ("Response", "What felt manageable and what changed", "Pain, concerning symptoms or a personal restriction needs advice")], widths=[0.18, 0.47, 0.35], row_height=82),
+    cards("Progression decision ladder", "Change one variable only after the current version is understood and repeatable.", [("1 · Repeat", "Keep the same setup long enough to produce a useful record."), ("2 · Review", "Check instruction clarity, control, repeatability and recovery."), ("3 · Choose one variable", "Consider frequency, repetitions, range, external load or complexity separately."), ("4 · Record the change", "Name exactly what changed so the next review can compare like with like.")], numbered=True),
+    table("Equipment decision matrix", ["Situation", "Useful choice", "Avoid"], [("No equipment", "Learn a supported body-weight example and check space", "Buying a full set before choosing a task"), ("One band", "Use only an anchor and movement you understand", "Improvised anchors or damaged equipment"), ("Adjustable weights", "Record the labelled external load and unit", "Treating body weight as an invented load"), ("Gym machines", "Ask for adjustment and stop instructions", "Copying another person's settings")], widths=[0.22, 0.45, 0.33], row_height=78),
+    cards("Three beginner situations", "Notice how the next decision changes with the barrier.", [("Home, no equipment", "Choose one supported movement lesson, prepare the space and record the question that remains."), ("Gym, low confidence", "Book an induction, bring two machine questions and finish after the planned learning scope."), ("Returning after a break", "Choose familiar movements at a smaller current level, then review after the first two attempts.")]),
+    table("Four-week learning map", ["Week", "Main purpose", "Evidence to keep", "Decision"], [("1", "Choose setting and learn setup", "Instruction source and open questions", "What needs clarification?"), ("2", "Repeat the same movement families", "Completed records and setup notes", "What became familiar?"), ("3", "Protect two realistic appointments", "Plan versus actual record", "What barrier repeated?"), ("4", "Review before changing", "Technique, consistency and recovery notes", "Keep or change one variable")], widths=[0.10, 0.31, 0.32, 0.27], row_height=78),
+    cards("Open the checked answer", "Select the question that matches the decision in front of you.", [("How do I start strength training?", "Use before choosing a first learning route.", "https://fitrooted.com/answers/getting-started"), ("What equipment do I need at home?", "Use before buying or improvising equipment.", "https://fitrooted.com/answers/home-equipment"), ("Can two workout days be useful?", "Use when organising two repeatable appointments.", "https://fitrooted.com/answers/two-days-a-week"), ("When should I progress?", "Use before making a beginner routine more demanding.", "https://fitrooted.com/answers/progress-gradually")]),
+    sources_page(),
+]})
+
 
 consistency = {
     "id": "consistency-restart-kit", "title": "Consistency & Restart Kit", "price": 900,
@@ -382,6 +509,20 @@ consistency["files"] = [
     {"id": "consistency-decision-log", "role": "decision_log", "title": "Four-Week Decision Log", "filename": "consistency-restart-kit-decision-log-v1.pdf", "purpose": "Track one planning change across four weeks without changing several variables at once.", "pages": [cover("Four-Week Decision Log", "Change one variable, observe the next week and keep the record honest."), *weekly_pages("Decision week", 4, [("Variable I changed", 2), ("Why I changed it", 2), ("What happened", 3), ("Keep, reverse or adjust", 2)]), worksheet("Four-week decision", [("Change that helped", 3), ("Change that did not solve the barrier", 3), ("What remains unknown", 2), ("Next decision", 2)])]},
 ]
 
+consistency["files"].append({"id": "consistency-scenario-playbook", "role": "playbook", "title": "Restart Scenario Playbook", "filename": "consistency-restart-kit-scenario-playbook-v1.pdf", "purpose": "Show how different barriers lead to different backup and restart decisions through worked situations.", "pages": [
+    cover("Restart Scenario Playbook", "Worked situations, a seven-day restart route and decisions for ordinary interruptions.", "REAL-LIFE CASES + DECISION FLOW"),
+    table("Choose the tool for today's situation", ["Situation", "Start here", "Decision to finish with"], [("One missed action", "Barrier note", "Keep, reschedule or use backup"), ("Busy week ahead", "Busy Week page", "One anchor, two smaller options, return date"), ("Access changed", "Main and Backup page", "Alternative place or deliberate reschedule"), ("Longer break", "Restart Workbook", "Familiar smaller first attempt"), ("Same barrier repeated", "Four-Week Decision Log", "Change one barrier-linked variable")], widths=[0.27, 0.28, 0.45], row_height=70),
+    cards("A simple decision flow", "Use the event record rather than judging motivation.", [("1 · What happened?", "Write the planned action and the actual event."), ("2 · Which barrier fits?", "Choose time, access, clarity, confidence, capacity or competing priority."), ("3 · Is there a useful backup?", "Use a smaller familiar option only when it addresses the barrier."), ("4 · What happens next?", "Keep, reschedule, simplify or seek instruction; write one decision.")], numbered=True),
+    table("Case · a late meeting", ["Event", "Evidence", "Decision"], [("Plan", "Gym after work on Tuesday", "Keep the purpose: one strength appointment"), ("What happened", "Meeting ended after the travel window", "Barrier is time, not access or confidence"), ("Backup", "Prepared familiar home option on Thursday", "Use only if Thursday window remains"), ("Review", "Thursday option completed and recorded", "Keep the backup for similar weeks")], widths=[0.20, 0.42, 0.38], row_height=78),
+    table("Case · gym access changed", ["Event", "Evidence", "Decision"], [("Plan", "Saturday machine session", "Do not count the plan as completion"), ("What happened", "Gym closed unexpectedly", "Barrier is access"), ("Backup", "Familiar walk or deliberate reschedule", "Do not substitute unfamiliar home equipment"), ("Review", "Walk completed; gym rebooked", "Keep access backup separate from strength learning")], widths=[0.20, 0.42, 0.38], row_height=78),
+    table("Case · confidence is the barrier", ["Event", "Evidence", "Decision"], [("Plan", "First visit to an unfamiliar gym", "Preparation alone is not a completed session"), ("What happened", "Equipment layout and setup were unclear", "Barrier is confidence plus clarity"), ("Response", "Book induction and write two questions", "Use familiar activity meanwhile"), ("Review", "Induction completed; one machine understood", "Keep the smaller learning route")], widths=[0.20, 0.42, 0.38], row_height=78),
+    table("Case · returning after six weeks", ["Event", "Evidence", "Decision"], [("Previous routine", "Three weekly sessions before travel", "Old volume is historical context"), ("Current position", "Access restored; schedule different", "Choose current times first"), ("First attempt", "One familiar shorter session", "Record response and questions"), ("Review", "Two attempts fit; one movement needs instruction", "Keep schedule; seek instruction before complexity")], widths=[0.20, 0.42, 0.38], row_height=78),
+    table("Seven-day restart route", ["Day", "Action", "Output"], [("1", "Describe what changed and choose one familiar activity", "One current starting point"), ("2", "Check place, access and instruction needs", "A prepared setting"), ("3", "Schedule the first smaller attempt and backup", "A dated plan"), ("4-5", "Complete or record why it changed", "An honest actual record"), ("6", "Review the first attempt", "One keep/change decision"), ("7", "Schedule the second attempt", "A repeatable next step")], widths=[0.13, 0.49, 0.38], row_height=64),
+    worksheet("Build an if-then backup", [("If this specific barrier happens", 3), ("Then I will use this familiar option or reschedule rule", 3), ("This does not count as completion until", 2), ("I will review it on", 2)], example="Example: If the work meeting removes the travel window, then I will use Thursday's prepared home option. It counts only when the activity is actually completed and recorded."),
+    cards("Open the checked answer", "Use a complete answer when the situation needs more than a card.", [("Restart after a break", "Use your current starting point.", "https://fitrooted.com/answers/restart-after-break"), ("Plan a busy week", "Protect an anchor and define what pauses.", "https://fitrooted.com/answers/busy-week"), ("Make exercise easier to keep doing", "Test cues and manageable starting actions.", "https://fitrooted.com/answers/staying-consistent"), ("Do short sessions count?", "Understand what a smaller activity record means.", "https://fitrooted.com/answers/short-workouts")]),
+    sources_page(),
+]})
+
 
 planning = {
     "id": "planning-progress-kit", "title": "12-Week Planning & Progress Kit", "price": 700,
@@ -402,6 +543,18 @@ planning["files"] = [
     {"id": "planning-cardio-log", "role": "cardio_log", "title": "Walking and Cardio Log", "filename": "planning-progress-kit-cardio-log-v1.pdf", "purpose": "Record walking and aerobic activity using explicit dates, duration and user-chosen labels.", "pages": [cover("Walking and Cardio Log", "Keep completed activity separate from intended activity."), *[table(f"Walking and cardio records {i}", ["Date", "Activity", "Minutes", "User label", "Note"], [("", "", "", "", "") for _ in range(8)], widths=[0.15, 0.25, 0.14, 0.18, 0.28], row_height=62) for i in range(1, 6)], worksheet("Cardio review", [("Activities recorded most often", 3), ("Planned entries without actual records", 3), ("Barrier or access pattern", 2), ("One planning change", 2)])]},
     {"id": "planning-review-book", "role": "review", "title": "Weekly and Monthly Review Book", "filename": "planning-progress-kit-review-book-v1.pdf", "purpose": "Review planned and actual activity at weekly and four-week checkpoints.", "pages": [cover("Review Book", "Use records to decide what stays, what changes and what remains unknown."), *weekly_pages("Weekly review", 6, [("What I planned", 2), ("What I recorded", 3), ("What got in the way", 2), ("One change for next week", 2)]), worksheet("Week 4 checkpoint", [("What repeatedly fit", 3), ("What repeatedly changed", 3), ("One decision for weeks 5-8", 2)]), worksheet("Week 8 checkpoint", [("What became easier to organise", 3), ("Record that remains incomplete", 2), ("One decision for weeks 9-12", 2)]), worksheet("Week 12 review", [("Difference between plan and actual records", 3), ("Useful pattern", 3), ("Question the data cannot answer", 2), ("Next twelve-week decision", 2)])]},
 ]
+
+planning["files"].append({"id": "planning-review-guide", "role": "guide", "title": "Planning and Review Guide", "filename": "planning-progress-kit-review-guide-v1.pdf", "purpose": "Explain how to set up one source of truth, read the records and make useful week 4, 8 and 12 decisions.", "pages": [
+    cover("Planning and Review Guide", "Turn twelve weeks of entries into clear decisions without inventing missing data.", "SETUP + INTERPRETATION + EXAMPLES"),
+    cards("One system, three jobs", "Keep plans, records and reviews distinct.", [("Plan", "Write the intended action, date and backup before the week."), ("Record", "Enter only activity that happened, with explicit known values."), ("Review", "Compare plan and record, name the barrier and change one variable."), ("Question", "Save what the records cannot answer instead of guessing.")]),
+    table("Choose one source of truth", ["Approach", "Use it when", "Rule"], [("Print only", "Handwriting supports your weekly review", "Keep final actual records on the printed pages"), ("Spreadsheet only", "You want totals, filters and editable records", "Enter plans and completed records in their separate tabs"), ("Hybrid", "You plan on paper but want digital totals", "Transfer only completed records to the spreadsheet")], widths=[0.20, 0.42, 0.38], row_height=92),
+    table("Worked week · plan versus record", ["Planned", "Actual record", "What the data supports", "Decision"], [("Mon walk 30 min", "Mon walk 20 min", "Activity happened; duration differed", "Keep time; review route"), ("Wed strength", "Completed Thu; movements recorded", "Reschedule worked", "Keep Thursday backup"), ("Sat cycle 45 min", "No activity record; travel noted", "Plan was not completed", "Choose travel backup next time")], widths=[0.23, 0.27, 0.29, 0.21], row_height=86),
+    cards("Read totals carefully", "A dashboard organises records; it does not explain every outcome.", [("Planned entries", "Shows how much was scheduled, not how much was completed."), ("Completed entries", "Counts explicit completed records; missing data stays missing."), ("Recorded minutes", "Adds known duration only and does not estimate blanks."), ("Completion rate", "Compares completed entries with plans when both were recorded consistently."), ("Strength records", "Counts named movement records; it does not judge technique or suitability."), ("Open questions", "Shows decisions that still need checked knowledge or instruction.")]),
+    table("Checkpoint questions", ["Checkpoint", "Look for", "Decision"], [("Week 4", "Which times, places and backups repeatedly fit?", "Keep the workable structure for weeks 5-8"), ("Week 8", "Which barrier or missing field repeats?", "Change one planning or recording variable"), ("Week 12", "What can the records support and what remains unknown?", "Choose the next period and one question")], widths=[0.18, 0.48, 0.34], row_height=94),
+    cards("When the record is incomplete", "Unknown is different from zero.", [("Missing duration", "Keep the activity record but leave minutes blank."), ("Unclear status", "Do not count a plan as completed without an actual record."), ("Changed entry", "Correct the original record and keep the reason in notes."), ("Duplicate entry", "Keep one final source of truth before reviewing totals.")]),
+    cards("Open the checked answer", "Use checked knowledge when the records raise a question.", [("Can two workout days be useful?", "Organise limited weekly availability.", "https://fitrooted.com/answers/two-days-a-week"), ("Restart after a break", "Set the next period from the current position.", "https://fitrooted.com/answers/restart-after-break"), ("Plan a busy week", "Choose an anchor, backups and a return date.", "https://fitrooted.com/answers/busy-week"), ("When should I progress?", "Review before increasing complexity.", "https://fitrooted.com/answers/progress-gradually")]),
+    sources_page(),
+]})
 
 
 PRODUCTS = [strength, consistency, planning]
@@ -450,9 +603,12 @@ def main():
     QA.mkdir(parents=True, exist_ok=True)
     report = []
     for product in PRODUCTS:
+        file_specs = list(product["files"])
         built = []
-        for file_spec in product["files"]:
+        for file_spec in file_specs:
             built.append(make_pdf(product, file_spec))
+        built.append(make_complete_edition(product, built))
+        built.append(make_letter_print_pack(product, file_specs))
         product["files"] = built
         write_content(product)
         previews = make_previews(product)

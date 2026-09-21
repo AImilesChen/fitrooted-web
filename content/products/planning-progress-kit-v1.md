@@ -22,6 +22,9 @@ Adults who already know the activities they want to do and need a clear planning
 - **Activity and Strength Log (PDF)** - Record dated activity and strength details without inventing missing values.
 - **Walking and Cardio Log (PDF)** - Record walking and aerobic activity using explicit dates, duration and user-chosen labels.
 - **Weekly and Monthly Review Book (PDF)** - Review planned and actual activity at weekly and four-week checkpoints.
+- **Planning and Review Guide (PDF)** - Explain how to set up one source of truth, read the records and make useful week 4, 8 and 12 decisions.
+- **Complete Edition (PDF)** - Open every guide and working tool from one bookmarked PDF while retaining the separate print files.
+- **US Letter Ink-Saver Print Pack (PDF)** - Print the working pages on US Letter paper with a white, lower-ink background.
 - **Digital 12-Week Tracker (XLSX)** - Keep weekly plans, completed activity, strength records, reviews and questions in one editable workbook.
 
 ## Sections

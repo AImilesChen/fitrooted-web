@@ -18,8 +18,8 @@
       "purpose": "Choose the shortest useful route through the Beginner Strength Kit.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 8861,
-      "sha256": "2f74c04339f11cee2c31a0d523962267bfed7197b9b2caab78ea2331c7bb220f"
+      "bytes": 14035,
+      "sha256": "959cc3f62bfd4c231744ce098f5e5a2f04b48e7054aa53f1eb51dc41133f540f"
     },
     {
       "id": "strength-core-guide",
@@ -31,8 +31,8 @@
       "purpose": "Explain beginner strength foundations and convert them into safe learning decisions.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 28277,
-      "sha256": "c37d1f0a0d576c65caad3d26bc71fda4a63919ad8f29290ce7e2bc1989395fe5"
+      "bytes": 28315,
+      "sha256": "ae5e383dc4e3bf5693b304fe06bd36d3c75d84564f8c8443de24ddedbb660883"
     },
     {
       "id": "strength-workbook",
@@ -44,8 +44,8 @@
       "purpose": "Help the reader choose a learning environment, questions and a first reviewable structure.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 11705,
-      "sha256": "23f85d9d52f194c6bc15c34d3cbdfb10b049c13cb668ec60c3459dd41ed5ebc4"
+      "bytes": 39413,
+      "sha256": "65c612e341be260da643869585d09c901f27d915a77ef826510f83a6bd91b3e4"
     },
     {
       "id": "strength-starter-sheets",
@@ -57,8 +57,8 @@
       "purpose": "Prepare the environment and questions for a first strength-learning session.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 5617,
-      "sha256": "36529b22c3fb987f09ba232444b39271599b899b50e9b468d0956258d2bf52b7"
+      "bytes": 30136,
+      "sha256": "90513038bcdf0b9b5d0d0c909a1c23096116485bfe30a1ff41f07868a77cecfb"
     },
     {
       "id": "strength-learning-log",
@@ -70,8 +70,8 @@
       "purpose": "Record what was practised, which instruction was used and what remains unclear.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 9620,
-      "sha256": "d97790bcfb8e83b5f0a5eec7e907bb10f5a622d7343770d0494a3191433a3147"
+      "bytes": 35710,
+      "sha256": "36dab77aec9c169b6f9bba0400c5279b019bfd9389eeb1a0952137881b906d23"
     },
     {
       "id": "strength-planner",
@@ -83,8 +83,8 @@
       "purpose": "Schedule learning appointments and compare plans with completed activity.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 8715,
-      "sha256": "37b42bad07402341cb57555bc5ad1446870ee47a331cedae86e9b2d0a88cb6d5"
+      "bytes": 28175,
+      "sha256": "ef220610049f53f92979c686a1b858f7445214a2c28c00034e9651f1655252c8"
     },
     {
       "id": "strength-knowledge-map",
@@ -96,8 +96,8 @@
       "purpose": "Connect common beginner strength questions to checked FitRooted Knowledge.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 8966,
-      "sha256": "777e42ec38b45118dc0f8b82b1f97fe77931b3a34a2a579091512d93f82fe5be"
+      "bytes": 14122,
+      "sha256": "d36ef5a350d7083bde196891fd86cceaef97d636401bb386861af7bf9f9e129d"
     },
     {
       "id": "strength-progress-review",
@@ -109,8 +109,47 @@
       "purpose": "Review four and twelve weeks without treating load as the only form of progress.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 5479,
-      "sha256": "1815b897752a672cd1ef9a40f26dbe1ee78c72e72aaedb7af84147434b361aec"
+      "bytes": 17908,
+      "sha256": "a55cb5148a2f0630536e4d176cbf2c9c7289157f0b8c7d911a55c11d25c907a3"
+    },
+    {
+      "id": "strength-applied-guide",
+      "role": "applied_guide",
+      "title": "Applied Beginner Strength Guide",
+      "format": "PDF",
+      "pages": 13,
+      "filename": "beginner-strength-kit-applied-guide-v1.pdf",
+      "purpose": "Turn the core concepts into three concrete learning routes, worked examples and review decisions.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 22908,
+      "sha256": "7350f747280af37b227a7f101ccffef182d8605a1aa271d64ae1afd1987673ca"
+    },
+    {
+      "id": "beginner-strength-kit-complete",
+      "role": "complete_edition",
+      "title": "Complete Edition",
+      "format": "PDF",
+      "pages": 74,
+      "filename": "beginner-strength-kit-complete-edition-v1.pdf",
+      "purpose": "Open every guide and working tool from one bookmarked PDF while retaining the separate print files.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 229809,
+      "sha256": "3ac6567b4e2cc565f2fe81246ba5741bc0beeb67786989015e60752bbf297f85"
+    },
+    {
+      "id": "beginner-strength-kit-letter-print-pack",
+      "role": "print_pack",
+      "title": "US Letter Ink-Saver Print Pack",
+      "format": "PDF",
+      "pages": 39,
+      "filename": "beginner-strength-kit-us-letter-print-pack-v1.pdf",
+      "purpose": "Print the working pages on US Letter paper with a white, lower-ink background.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 151459,
+      "sha256": "8a4cb4edbb08b9bd876a030efe1537031075410f40b96b754dfafbbf40efdeb2"
     },
     {
       "id": "strength-digital-tracker",
@@ -122,8 +161,8 @@
       "purpose": "Keep searchable learning, planning, strength and question records in six linked worksheets.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 21011,
-      "sha256": "5652f7e267a98cf5545fc9bfec9b24117a4cc0a9e71c5c57ca92082a2418f514"
+      "bytes": 21012,
+      "sha256": "6ef600a4f25d52d3f5f6e817a0ac736daf5f5263342d745864a4e55f563a8b25"
     }
   ],
   "sections": [
@@ -214,6 +253,21 @@
       "fileId": "strength-progress-review",
       "image": "/images/shop/beginner-strength-kit/review.jpg",
       "title": "Progress Review"
+    },
+    {
+      "fileId": "strength-applied-guide",
+      "image": "/images/shop/beginner-strength-kit/applied_guide.jpg",
+      "title": "Applied Beginner Strength Guide"
+    },
+    {
+      "fileId": "beginner-strength-kit-complete",
+      "image": "/images/shop/beginner-strength-kit/complete_edition.jpg",
+      "title": "Complete Edition"
+    },
+    {
+      "fileId": "beginner-strength-kit-letter-print-pack",
+      "image": "/images/shop/beginner-strength-kit/print_pack.jpg",
+      "title": "US Letter Ink-Saver Print Pack"
     }
   ]
 }

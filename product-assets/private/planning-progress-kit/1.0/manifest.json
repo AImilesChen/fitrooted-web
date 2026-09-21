@@ -18,8 +18,8 @@
       "purpose": "Set up the twelve-week planning and recording system.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 6831,
-      "sha256": "cab447938fada95484639d4ebcb504589d48480d1e48c2d60b982249d89e5193"
+      "bytes": 11959,
+      "sha256": "50a94abcc0d6f842b1bbc8427eb82d75878353e30ba9c8cfbbc3198597f560bb"
     },
     {
       "id": "planning-overview",
@@ -31,8 +31,8 @@
       "purpose": "Map the twelve-week period, review dates and known constraints.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 5468,
-      "sha256": "6a156e963729cdfdfecc2ebba5e59ad88a3fb3d024a69127facf2b074d423b60"
+      "bytes": 18081,
+      "sha256": "ec3604e8c3e9bc9d40283d27bb00781fd389237e603791e2086ac2897dc3f375"
     },
     {
       "id": "planning-weekly-planner",
@@ -44,8 +44,8 @@
       "purpose": "Plan twelve weeks and compare each plan with actual records.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 15852,
-      "sha256": "a1f592ebd9d8198c4eebec0d0bb7be0c7f837060544326dfde22357f72fad483"
+      "bytes": 60867,
+      "sha256": "36871c6750a94f95611afacdb117ed549e1af137c69886aab732b91460d198f3"
     },
     {
       "id": "planning-activity-log",
@@ -57,8 +57,8 @@
       "purpose": "Record dated activity and strength details without inventing missing values.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 10042,
-      "sha256": "feae8de13797eb6f1c211a76964457b9d8020c392787e3916e3038625f6560e2"
+      "bytes": 235846,
+      "sha256": "b99f9381840de745c5583cc5271b5fdbd9e71111f7be6f72055db3be54b3c43c"
     },
     {
       "id": "planning-cardio-log",
@@ -70,8 +70,8 @@
       "purpose": "Record walking and aerobic activity using explicit dates, duration and user-chosen labels.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 8886,
-      "sha256": "b25ccaf8f1d367522f94c0777f55db7b28c9f284581dbbba5db7d4a77891c5a1"
+      "bytes": 171292,
+      "sha256": "5523e232f1e28b56af2823bfaf6a8ccbd34d42feeb673ab16abcd608dd3c2ca9"
     },
     {
       "id": "planning-review-book",
@@ -83,8 +83,47 @@
       "purpose": "Review planned and actual activity at weekly and four-week checkpoints.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 11488,
-      "sha256": "3b12a5330c0f777c3b0b09f63a7c23eb420849e506ac1c6d86ffb13e5d7a63d6"
+      "bytes": 43708,
+      "sha256": "b3a3c0410255408d01260b81761a83a964779fd17590a41815ea79696720a446"
+    },
+    {
+      "id": "planning-review-guide",
+      "role": "guide",
+      "title": "Planning and Review Guide",
+      "format": "PDF",
+      "pages": 9,
+      "filename": "planning-progress-kit-review-guide-v1.pdf",
+      "purpose": "Explain how to set up one source of truth, read the records and make useful week 4, 8 and 12 decisions.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 16574,
+      "sha256": "24b59c21ed6cd5e99c17c4e8ada4df0b933befedff86009c3096a42a31ec5dc1"
+    },
+    {
+      "id": "planning-progress-kit-complete",
+      "role": "complete_edition",
+      "title": "Complete Edition",
+      "format": "PDF",
+      "pages": 56,
+      "filename": "planning-progress-kit-complete-edition-v1.pdf",
+      "purpose": "Open every guide and working tool from one bookmarked PDF while retaining the separate print files.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 576727,
+      "sha256": "e7ee3447156a39b92c145b04e9c54b4ef3a07c497b945e341cf4eca1ac650432"
+    },
+    {
+      "id": "planning-progress-kit-letter-print-pack",
+      "role": "print_pack",
+      "title": "US Letter Ink-Saver Print Pack",
+      "format": "PDF",
+      "pages": 43,
+      "filename": "planning-progress-kit-us-letter-print-pack-v1.pdf",
+      "purpose": "Print the working pages on US Letter paper with a white, lower-ink background.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 508099,
+      "sha256": "85e97e615ab565e2fb1b134c278773505114ffbd8972e8b7d62f30897ec353ba"
     },
     {
       "id": "planning-digital-tracker",
@@ -96,8 +135,8 @@
       "purpose": "Keep weekly plans, completed activity, strength records, reviews and questions in one editable workbook.",
       "deliveryStatus": "ready",
       "public": false,
-      "bytes": 25673,
-      "sha256": "c8ee61f89e302d6cf165e52c10485c10a33eec9f5fdc950d07be09c580f367aa"
+      "bytes": 25805,
+      "sha256": "fc736a71511178185975ddbe78d1b38309f7bcdededd0fb59451ca1d5f1862f6"
     }
   ],
   "sections": [
@@ -165,6 +204,21 @@
       "fileId": "planning-review-book",
       "image": "/images/shop/planning-progress-kit/review.jpg",
       "title": "Weekly and Monthly Review Book"
+    },
+    {
+      "fileId": "planning-review-guide",
+      "image": "/images/shop/planning-progress-kit/guide.jpg",
+      "title": "Planning and Review Guide"
+    },
+    {
+      "fileId": "planning-progress-kit-complete",
+      "image": "/images/shop/planning-progress-kit/complete_edition.jpg",
+      "title": "Complete Edition"
+    },
+    {
+      "fileId": "planning-progress-kit-letter-print-pack",
+      "image": "/images/shop/planning-progress-kit/print_pack.jpg",
+      "title": "US Letter Ink-Saver Print Pack"
     }
   ]
 }

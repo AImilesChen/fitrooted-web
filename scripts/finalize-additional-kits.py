@@ -30,7 +30,14 @@ PRODUCT_META = {
         "amountCents": 900,
         "bestFor": "Adults restarting after a break or adapting a routine around recurring real-life barriers.",
         "summary": "A barrier, backup-plan and restart system built around honest records and one practical change at a time.",
-        "tools": {"referenceCards": ["Missed action", "Busy week", "Longer break", "Repeated barrier", "Weekly review"]},
+        "spreadsheet": {
+            "id": "consistency-digital-tracker",
+            "role": "spreadsheet",
+            "title": "Digital Consistency and Restart Tracker",
+            "filename": "consistency-restart-kit-tracker-v1.xlsx",
+            "purpose": "Keep barrier events, main and backup plans, restart attempts, weekly reviews and questions in six linked worksheets.",
+        },
+        "tools": {"referenceCards": ["Missed action", "Busy week", "Longer break", "Repeated barrier", "Weekly review"], "spreadsheetTabs": ["Overview", "Barrier Log", "Main and Backup", "Restart Log", "Weekly Review", "Questions"]},
     },
     "planning-progress-kit": {
         "title": "12-Week Planning & Progress Kit",
