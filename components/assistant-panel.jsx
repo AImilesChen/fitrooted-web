@@ -31,7 +31,7 @@ export default function AssistantPanel({contextSlug='',returnToStart=false}){
  const remaining=member?.ai_remaining??member?.trial_remaining??0;
  const activeSlug=retry?.context_slug??slug;
  const activeArticle=knowledgeNodes.find(item=>item.slug===activeSlug);
- const contextSources=activeArticle?[...new Set(activeArticle.claims.map(claim=>claim.source_id))].map(id=>sources.find(source=>source.id===id)).filter(Boolean):[];
+ const contextSources=activeArticle?[...new Set((activeArticle.claims||[]).map(claim=>claim.source_id))].map(id=>sources.find(source=>source.id===id)).filter(Boolean):[];
  const relatedArticles=activeArticle?(activeArticle.related||[]).map(id=>knowledgeNodes.find(item=>item.slug===id)).filter(Boolean).slice(0,2):[];
  const loginReturn=activeSlug?(returnToStart?`/start?ask=1&article=${activeSlug}`:`/answers/${activeSlug}?ask=1&article=${activeSlug}`):'/ai';
 

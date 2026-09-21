@@ -11,6 +11,7 @@ import {routeMap,isPrivate} from '../../lib/routes.mjs';
 import {pageMetadata} from '../../lib/page-metadata.mjs';
 import {loadEditorialContent,isEditorialAdmin} from '../../lib/editorial-store.mjs';
 import {publicEditorial} from '../../lib/public-editorial.mjs';
+import {knowledgeViewer,loadKnowledgePolicies} from '../../lib/knowledge-access.mjs';
 export const dynamic='force-dynamic';
 type Props={params:Promise<{slug:string[]}>,searchParams:Promise<{q?:string|string[]}>};
 export async function generateMetadata({params}:Props){
@@ -29,7 +30,12 @@ export default async function Page({params,searchParams}:Props){
   if(path.startsWith('/admin')){if(!isEditorialAdmin(env,user.email))notFound();return path==='/admin/orders'?<OrderAdmin/>:<EditorialAdmin path={path}/>;}
   return <MemberApp path={path}/>;
  }
- const editorial=publicEditorial(await loadEditorialContent(env.DB));
+ const request=new Request('https://fitrooted.com',{headers:await headers()});
+ const knowledgeAware=path==='/knowledge'||path==='/search'||path==='/sources'||path.startsWith('/knowledge/')||path.startsWith('/answers/')||path.startsWith('/sources/');
+ const user=knowledgeAware&&authReady(env)?await sessionFor(env.DB,request):null;
+ const viewer=knowledgeAware?await knowledgeViewer(env.DB,user):{status:'guest'};
+ const policies=await loadKnowledgePolicies(env.DB);
+ const editorial=publicEditorial(await loadEditorialContent(env.DB),viewer,policies);
  if(!routeMap.has(path)&&!editorial.knowledgeNodes.some(n=>path==='/answers/'+n.slug)&&!editorial.sources.some(s=>path==='/sources/'+s.id))notFound();
  const q=(await searchParams).q;return <Site key={path} path={path} editorial={editorial} query={typeof q==='string'?q.slice(0,120):''}/>;
 }

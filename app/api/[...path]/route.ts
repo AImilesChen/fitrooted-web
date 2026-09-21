@@ -9,12 +9,14 @@ import {runtimeEnv} from '../../../lib/runtime-env.mjs';
 import {publicSearch} from '../../../lib/content-gate.mjs';
 import {loadEditorialContent} from '../../../lib/editorial-store.mjs';
 import {handleEditorial} from '../../../lib/editorial-api.mjs';
+import {handleKnowledgeEvent} from '../../../lib/knowledge-events.mjs';
 export const dynamic='force-dynamic';
 async function handler(request:Request){
  const url=new URL(request.url);
  if(url.pathname.startsWith('/api/billing/requests'))return handleBillingRequests(request,await runtimeEnv());
  if(url.pathname.startsWith('/api/order-admin'))return handleOrderAdmin(request,await runtimeEnv());
  if(url.pathname.startsWith('/api/editorial')||url.pathname==='/api/feedback')return handleEditorial(request,await runtimeEnv());
+ if(url.pathname==='/api/knowledge-events')return handleKnowledgeEvent(request,await runtimeEnv());
  if(url.pathname==='/api/internal/integration-check')return integrationCheck(request,await runtimeEnv());
  if(url.pathname.startsWith('/api/commerce/'))return handlePdfCommerce(request,await runtimeEnv());
  if(url.pathname==='/api/search'&&request.method==='GET'){

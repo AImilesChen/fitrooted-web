@@ -5,6 +5,7 @@ const loc=(pathname='/',search='',hash='')=>({hostname:'fitrooted.com',pathname,
 function browser(location=loc()) { const scripts=[];return {win:{location},doc:{cookie:'_ga=test; session=keep',createElement:()=>({dataset:{}}),head:{appendChild:s=>scripts.push(s)}},scripts}; }
 test('health, private, unknown, query and fragment URLs never qualify',()=>{
   for(const p of ['/app','/app/chat','/account/billing','/admin','/login','/answers/everyday-meals','/knowledge','/search','/preview','/unknown'])assert.equal(eligible(loc(p)),false);
+  assert.equal(eligible(loc('/answers/strength-and-cardio')),true);
   assert.equal(eligible(loc('/','?email=private@example.com')),false);
   assert.equal(eligible(loc('/','','#health')),false);
   assert.equal(eligible({...loc(),hostname:'localhost'}),false);
