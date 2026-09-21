@@ -5,7 +5,7 @@ language: en
 content_status: refined_production_files_complete
 sales_ready: false
 review_required: private_delivery_checkout_and_live_purchase_e2e
-quality_status: reflowed_rendered_link_checked_and_formula_verified
+quality_status: user_centered_rebuilt_rendered_link_checked_and_formula_verified
 audience: adults beginning or returning to ordinary fitness learning
 ---
 
@@ -27,11 +27,13 @@ Three worked examples appear across the Kit:
 
 Every example is labelled as a demonstration rather than a prescribed routine.
 
-## Core Guide reading design
+## User-centred file design
 
-The 22-page Core Guide groups its 26 knowledge topics into 13 paired decision pages. Each pair brings together questions a reader is likely to consider at the same time, then places the usable action, boundary, related FitRooted answer and named sources on the same page. Worked routes occupy two applied pages, while the source register, file map and glossary use compact reference tables.
+The 24-page Core Guide groups its 26 knowledge topics into 13 paired decision pages, adds three practical decision tools and places compact references on the final working page. Internal editorial and version-policy panels are not presented as paid learning content.
 
-Whitespace is reserved for navigation, reflection and writing. Knowledge pages do not use empty space to inflate the page count; Workbook, Planner and Tracker pages retain the room needed for handwritten records.
+The Workbook uses purpose, example, thinking prompts, writing space and a decision field on every guided page. The Planner contains four distinct tasks instead of duplicate blank pages. The Tracker adds week-four and week-eight checkpoints. Quick Cards explain when to use each card and what to do next. The Knowledge Map keeps its thirty live questions and replaces duplicate note pages with one three-question route builder.
+
+Whitespace is reserved for navigation, reflection and handwriting. Knowledge pages do not use empty space to inflate the page count.
 
 ## 1. Understand fat loss
 

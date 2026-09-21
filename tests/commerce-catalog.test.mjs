@@ -31,7 +31,7 @@ test('Fat Loss Starter Kit has six sourced sections and eight refined practical 
  assert.equal(flagshipKit.status,'content_ready');
  assert.equal(flagshipKit.sections.length,6);
  assert.equal(flagshipKit.files.length,8);
- assert.equal(flagshipKit.files.find(file=>file.role==='guide').pages,22);
+ assert.deepEqual(Object.fromEntries(flagshipKit.files.filter(file=>file.format==='PDF').map(file=>[file.role,file.pages])),{start_here:6,guide:24,workbook:13,planner:4,tracker:17,reference_cards:3,knowledge_map:6});
  assert.deepEqual(flagshipKit.files.map(file=>file.role),['start_here','guide','workbook','planner','tracker','reference_cards','spreadsheet','knowledge_map']);
  assert.ok(flagshipKit.sections.every(section=>section.purpose&&section.knowledge.length&&section.sourceIds.length));
  assert.ok(flagshipKit.files.every(file=>file.deliveryStatus==='ready'));
@@ -53,7 +53,7 @@ test('Fat Loss Starter Kit has six sourced sections and eight refined practical 
  for(const heading of ['# Fat Loss Starter Kit','## 1. Understand fat loss','## 2. Strength foundations','## 3. Cardio and everyday activity','## 4. Everyday food structure','## 5. Common questions','## 6. Build your starting structure','# Starter Workbook','# Weekly Planner','# 12-Week Progress Tracker','# Quick Reference Cards','# Digital Tracker','# Knowledge Map','# Source register'])assert.match(draft,new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
  assert.match(draft,/sales_ready: false/);
  assert.match(draft,/content_status: refined_production_files_complete/);
- assert.match(draft,/quality_status: reflowed_rendered_link_checked_and_formula_verified/);
+ assert.match(draft,/quality_status: user_centered_rebuilt_rendered_link_checked_and_formula_verified/);
 });
 
 test('free starter pack is a real eight-page public asset with a locked checksum',()=>{

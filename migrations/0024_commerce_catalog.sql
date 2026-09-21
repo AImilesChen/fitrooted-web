@@ -120,23 +120,23 @@ INSERT OR IGNORE INTO commerce_product_files(id,product_id,product_version,role,
  ('legacy-starter-pdf','fat-loss-strength-starter-guide','1.0','guide','Original Starter Guide','PDF','fitrooted-fat-loss-strength-starter-v1.pdf','16','ready',0,1),
  ('free-starter-pack-pdf','free-fat-loss-starter-pack','1.0','starter_pack','Free Fat Loss Starter Pack','PDF','free-fat-loss-starter-pack-v1.pdf','8','ready',1,1),
  ('fat-loss-start-here','fat-loss-starter-kit','1.0','start_here','Start Here','PDF','fat-loss-starter-kit-start-here-v1.pdf','6','ready',0,1),
- ('fat-loss-core-guide','fat-loss-starter-kit','1.0','guide','Core Guide','PDF','fat-loss-starter-kit-core-guide-v1.pdf','22','ready',0,2),
+ ('fat-loss-core-guide','fat-loss-starter-kit','1.0','guide','Core Guide','PDF','fat-loss-starter-kit-core-guide-v1.pdf','24','ready',0,2),
  ('fat-loss-workbook','fat-loss-starter-kit','1.0','workbook','Starter Workbook','PDF','fat-loss-starter-kit-workbook-v1.pdf','13','ready',0,3),
- ('fat-loss-weekly-planner','fat-loss-starter-kit','1.0','planner','Weekly Planner','PDF','fat-loss-starter-kit-weekly-planner-v1.pdf','5','ready',0,4),
- ('fat-loss-progress-tracker','fat-loss-starter-kit','1.0','tracker','12-Week Progress Tracker','PDF','fat-loss-starter-kit-12-week-tracker-v1.pdf','15','ready',0,5),
+ ('fat-loss-weekly-planner','fat-loss-starter-kit','1.0','planner','Weekly Planner','PDF','fat-loss-starter-kit-weekly-planner-v1.pdf','4','ready',0,4),
+ ('fat-loss-progress-tracker','fat-loss-starter-kit','1.0','tracker','12-Week Progress Tracker','PDF','fat-loss-starter-kit-12-week-tracker-v1.pdf','17','ready',0,5),
  ('fat-loss-quick-cards','fat-loss-starter-kit','1.0','reference_cards','Six Quick Reference Cards','PDF','fat-loss-starter-kit-quick-cards-v1.pdf','3','ready',0,6),
  ('fat-loss-digital-tracker','fat-loss-starter-kit','1.0','spreadsheet','Digital Tracker','XLSX','fat-loss-starter-kit-12-week-tracker-v1.xlsx',NULL,'ready',0,7),
- ('fat-loss-knowledge-map','fat-loss-starter-kit','1.0','knowledge_map','30 Questions to Understand Fat Loss','PDF','fat-loss-starter-kit-knowledge-map-v1.pdf','8','ready',0,8);
+ ('fat-loss-knowledge-map','fat-loss-starter-kit','1.0','knowledge_map','30 Questions to Understand Fat Loss','PDF','fat-loss-starter-kit-knowledge-map-v1.pdf','6','ready',0,8);
 
 UPDATE commerce_product_files SET sha256='dc971550da68580fbd9edd2e9751c95ad1b0b56f460c8f2bbc787a164bc00803',bytes=17428 WHERE id='free-starter-pack-pdf';
-UPDATE commerce_product_files SET sha256='2dcb84e7a0f3a9ec25e659279b72d2d7b46f692f48b62e0a74ef44af3255cd56',bytes=12453 WHERE id='fat-loss-start-here';
-UPDATE commerce_product_files SET sha256='0c71f6edcfb73e74dbb03b6b013be9e734db10630a5ea3ce4c73ee6100fd5d42',bytes=71182 WHERE id='fat-loss-core-guide';
-UPDATE commerce_product_files SET sha256='8179e15f2fab2fb4323589b9ecf9ee9fc278324d5e4085f974a225facaa1fe67',bytes=19977 WHERE id='fat-loss-workbook';
-UPDATE commerce_product_files SET sha256='bf09b7ae07e2e8566c882df6919e436d6b35fa5b70ec39e37b91829b2362724c',bytes=7853 WHERE id='fat-loss-weekly-planner';
-UPDATE commerce_product_files SET sha256='59d853c5a6f96bef30a9345afbb5cb7c31974ab260cf6f4e8ad0ed5912950166',bytes=20218 WHERE id='fat-loss-progress-tracker';
-UPDATE commerce_product_files SET sha256='aa183537276a50c6695c4cd48a86028c2800e8a14f48d449bd6891434451a800',bytes=7816 WHERE id='fat-loss-quick-cards';
+UPDATE commerce_product_files SET sha256='5b4335cfa9ea741f5861f948ffd5696db244eb83a792e072891affa01cd4b550',bytes=12666 WHERE id='fat-loss-start-here';
+UPDATE commerce_product_files SET sha256='19fdf2827860b0227e65435170b4dab4445a5cf0c1f53fd68124a8cbca890457',bytes=75155 WHERE id='fat-loss-core-guide';
+UPDATE commerce_product_files SET sha256='9333c5705e8cd7d935c4bb51d5f9f71da0150b9b575ba609b60c6ec44e373c99',bytes=23779 WHERE id='fat-loss-workbook';
+UPDATE commerce_product_files SET sha256='fbabea4cb9d37b069b4cceeef61f5b3cac9d15c54e6237b0495ecf3a26c20e1f',bytes=8002 WHERE id='fat-loss-weekly-planner';
+UPDATE commerce_product_files SET sha256='5ad8adf1c490192d8dd5859a7db9d76dd271ba383369cdcefaa6f0d00c1058ad',bytes=23228 WHERE id='fat-loss-progress-tracker';
+UPDATE commerce_product_files SET sha256='593cf5858a3f34add8f61bdcf299bd9b4af766434ea74184a35c6cffe67421b6',bytes=8296 WHERE id='fat-loss-quick-cards';
 UPDATE commerce_product_files SET sha256='71238eb8f0055eaada6b86de68d28dc7cdf7efdefea986376d8263943cafb5da',bytes=19106 WHERE id='fat-loss-digital-tracker';
-UPDATE commerce_product_files SET sha256='c68523048ef11159a739da5ed43265438d3f907abf6655611e2f5814876f83ad',bytes=21940 WHERE id='fat-loss-knowledge-map';
+UPDATE commerce_product_files SET sha256='d77d5897c6ebc51d1dd73efd341031a7ca902756240121af02d0c60699dee5c0',bytes=19968 WHERE id='fat-loss-knowledge-map';
 
 INSERT OR IGNORE INTO commerce_kit_sections(product_id,product_version,section_id,title,purpose,sort_order) VALUES
  ('fat-loss-starter-kit','1.0','understand-fat-loss','Understand fat loss','Separate changes in body weight from claims about body fat, and organise realistic questions before choosing an action.',1),
