@@ -92,7 +92,7 @@ else if(path==='/knowledge/chinese-wellness/solar-terms'||path.startsWith('/know
 else if(path==='/knowledge/chinese-wellness/seasons'||path.startsWith('/knowledge/chinese-wellness/seasons/'))page=<SeasonsHome legacySeason={path.split('/')[4]||'all'}/>;
 else if(path.startsWith('/knowledge')||path==='/search')page=<KnowledgeLibrary path={path} query={query}/>;
 else if(path.startsWith('/answers/'))page=<><AnswerPage path={path}/><ArticleWellnessAction slug={path.split('/').pop()}/></>;
-else if(path.startsWith('/guides'))page=<GuideStore detail={path!=='/guides'}/>;
+else if(path.startsWith('/guides'))page=<GuideStore path={path}/>;
 else if(path==='/ai')page=<Ai/>;
 else if(path==='/pricing')page=<><I label="FITROOTED MEMBERSHIP" title="Ongoing help that remembers where you are.">Ask checked questions, save what matters, plan the next step and review what happened. Public Knowledge is free; Digital Kits are one-time purchases.</I><Prices/><Faq/></>;
 else if(path==='/contact'||path==='/withdraw')page=<Contact withdraw={path==='/withdraw'}/>;

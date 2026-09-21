@@ -100,7 +100,7 @@ for item in report:
         "title": meta["title"],
         "kind": meta["kind"],
         "status": "content_ready",
-        "visibility": "hidden",
+        "visibility": "preview",
         "bestFor": meta["bestFor"],
         "summary": meta["summary"],
         "version": "1.0",
@@ -120,7 +120,7 @@ for item in report:
         "contentStatus": "refined_complete",
         "qualityStatus": "rendered_link_checked_and_formula_verified",
         "deliveryStatus": "ready_for_private_delivery_integration",
-        "visibility": "hidden",
+        "visibility": "preview",
         "publicDownload": False,
         "files": files,
         "sections": item["sections"],
@@ -134,7 +134,7 @@ for item in report:
         "version: 1.0",
         "content_status: refined_production_files_complete",
         "quality_status: user_centered_rendered_link_checked_and_formula_verified",
-        "sales_status: hidden_until_multi_product_checkout",
+        "sales_status: stripe_test_checkout_ready",
         "---",
         "",
         f"# {meta['title']}",
@@ -170,12 +170,12 @@ module = "export const additionalCommerceProducts=" + json.dumps(products, inden
 sql = [
     "PRAGMA foreign_keys = ON;",
     "",
-    "-- The files are complete and verified, but visibility stays hidden until the shared checkout and private delivery flow is ready.",
+    "-- The files are complete, privately deliverable and visible in the Stripe Test shop.",
 ]
 for product in products:
     sql += [
-        f"UPDATE commerce_products SET status='content_ready', visibility='hidden', updated_at='2026-09-21T00:00:00.000Z' WHERE id={sql_value(product['id'])};",
-        f"UPDATE commerce_product_versions SET release_status='content_ready', release_notes='Complete verified private files; checkout and entitlement activation remain a separate release step.' WHERE product_id={sql_value(product['id'])} AND version='1.0';",
+        f"UPDATE commerce_products SET status='content_ready', visibility='preview', updated_at='2026-09-21T00:00:00.000Z' WHERE id={sql_value(product['id'])};",
+        f"UPDATE commerce_product_versions SET release_status='content_ready', release_notes='Complete verified private files with Stripe Test checkout, entitlement and private delivery.' WHERE product_id={sql_value(product['id'])} AND version='1.0';",
     ]
     for index, file in enumerate(product["files"], 1):
         values = [file["id"], product["id"], "1.0", file["role"], file["title"], file["format"], file["filename"], file["pages"], "ready", 0, index, file["sha256"], file["bytes"]]

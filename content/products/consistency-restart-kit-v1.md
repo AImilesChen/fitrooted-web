@@ -3,7 +3,7 @@ product_id: consistency-restart-kit
 version: 1.0
 content_status: refined_production_files_complete
 quality_status: user_centered_rendered_link_checked_and_formula_verified
-sales_status: hidden_until_multi_product_checkout
+sales_status: stripe_test_checkout_ready
 ---
 
 # Consistency & Restart Kit
