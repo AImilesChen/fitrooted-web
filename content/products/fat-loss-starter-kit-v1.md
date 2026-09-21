@@ -2,9 +2,10 @@
 product_id: fat-loss-starter-kit
 version: "1.0"
 language: en
-content_status: production_files_complete
+content_status: refined_production_files_complete
 sales_ready: false
 review_required: private_delivery_checkout_and_live_purchase_e2e
+quality_status: rendered_link_checked_and_formula_verified
 audience: adults beginning or returning to ordinary fitness learning
 ---
 
@@ -13,6 +14,18 @@ audience: adults beginning or returning to ordinary fitness learning
 A practical starting system for understanding fat loss, organising activity and building a routine you can actually review.
 
 This Kit provides general education and organisation tools. It does not diagnose a condition, prescribe calories or exercise, promise a rate of weight change, or replace individual medical, dietetic or exercise-professional advice.
+
+# Start Here
+
+The six-page entry guide explains the complete file set, a first 20-minute route, a twelve-week use cycle, a route matrix, personal-use terms and access rules. It directs readers to the smallest useful next file rather than asking them to complete the whole package.
+
+Three worked examples appear across the Kit:
+
+1. Two available days.
+2. Starting at home without equipment.
+3. Returning after a break.
+
+Every example is labelled as a demonstration rather than a prescribed routine.
 
 ## 1. Understand fat loss
 
@@ -167,15 +180,15 @@ Complete these prompts in the order shown:
 8. My smaller backup option.
 9. One thing I will review.
 
-Each prompt includes a blank response area and a "not sure yet" choice. The workbook never converts a blank response into an assumption.
+Each prompt includes a blank response area and a "not sure yet" choice. A filled two-day example shows the intended level of detail. The workbook never converts a blank response into an assumption.
 
 # Weekly Planner
 
-The planner records available time, one strength learning opportunity, one walking or cardio opportunity, one everyday food decision, a backup option, a question to explore and an end-of-week review. Planned items and completed records remain visually separate.
+The planner includes one explicitly labelled filled example plus four blank weekly pages. It records available time, one strength learning opportunity, one walking or cardio opportunity, one everyday food decision, a backup option, a question to explore and an end-of-week review. Planned items and completed records remain visually separate.
 
 # 12-Week Progress Tracker
 
-Each week records what was planned, what actually happened, what became easier, what got in the way, what was learned and one possible change. Weight is optional and is never the only progress field. Blank weeks remain unknown rather than being counted as inactivity.
+The tracker includes one explicitly labelled filled example, twelve weekly records and a final review. Each week records what was planned, what actually happened, what became easier, what got in the way, what was learned and one possible change. Weight is optional and is never the only progress field. Blank weeks remain unknown rather than being counted as inactivity.
 
 # Quick Reference Cards
 
@@ -186,13 +199,15 @@ Each week records what was planned, what actually happened, what became easier, 
 5. Restart After a Break - keep, reduce, schedule and review.
 6. Food Label Basics - define the comparison before reading the label.
 
+The six cards are arranged two per landscape A4 page with a centre cut/fold line, a checked-answer link and a writing area.
+
 # Digital Tracker
 
 Tabs: Dashboard, Weekly Plan, Activity Log, Strength Log, Weekly Review and Questions. The Dashboard summarises confirmed records only. The Questions tab includes "Question I want FitRooted to answer" and never sends content to AI without a separate user action.
 
 # Knowledge Map
 
-The Knowledge Map contains 30 questions grouped under Fat Loss, Training, Nutrition and Habits. Each question has a one-sentence scope note and a FitRooted Knowledge URL. Questions without a published answer remain clearly marked as unavailable instead of linking to a generic page.
+The Knowledge Map contains 30 questions grouped under Fat Loss, Training, Nutrition and Habits. Each question has a one-sentence scope note and a clickable FitRooted URL. Questions without a published answer remain clearly marked as unavailable instead of linking to a generic page.
 
 # Source register
 

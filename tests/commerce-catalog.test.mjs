@@ -27,11 +27,11 @@ test('public catalog API exposes the free pack and preview Kit without requiring
  assert.equal(body.products.some(product=>product.status==='planned'),false);
 });
 
-test('Fat Loss Starter Kit has six sourced sections and seven distinct practical files',()=>{
+test('Fat Loss Starter Kit has six sourced sections and eight refined practical files',()=>{
  assert.equal(flagshipKit.status,'content_ready');
  assert.equal(flagshipKit.sections.length,6);
- assert.equal(flagshipKit.files.length,7);
- assert.deepEqual(flagshipKit.files.map(file=>file.role),['guide','workbook','planner','tracker','reference_cards','spreadsheet','knowledge_map']);
+ assert.equal(flagshipKit.files.length,8);
+ assert.deepEqual(flagshipKit.files.map(file=>file.role),['start_here','guide','workbook','planner','tracker','reference_cards','spreadsheet','knowledge_map']);
  assert.ok(flagshipKit.sections.every(section=>section.purpose&&section.knowledge.length&&section.sourceIds.length));
  assert.ok(flagshipKit.files.every(file=>file.deliveryStatus==='ready'));
  const privateRoot=new URL('../product-assets/private/fat-loss-starter-kit/1.0/',import.meta.url);
@@ -51,7 +51,8 @@ test('Fat Loss Starter Kit has six sourced sections and seven distinct practical
  const draft=readFileSync(new URL('../content/products/fat-loss-starter-kit-v1.md',import.meta.url),'utf8');
  for(const heading of ['# Fat Loss Starter Kit','## 1. Understand fat loss','## 2. Strength foundations','## 3. Cardio and everyday activity','## 4. Everyday food structure','## 5. Common questions','## 6. Build your starting structure','# Starter Workbook','# Weekly Planner','# 12-Week Progress Tracker','# Quick Reference Cards','# Digital Tracker','# Knowledge Map','# Source register'])assert.match(draft,new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
  assert.match(draft,/sales_ready: false/);
- assert.match(draft,/content_status: production_files_complete/);
+ assert.match(draft,/content_status: refined_production_files_complete/);
+ assert.match(draft,/quality_status: rendered_link_checked_and_formula_verified/);
 });
 
 test('free starter pack is a real eight-page public asset with a locked checksum',()=>{
@@ -73,6 +74,9 @@ test('catalog migration backfills the original paid guide without granting the n
  assert.deepEqual(rights,[{product_id:'fat-loss-strength-starter-guide',product_version:'1.0',status:'active'}]);
  assert.equal(db.prepare("SELECT COUNT(*) n FROM commerce_entitlements WHERE product_id='fat-loss-starter-kit'").get().n,0);
  assert.equal(db.prepare('SELECT product_id FROM commerce_order_items WHERE order_id=?').get('order-old').product_id,'fat-loss-strength-starter-guide');
+ const paidFiles=db.prepare("SELECT filename,delivery_status,public_download FROM commerce_product_files WHERE product_id='fat-loss-starter-kit' ORDER BY sort_order").all().map(row=>({...row}));
+ assert.equal(paidFiles.length,8);
+ assert.ok(paidFiles.every(file=>file.filename&&file.delivery_status==='ready'&&file.public_download===0));
  db.close();
 });
 
