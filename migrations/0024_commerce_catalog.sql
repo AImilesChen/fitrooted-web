@@ -120,7 +120,7 @@ INSERT OR IGNORE INTO commerce_product_files(id,product_id,product_version,role,
  ('legacy-starter-pdf','fat-loss-strength-starter-guide','1.0','guide','Original Starter Guide','PDF','fitrooted-fat-loss-strength-starter-v1.pdf','16','ready',0,1),
  ('free-starter-pack-pdf','free-fat-loss-starter-pack','1.0','starter_pack','Free Fat Loss Starter Pack','PDF','free-fat-loss-starter-pack-v1.pdf','8','ready',1,1),
  ('fat-loss-start-here','fat-loss-starter-kit','1.0','start_here','Start Here','PDF','fat-loss-starter-kit-start-here-v1.pdf','6','ready',0,1),
- ('fat-loss-core-guide','fat-loss-starter-kit','1.0','guide','Core Guide','PDF','fat-loss-starter-kit-core-guide-v1.pdf','38','ready',0,2),
+ ('fat-loss-core-guide','fat-loss-starter-kit','1.0','guide','Core Guide','PDF','fat-loss-starter-kit-core-guide-v1.pdf','22','ready',0,2),
  ('fat-loss-workbook','fat-loss-starter-kit','1.0','workbook','Starter Workbook','PDF','fat-loss-starter-kit-workbook-v1.pdf','13','ready',0,3),
  ('fat-loss-weekly-planner','fat-loss-starter-kit','1.0','planner','Weekly Planner','PDF','fat-loss-starter-kit-weekly-planner-v1.pdf','5','ready',0,4),
  ('fat-loss-progress-tracker','fat-loss-starter-kit','1.0','tracker','12-Week Progress Tracker','PDF','fat-loss-starter-kit-12-week-tracker-v1.pdf','15','ready',0,5),
@@ -130,7 +130,7 @@ INSERT OR IGNORE INTO commerce_product_files(id,product_id,product_version,role,
 
 UPDATE commerce_product_files SET sha256='dc971550da68580fbd9edd2e9751c95ad1b0b56f460c8f2bbc787a164bc00803',bytes=17428 WHERE id='free-starter-pack-pdf';
 UPDATE commerce_product_files SET sha256='2dcb84e7a0f3a9ec25e659279b72d2d7b46f692f48b62e0a74ef44af3255cd56',bytes=12453 WHERE id='fat-loss-start-here';
-UPDATE commerce_product_files SET sha256='bad6f7a6d4c4b7c0f7305c7f6e887aa5094a3401b586a320f9e4ba2e81a7f7f9',bytes=96015 WHERE id='fat-loss-core-guide';
+UPDATE commerce_product_files SET sha256='0c71f6edcfb73e74dbb03b6b013be9e734db10630a5ea3ce4c73ee6100fd5d42',bytes=71182 WHERE id='fat-loss-core-guide';
 UPDATE commerce_product_files SET sha256='8179e15f2fab2fb4323589b9ecf9ee9fc278324d5e4085f974a225facaa1fe67',bytes=19977 WHERE id='fat-loss-workbook';
 UPDATE commerce_product_files SET sha256='bf09b7ae07e2e8566c882df6919e436d6b35fa5b70ec39e37b91829b2362724c',bytes=7853 WHERE id='fat-loss-weekly-planner';
 UPDATE commerce_product_files SET sha256='59d853c5a6f96bef30a9345afbb5cb7c31974ab260cf6f4e8ad0ed5912950166',bytes=20218 WHERE id='fat-loss-progress-tracker';
