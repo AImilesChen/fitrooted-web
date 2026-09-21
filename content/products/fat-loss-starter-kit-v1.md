@@ -2,9 +2,9 @@
 product_id: fat-loss-starter-kit
 version: "1.0"
 language: en
-content_status: draft_complete
+content_status: production_files_complete
 sales_ready: false
-review_required: editorial_layout_and_final_claim_review
+review_required: private_delivery_checkout_and_live_purchase_e2e
 audience: adults beginning or returning to ordinary fitness learning
 ---
 

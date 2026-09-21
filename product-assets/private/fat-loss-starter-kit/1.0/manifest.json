@@ -1,0 +1,58 @@
+{
+  "productId": "fat-loss-starter-kit",
+  "version": "1.0",
+  "contentStatus": "complete",
+  "deliveryStatus": "ready_for_private_delivery_integration",
+  "publicDownload": false,
+  "files": [
+    {
+      "filename": "fat-loss-starter-kit-core-guide-v1.pdf",
+      "format": "pdf",
+      "pages": 31,
+      "bytes": 41249,
+      "sha256": "273fb007627dd53f978ab0acb59ccddb2ca837038a9e4748cd766245af224a5e"
+    },
+    {
+      "filename": "fat-loss-starter-kit-workbook-v1.pdf",
+      "format": "pdf",
+      "pages": 12,
+      "bytes": 14408,
+      "sha256": "7c6d207429f6f37a556317a98fd6e75b099f12a268ba7f10d0dcef3823cc7621"
+    },
+    {
+      "filename": "fat-loss-starter-kit-weekly-planner-v1.pdf",
+      "format": "pdf",
+      "pages": 4,
+      "bytes": 5407,
+      "sha256": "c3ef5ebd672d36fc737a71390302e931891c9799bf7328c3157f2d7fe30d8582"
+    },
+    {
+      "filename": "fat-loss-starter-kit-12-week-tracker-v1.pdf",
+      "format": "pdf",
+      "pages": 14,
+      "bytes": 15109,
+      "sha256": "6fb1e7d641dccc2c2000876d60da713b809be48ef900e6b1407cf2bba028a07c"
+    },
+    {
+      "filename": "fat-loss-starter-kit-quick-cards-v1.pdf",
+      "format": "pdf",
+      "pages": 6,
+      "bytes": 9587,
+      "sha256": "8b037f0bf079f9672a8904531eccca48cbee13dab9ae347e0b775231175afc6f"
+    },
+    {
+      "filename": "fat-loss-starter-kit-knowledge-map-v1.pdf",
+      "format": "pdf",
+      "pages": 8,
+      "bytes": 12453,
+      "sha256": "5fadc12d281967e7742a9c3862ffdd75b29e8588938c286aca394cdc56900d17"
+    },
+    {
+      "filename": "fat-loss-starter-kit-12-week-tracker-v1.xlsx",
+      "format": "xlsx",
+      "sheets": 6,
+      "bytes": 18381,
+      "sha256": "7c3d2bb23c57f5fba6a8d29ea15752d4277a0e3759f9ba2b75a2832f231369b0"
+    }
+  ]
+}

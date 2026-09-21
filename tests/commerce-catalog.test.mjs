@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
-import {readFileSync,readdirSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {commerceCatalog,flagshipKit,freeStarterPack,publicProducts} from '../lib/commerce-catalog.mjs';
 import {handlePdfCommerce,syncCommerceEntitlement} from '../lib/pdf-commerce.mjs';
 
@@ -33,13 +33,25 @@ test('Fat Loss Starter Kit has six sourced sections and seven distinct practical
  assert.equal(flagshipKit.files.length,7);
  assert.deepEqual(flagshipKit.files.map(file=>file.role),['guide','workbook','planner','tracker','reference_cards','spreadsheet','knowledge_map']);
  assert.ok(flagshipKit.sections.every(section=>section.purpose&&section.knowledge.length&&section.sourceIds.length));
- assert.ok(flagshipKit.files.every(file=>file.deliveryStatus!=='ready'),'paid files must remain unavailable until produced and reviewed');
+ assert.ok(flagshipKit.files.every(file=>file.deliveryStatus==='ready'));
+ const privateRoot=new URL('../product-assets/private/fat-loss-starter-kit/1.0/',import.meta.url);
+ for(const file of flagshipKit.files){
+  const path=new URL(file.filename,privateRoot),bytes=readFileSync(path);
+  assert.equal(bytes.length,file.bytes,`${file.filename} byte count`);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,`${file.filename} checksum`);
+  assert.equal(existsSync(new URL('../public/downloads/'+file.filename,import.meta.url)),false,`${file.filename} must not be public`);
+ }
+ const manifest=JSON.parse(readFileSync(new URL('manifest.json',privateRoot),'utf8'));
+ assert.equal(manifest.deliveryStatus,'ready_for_private_delivery_integration');
+ assert.equal(manifest.publicDownload,false);
+ assert.deepEqual(manifest.files.map(file=>file.filename).sort(),flagshipKit.files.map(file=>file.filename).sort());
  assert.equal(flagshipKit.tools.quickCards.length,6);
  assert.equal(flagshipKit.tools.spreadsheetTabs.length,6);
  assert.equal(flagshipKit.tools.knowledgeMap.flatMap(group=>group.questions).length,30);
  const draft=readFileSync(new URL('../content/products/fat-loss-starter-kit-v1.md',import.meta.url),'utf8');
  for(const heading of ['# Fat Loss Starter Kit','## 1. Understand fat loss','## 2. Strength foundations','## 3. Cardio and everyday activity','## 4. Everyday food structure','## 5. Common questions','## 6. Build your starting structure','# Starter Workbook','# Weekly Planner','# 12-Week Progress Tracker','# Quick Reference Cards','# Digital Tracker','# Knowledge Map','# Source register'])assert.match(draft,new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
  assert.match(draft,/sales_ready: false/);
+ assert.match(draft,/content_status: production_files_complete/);
 });
 
 test('free starter pack is a real eight-page public asset with a locked checksum',()=>{
