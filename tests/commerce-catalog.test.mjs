@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,readdirSync} from 'node:fs';
+import {commerceCatalog,flagshipKit,freeStarterPack,publicProducts} from '../lib/commerce-catalog.mjs';
+import {handlePdfCommerce,syncCommerceEntitlement} from '../lib/pdf-commerce.mjs';
+
+const migrations=new URL('../migrations/',import.meta.url);
+const files=()=>readdirSync(migrations).filter(name=>name.endsWith('.sql')).sort();
+const apply=(db,names)=>{for(const name of names)db.exec(readFileSync(new URL(name,migrations),'utf8'));};
+
+test('catalog publishes only deliverable or previewable products and never exposes planned shells',()=>{
+ assert.equal(commerceCatalog.length,7);
+ assert.deepEqual(publicProducts().map(product=>product.id),['free-fat-loss-starter-pack','fat-loss-starter-kit']);
+ assert.ok(publicProducts().every(product=>product.status!=='planned'));
+ const bundle=commerceCatalog.find(product=>product.kind==='bundle');
+ assert.equal(bundle.visibility,'hidden');
+ assert.equal(bundle.includes.length,4);
+});
+
+test('public catalog API exposes the free pack and preview Kit without requiring an account',async()=>{
+ const response=await handlePdfCommerce(new Request('https://fitrooted.com/api/commerce/catalog'),{}),body=await response.json();
+ assert.equal(response.status,200);
+ assert.deepEqual(body.products.map(product=>product.id),['free-fat-loss-starter-pack','fat-loss-starter-kit']);
+ assert.equal(body.free_pack.sampleUrl,'/downloads/free-fat-loss-starter-pack-v1.pdf');
+ assert.equal(body.products.some(product=>product.status==='planned'),false);
+});
+
+test('Fat Loss Starter Kit has six sourced sections and seven distinct practical files',()=>{
+ assert.equal(flagshipKit.status,'content_ready');
+ assert.equal(flagshipKit.sections.length,6);
+ assert.equal(flagshipKit.files.length,7);
+ assert.deepEqual(flagshipKit.files.map(file=>file.role),['guide','workbook','planner','tracker','reference_cards','spreadsheet','knowledge_map']);
+ assert.ok(flagshipKit.sections.every(section=>section.purpose&&section.knowledge.length&&section.sourceIds.length));
+ assert.ok(flagshipKit.files.every(file=>file.deliveryStatus!=='ready'),'paid files must remain unavailable until produced and reviewed');
+ assert.equal(flagshipKit.tools.quickCards.length,6);
+ assert.equal(flagshipKit.tools.spreadsheetTabs.length,6);
+ assert.equal(flagshipKit.tools.knowledgeMap.flatMap(group=>group.questions).length,30);
+});
+
+test('free starter pack is a real eight-page public asset with a locked checksum',()=>{
+ const path=new URL('../public'+freeStarterPack.sampleUrl,import.meta.url),bytes=readFileSync(path),file=freeStarterPack.files[0];
+ assert.equal(bytes.subarray(0,4).toString(),'%PDF');
+ assert.equal(bytes.length,file.bytes);
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256);
+ assert.match(bytes.toString('latin1'),/\/Count 8\b/);
+ assert.equal(file.deliveryStatus,'ready');
+});
+
+test('catalog migration backfills the original paid guide without granting the new Kit',()=>{
+ const db=new DatabaseSync(':memory:'),names=files(),catalogMigration=names.indexOf('0024_commerce_catalog.sql');
+ apply(db,names.slice(0,catalogMigration));
+ db.prepare('INSERT INTO users(id,google_sub,email,created_at) VALUES(?,?,?,?)').run('alice','alice','alice@example.org','2026-01-01');
+ db.prepare('INSERT INTO pdf_orders(id,user_id,sku,product_version,status,customer_id,amount_cents,currency,expires_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run('order-old','alice','starter-v1','1.0','paid','cus_old',900,'usd',1,'2026-09-07','2026-09-07');
+ apply(db,names.slice(catalogMigration));
+ const rights=db.prepare('SELECT product_id,product_version,status FROM commerce_entitlements WHERE user_id=?').all('alice').map(row=>({...row}));
+ assert.deepEqual(rights,[{product_id:'fat-loss-strength-starter-guide',product_version:'1.0',status:'active'}]);
+ assert.equal(db.prepare("SELECT COUNT(*) n FROM commerce_entitlements WHERE product_id='fat-loss-starter-kit'").get().n,0);
+ assert.equal(db.prepare('SELECT product_id FROM commerce_order_items WHERE order_id=?').get('order-old').product_id,'fat-loss-strength-starter-guide');
+ db.close();
+});
+
+test('paid and refunded legacy orders activate and revoke the matching version entitlement',async()=>{
+ const db=new DatabaseSync(':memory:');apply(db,files());
+ db.prepare('INSERT INTO users(id,google_sub,email,created_at) VALUES(?,?,?,?)').run('alice','alice','alice@example.org','2026-01-01');
+ db.prepare('INSERT INTO pdf_orders(id,user_id,sku,product_version,status,customer_id,amount_cents,currency,expires_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run('order-new','alice','starter-v1','1.0','paid','cus_new',900,'usd',1,'2026-09-21','2026-09-21');
+ const adapter={
+  prepare(sql){
+   return {bind(...values){
+    return {run:async()=>({meta:{changes:Number(db.prepare(sql).run(...values).changes)}})};
+   }};
+  }
+ };
+ let row=db.prepare('SELECT * FROM pdf_orders WHERE id=?').get('order-new');await syncCommerceEntitlement(adapter,row);
+ assert.equal(db.prepare('SELECT status FROM commerce_entitlements WHERE source_order_id=?').get('order-new').status,'active');
+ db.prepare("UPDATE pdf_orders SET status='refunded',updated_at='2026-09-22' WHERE id='order-new'").run();
+ row=db.prepare('SELECT * FROM pdf_orders WHERE id=?').get('order-new');await syncCommerceEntitlement(adapter,row);
+ assert.deepEqual({...db.prepare('SELECT status,revoked_at FROM commerce_entitlements WHERE source_order_id=?').get('order-new')},{status:'revoked',revoked_at:'2026-09-22'});
+ db.close();
+});
