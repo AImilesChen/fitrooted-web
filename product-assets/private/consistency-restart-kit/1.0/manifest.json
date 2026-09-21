@@ -1,0 +1,222 @@
+{
+  "productId": "consistency-restart-kit",
+  "title": "Consistency & Restart Kit",
+  "version": "1.0",
+  "contentStatus": "refined_complete",
+  "qualityStatus": "rendered_link_checked_and_formula_verified",
+  "deliveryStatus": "ready_for_private_delivery_integration",
+  "visibility": "hidden",
+  "publicDownload": false,
+  "files": [
+    {
+      "id": "consistency-start-here",
+      "role": "start_here",
+      "title": "Start Here",
+      "format": "PDF",
+      "pages": 4,
+      "filename": "consistency-restart-kit-start-here-v1.pdf",
+      "purpose": "Choose the shortest useful route through the Consistency & Restart Kit.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 6865,
+      "sha256": "2f33e913bcc7c9bd39da9f22bdef645f66de5926f2a1489cc066a18331404d3b"
+    },
+    {
+      "id": "consistency-core-guide",
+      "role": "guide",
+      "title": "Core Guide",
+      "format": "PDF",
+      "pages": 16,
+      "filename": "consistency-restart-kit-core-guide-v1.pdf",
+      "purpose": "Explain barriers, cues, backup plans and restarts without turning consistency into a character judgement.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 26322,
+      "sha256": "7314c8f9995d775d1df18d25d1b51ca8825f57d74b7071f71dcd9bc9f883c1dc"
+    },
+    {
+      "id": "consistency-barrier-workbook",
+      "role": "workbook",
+      "title": "Barrier and Cue Workbook",
+      "format": "PDF",
+      "pages": 6,
+      "filename": "consistency-restart-kit-barrier-cue-workbook-v1.pdf",
+      "purpose": "Turn interruptions into specific barrier and cue decisions.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 7769,
+      "sha256": "c5d2ad113edfd3f6a509d61cbf65baa969c93d7d3b40c66444e1a0debc4e8fda"
+    },
+    {
+      "id": "consistency-plan-pack",
+      "role": "planner",
+      "title": "Main Plan, Backup and Busy Week Pack",
+      "format": "PDF",
+      "pages": 6,
+      "filename": "consistency-restart-kit-plan-pack-v1.pdf",
+      "purpose": "Define a normal plan, a smaller backup and a deliberate busy-week structure.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 7681,
+      "sha256": "d1185bfbb06677277db7cd5e388c409891b850756c8cf3fe14976a1676ab3a0c"
+    },
+    {
+      "id": "consistency-restart-workbook",
+      "role": "restart_workbook",
+      "title": "Restart Workbook",
+      "format": "PDF",
+      "pages": 8,
+      "filename": "consistency-restart-kit-restart-workbook-v1.pdf",
+      "purpose": "Review what changed during a break and choose a current, reviewable restart.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 9453,
+      "sha256": "445585e6695f5bdb7f74148bb4f2930692c76fa18e34af77167054c93ea901a4"
+    },
+    {
+      "id": "consistency-reflection-tracker",
+      "role": "tracker",
+      "title": "Weekly Reflection and Consistency Tracker",
+      "format": "PDF",
+      "pages": 15,
+      "filename": "consistency-restart-kit-reflection-tracker-v1.pdf",
+      "purpose": "Track planned and actual actions, barriers and one weekly adjustment.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 16914,
+      "sha256": "b8f66c5ec7f9e23a4f5c6897aafb4953d2edb3b08a7f173930664f9d9176796a"
+    },
+    {
+      "id": "consistency-knowledge-map",
+      "role": "knowledge_map",
+      "title": "Consistency Knowledge Map",
+      "format": "PDF",
+      "pages": 5,
+      "filename": "consistency-restart-kit-knowledge-map-v1.pdf",
+      "purpose": "Connect common consistency and restart questions to checked FitRooted Knowledge.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 8879,
+      "sha256": "ea797722048b2971fa561a5c7f337a3ad487361ad88e355df8969cfd4b436053"
+    },
+    {
+      "id": "consistency-review-cards",
+      "role": "reference_cards",
+      "title": "Restart and Review Cards",
+      "format": "PDF",
+      "pages": 3,
+      "filename": "consistency-restart-kit-review-cards-v1.pdf",
+      "purpose": "Provide compact prompts for missed actions, busy weeks, longer breaks and weekly review.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 5162,
+      "sha256": "11462b98cb208ecf8dbbcc12991a4033a349a4a058eb8ae746d3259fd1e0e86b"
+    },
+    {
+      "id": "consistency-decision-log",
+      "role": "decision_log",
+      "title": "Four-Week Decision Log",
+      "format": "PDF",
+      "pages": 6,
+      "filename": "consistency-restart-kit-decision-log-v1.pdf",
+      "purpose": "Track one planning change across four weeks without changing several variables at once.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 7456,
+      "sha256": "fc6125aa31013ea3c6875ebd31e6ed668da24c6140da6a54822a587ab44d9df5"
+    }
+  ],
+  "sections": [
+    {
+      "id": "barriers",
+      "title": "Name the barrier",
+      "purpose": "Separate time, access, confidence and recovery barriers before choosing a response.",
+      "knowledge": [
+        "exercise-consistency"
+      ],
+      "sourceIds": [
+        "hhs-guidelines"
+      ]
+    },
+    {
+      "id": "main-and-backup",
+      "title": "Main and backup",
+      "purpose": "Define a smaller useful option without calling it punishment or failure.",
+      "knowledge": [
+        "two-days-a-week"
+      ],
+      "sourceIds": [
+        "hhs-guidelines"
+      ]
+    },
+    {
+      "id": "restart",
+      "title": "Restart after a break",
+      "purpose": "Review what changed and choose a current starting point.",
+      "knowledge": [
+        "restart-after-break"
+      ],
+      "sourceIds": [
+        "hhs-guidelines"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Review and adjust",
+      "purpose": "Use real records to keep, simplify or reschedule one part of the plan.",
+      "knowledge": [
+        "exercise-consistency"
+      ],
+      "sourceIds": [
+        "cdc-activity"
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "fileId": "consistency-start-here",
+      "image": "/images/shop/consistency-restart-kit/start_here.jpg",
+      "title": "Start Here"
+    },
+    {
+      "fileId": "consistency-core-guide",
+      "image": "/images/shop/consistency-restart-kit/guide.jpg",
+      "title": "Core Guide"
+    },
+    {
+      "fileId": "consistency-barrier-workbook",
+      "image": "/images/shop/consistency-restart-kit/workbook.jpg",
+      "title": "Barrier and Cue Workbook"
+    },
+    {
+      "fileId": "consistency-plan-pack",
+      "image": "/images/shop/consistency-restart-kit/planner.jpg",
+      "title": "Main Plan, Backup and Busy Week Pack"
+    },
+    {
+      "fileId": "consistency-restart-workbook",
+      "image": "/images/shop/consistency-restart-kit/restart_workbook.jpg",
+      "title": "Restart Workbook"
+    },
+    {
+      "fileId": "consistency-reflection-tracker",
+      "image": "/images/shop/consistency-restart-kit/tracker.jpg",
+      "title": "Weekly Reflection and Consistency Tracker"
+    },
+    {
+      "fileId": "consistency-knowledge-map",
+      "image": "/images/shop/consistency-restart-kit/knowledge_map.jpg",
+      "title": "Consistency Knowledge Map"
+    },
+    {
+      "fileId": "consistency-review-cards",
+      "image": "/images/shop/consistency-restart-kit/reference_cards.jpg",
+      "title": "Restart and Review Cards"
+    },
+    {
+      "fileId": "consistency-decision-log",
+      "image": "/images/shop/consistency-restart-kit/decision_log.jpg",
+      "title": "Four-Week Decision Log"
+    }
+  ]
+}

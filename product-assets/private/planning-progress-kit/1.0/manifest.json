@@ -1,0 +1,170 @@
+{
+  "productId": "planning-progress-kit",
+  "title": "12-Week Planning & Progress Kit",
+  "version": "1.0",
+  "contentStatus": "refined_complete",
+  "qualityStatus": "rendered_link_checked_and_formula_verified",
+  "deliveryStatus": "ready_for_private_delivery_integration",
+  "visibility": "hidden",
+  "publicDownload": false,
+  "files": [
+    {
+      "id": "planning-start-here",
+      "role": "start_here",
+      "title": "Start Here",
+      "format": "PDF",
+      "pages": 4,
+      "filename": "planning-progress-kit-start-here-v1.pdf",
+      "purpose": "Set up the twelve-week planning and recording system.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 6831,
+      "sha256": "cab447938fada95484639d4ebcb504589d48480d1e48c2d60b982249d89e5193"
+    },
+    {
+      "id": "planning-overview",
+      "role": "overview",
+      "title": "12-Week Overview",
+      "format": "PDF",
+      "pages": 4,
+      "filename": "planning-progress-kit-overview-v1.pdf",
+      "purpose": "Map the twelve-week period, review dates and known constraints.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 5468,
+      "sha256": "6a156e963729cdfdfecc2ebba5e59ad88a3fb3d024a69127facf2b074d423b60"
+    },
+    {
+      "id": "planning-weekly-planner",
+      "role": "planner",
+      "title": "Weekly Planner",
+      "format": "PDF",
+      "pages": 14,
+      "filename": "planning-progress-kit-weekly-planner-v1.pdf",
+      "purpose": "Plan twelve weeks and compare each plan with actual records.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 15852,
+      "sha256": "a1f592ebd9d8198c4eebec0d0bb7be0c7f837060544326dfde22357f72fad483"
+    },
+    {
+      "id": "planning-activity-log",
+      "role": "activity_log",
+      "title": "Activity and Strength Log",
+      "format": "PDF",
+      "pages": 8,
+      "filename": "planning-progress-kit-activity-strength-log-v1.pdf",
+      "purpose": "Record dated activity and strength details without inventing missing values.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 10042,
+      "sha256": "feae8de13797eb6f1c211a76964457b9d8020c392787e3916e3038625f6560e2"
+    },
+    {
+      "id": "planning-cardio-log",
+      "role": "cardio_log",
+      "title": "Walking and Cardio Log",
+      "format": "PDF",
+      "pages": 7,
+      "filename": "planning-progress-kit-cardio-log-v1.pdf",
+      "purpose": "Record walking and aerobic activity using explicit dates, duration and user-chosen labels.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 8886,
+      "sha256": "b25ccaf8f1d367522f94c0777f55db7b28c9f284581dbbba5db7d4a77891c5a1"
+    },
+    {
+      "id": "planning-review-book",
+      "role": "review",
+      "title": "Weekly and Monthly Review Book",
+      "format": "PDF",
+      "pages": 10,
+      "filename": "planning-progress-kit-review-book-v1.pdf",
+      "purpose": "Review planned and actual activity at weekly and four-week checkpoints.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 11488,
+      "sha256": "3b12a5330c0f777c3b0b09f63a7c23eb420849e506ac1c6d86ffb13e5d7a63d6"
+    },
+    {
+      "id": "planning-digital-tracker",
+      "role": "spreadsheet",
+      "title": "Digital 12-Week Tracker",
+      "format": "XLSX",
+      "pages": null,
+      "filename": "planning-progress-kit-tracker-v1.xlsx",
+      "purpose": "Keep weekly plans, completed activity, strength records, reviews and questions in one editable workbook.",
+      "deliveryStatus": "ready",
+      "public": false,
+      "bytes": 25673,
+      "sha256": "c8ee61f89e302d6cf165e52c10485c10a33eec9f5fdc950d07be09c580f367aa"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plan",
+      "title": "Plan",
+      "purpose": "Place intended actions into a real week and define a backup.",
+      "knowledge": [
+        "two-days-a-week"
+      ],
+      "sourceIds": [
+        "hhs-guidelines"
+      ]
+    },
+    {
+      "id": "record",
+      "title": "Record",
+      "purpose": "Save actual activity separately from plans and page views.",
+      "knowledge": [
+        "exercise-consistency"
+      ],
+      "sourceIds": [
+        "cdc-activity"
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "purpose": "Compare plans with records and change one variable for the next period.",
+      "knowledge": [
+        "restart-after-break"
+      ],
+      "sourceIds": [
+        "hhs-guidelines"
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "fileId": "planning-start-here",
+      "image": "/images/shop/planning-progress-kit/start_here.jpg",
+      "title": "Start Here"
+    },
+    {
+      "fileId": "planning-overview",
+      "image": "/images/shop/planning-progress-kit/overview.jpg",
+      "title": "12-Week Overview"
+    },
+    {
+      "fileId": "planning-weekly-planner",
+      "image": "/images/shop/planning-progress-kit/planner.jpg",
+      "title": "Weekly Planner"
+    },
+    {
+      "fileId": "planning-activity-log",
+      "image": "/images/shop/planning-progress-kit/activity_log.jpg",
+      "title": "Activity and Strength Log"
+    },
+    {
+      "fileId": "planning-cardio-log",
+      "image": "/images/shop/planning-progress-kit/cardio_log.jpg",
+      "title": "Walking and Cardio Log"
+    },
+    {
+      "fileId": "planning-review-book",
+      "image": "/images/shop/planning-progress-kit/review.jpg",
+      "title": "Weekly and Monthly Review Book"
+    }
+  ]
+}

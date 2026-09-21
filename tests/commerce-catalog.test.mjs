@@ -19,6 +19,42 @@ test('catalog publishes only deliverable or previewable products and never expos
  assert.equal(bundle.includes.length,4);
 });
 
+test('three additional paid Kits have complete verified private assets while remaining hidden',()=>{
+ const expected={
+  'beginner-strength-kit':{files:9,pdfs:8,sections:4,spreadsheet:true},
+  'consistency-restart-kit':{files:9,pdfs:9,sections:4,spreadsheet:false},
+  'planning-progress-kit':{files:7,pdfs:6,sections:3,spreadsheet:true}
+ };
+ for(const [productId,shape] of Object.entries(expected)){
+  const product=commerceCatalog.find(item=>item.id===productId);
+  assert.equal(product.status,'content_ready');
+  assert.equal(product.visibility,'hidden');
+  assert.equal(product.files.length,shape.files);
+  assert.equal(product.files.filter(file=>file.format==='PDF').length,shape.pdfs);
+  assert.equal(product.files.some(file=>file.format==='XLSX'),shape.spreadsheet);
+  assert.equal(product.sections.length,shape.sections);
+  assert.ok(product.sections.every(section=>section.purpose&&section.knowledge.length&&section.sourceIds.length));
+  assert.ok(product.sourceIds.length>=2);
+  assert.equal(product.previews.length,shape.pdfs);
+  const privateRoot=new URL(`../product-assets/private/${productId}/1.0/`,import.meta.url);
+  for(const file of product.files){
+   const bytes=readFileSync(new URL(file.filename,privateRoot));
+   assert.equal(bytes.length,file.bytes,`${file.filename} byte count`);
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256,`${file.filename} checksum`);
+   assert.equal(file.deliveryStatus,'ready');
+  }
+  for(const preview of product.previews)assert.equal(existsSync(new URL('../public'+preview.image,import.meta.url)),true,preview.image);
+  const manifest=JSON.parse(readFileSync(new URL('manifest.json',privateRoot),'utf8'));
+  assert.equal(manifest.qualityStatus,'rendered_link_checked_and_formula_verified');
+  assert.equal(manifest.visibility,'hidden');
+  assert.equal(manifest.publicDownload,false);
+  assert.deepEqual(manifest.files.map(file=>file.filename).sort(),product.files.map(file=>file.filename).sort());
+  const draft=readFileSync(new URL(`../content/products/${productId}-v1.md`,import.meta.url),'utf8');
+  assert.match(draft,/content_status: refined_production_files_complete/);
+  assert.match(draft,/sales_status: hidden_until_multi_product_checkout/);
+ }
+});
+
 test('public catalog API exposes the free pack and preview Kit without requiring an account',async()=>{
  const response=await handlePdfCommerce(new Request('https://fitrooted.com/api/commerce/catalog'),{}),body=await response.json();
  assert.equal(response.status,200);
@@ -79,6 +115,17 @@ test('catalog migration backfills the original paid guide without granting the n
  const paidFiles=db.prepare("SELECT filename,delivery_status,public_download FROM commerce_product_files WHERE product_id='fat-loss-starter-kit' ORDER BY sort_order").all().map(row=>({...row}));
  assert.equal(paidFiles.length,8);
  assert.ok(paidFiles.every(file=>file.filename&&file.delivery_status==='ready'&&file.public_download===0));
+ const additionalProducts=db.prepare("SELECT id,status,visibility FROM commerce_products WHERE id IN ('beginner-strength-kit','consistency-restart-kit','planning-progress-kit') ORDER BY id").all().map(row=>({...row}));
+ assert.deepEqual(additionalProducts,[
+  {id:'beginner-strength-kit',status:'content_ready',visibility:'hidden'},
+  {id:'consistency-restart-kit',status:'content_ready',visibility:'hidden'},
+  {id:'planning-progress-kit',status:'content_ready',visibility:'hidden'}
+ ]);
+ assert.deepEqual(db.prepare("SELECT product_id,COUNT(*) files FROM commerce_product_files WHERE product_id IN ('beginner-strength-kit','consistency-restart-kit','planning-progress-kit') GROUP BY product_id ORDER BY product_id").all().map(row=>({...row})),[
+  {product_id:'beginner-strength-kit',files:9},
+  {product_id:'consistency-restart-kit',files:9},
+  {product_id:'planning-progress-kit',files:7}
+ ]);
  db.close();
 });
 
