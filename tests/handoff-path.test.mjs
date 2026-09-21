@@ -5,8 +5,8 @@ import {checkedChatStream,readChatStream} from '../lib/chat-stream.mjs';
 import {publicEditorial} from '../lib/public-editorial.mjs';
 import {knowledgeNodes,sources} from '../lib/editorial-content.mjs';
 test('starting draft only includes validated general choices and expires before reuse',()=>{
- const values={audience:'adult',goal:'start',barrier:'time',time:'5',experience:'new',place:'home',equipment:'none',secret:'private'};
- const question=contextQuestion(values);assert.match(question,/About 5 minutes/);assert.doesNotMatch(question,/private/);
+ const values={audience:'adult',goal:'start',barrier:'time',time:'under-15',setting:'home-none',secret:'private'};
+ const question=contextQuestion(values);assert.match(question,/Less than 15 minutes/);assert.match(question,/Home · no equipment/);assert.doesNotMatch(question,/private/);
  let saved;const storage={setItem:(_,v)=>saved=v,getItem:()=>saved,removeItem:()=>saved=null};
  keepStartingContext(storage,question,'getting-started');assert.equal(readStartingContext(storage).question,question);assert.equal(readStartingContext(storage,Date.now()+3600001),null);assert.equal(saved,null);
  assert.equal(contextQuestion({...values,audience:'outside'}),'');
