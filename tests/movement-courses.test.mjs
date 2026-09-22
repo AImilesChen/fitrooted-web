@@ -16,7 +16,7 @@ const session={op:'session',course:'baduanjin',lesson:'movements-1-2',revision:0
 test('course routes are real, login returns are allowlisted and learning units have attributed media',()=>{for(const [p] of courseRoutes){assert.ok(routeMap.has(p));assert.equal(loginReturnPath(p),p);assert.equal(safeNext(p),p);}assert.equal(loginReturnPath('//evil.test'),null);assert.equal(safeNext('/knowledge/chinese-wellness/movement/unknown'),'/app');for(const c of movementCourses)for(const l of c.lessons){assert.match(l.video,/^[\w-]{11}$/);assert.ok(l.focus.length>=3);assert.ok(c.source.url.startsWith('https://'));}});
 test('movement content has verified sources, structured names and valid publication metadata',()=>{
  assert.deepEqual(movementPublicationIssues(),[]);
- assert.equal(movementSources.length,3);
+ assert.equal(movementSources.length,4);
  assert.equal(movementPractices.length,2);
  assert.equal(movementCatalog.length,8);
  assert.deepEqual(movementCatalog.map(item=>item.order),[1,2,3,4,5,6,7,8]);
@@ -30,6 +30,11 @@ test('movement content has verified sources, structured names and valid publicat
  for(const lesson of baduanjin.lessons){assert.ok(lesson.duration_seconds>0);assert.ok(lesson.video_end>lesson.video_start);assert.equal(lesson.caption_status,'YouTube captions are unavailable');}
  assert.deepEqual(baduanjin.lessons.find(lesson=>lesson.id==='movements-1-2').instructors,['Faye Yip']);
  assert.deepEqual(baduanjin.lessons.find(lesson=>lesson.id==='movements-3-4').instructors,['Faye Yip']);
+ const taiChi=publishedMovementCourses.find(course=>course.id==='tai-chi');
+ assert.equal(taiChi.type,'Step-by-step video lessons');
+ assert.equal(taiChi.teaching_session_count,4);
+ assert.deepEqual(taiChi.lessons.map(lesson=>lesson.video),['-kJzyrIM1cg','QIMTJl4hbeg','72VwUKZNSN8','UM4YaDL0X3U']);
+ for(const lesson of taiChi.lessons){assert.equal(lesson.media_label,'English step-by-step lesson');assert.equal(lesson.spoken_language,'English spoken instruction');assert.deepEqual(lesson.instructors,['Peter Chen']);}
 });
 test('learning centre publishes eight movement pages only when they map to a real published lesson',()=>{
  assert.equal(publishedMovementCatalog.length,8);
