@@ -2,7 +2,7 @@
 import {useState,useEffect,useRef} from 'react';
 import AssistantPanel from './assistant-panel';
 import {PdfCommerce} from './pdf-commerce';
-import MySpaceMenu from './my-space-menu';
+import SiteHeader from './site-header';
 import MemberOverview from './member-overview';
 import AccountWorkspace from './account-workspace';
 import {loginReturnPath} from '../lib/login-return.mjs';
@@ -104,5 +104,5 @@ export default function MemberApp({path}){
  else if(path.includes('/billing')||(path==='/app/account'&&accountTab==='membership'))body=<AccountWorkspace tab="membership" data={data} busy={busy} profile={profile} setProfile={setProfile} save={save} openStripe={openStripe} exportData={exportData} deleteText={deleteText} setDeleteText={setDeleteText} deleteAccount={deleteAccount}/>;
  else if(path.includes('/settings')||(path==='/app/account'&&accountTab==='privacy'))body=<AccountWorkspace tab="privacy" data={data} busy={busy} profile={profile} setProfile={setProfile} save={save} openStripe={openStripe} exportData={exportData} deleteText={deleteText} setDeleteText={setDeleteText} deleteAccount={deleteAccount}/>;
  else body=<MemberOverview data={data}/>;
- return <div className="page member-page"><div className="member-topbar"><Link className="brand" href="/">FitRooted</Link><nav className="member-primary-nav" aria-label="Primary navigation"><Link href="/knowledge">Knowledge</Link><Link href="/guides">Shop</Link><Link href="/knowledge/chinese-wellness">Wellness</Link><Link href="/ai">AI Coach</Link><Link href="/pricing">Membership</Link></nav><div className="member-account"><MySpaceMenu admin={data?.editorial_admin===true} csrf={data?.csrf}/></div></div><div className="workspace"><nav className="app-nav" aria-label="My FitRooted">{nav.map(([url,title])=><Link key={url} className={path===url?'active':''} aria-current={path===url?'page':undefined} href={url}>{title}</Link>)}{data&&<button disabled={busy} onClick={async()=>{if(await write('/api/auth/logout',{},'Signed out.')){router.replace('/');router.refresh();}}}>Sign out</button>}</nav><main className="work-content member-content" id="main"><div role="alert">{error}</div><div role="status">{notice}</div>{sectionTabs}{body}</main></div><AssistantPanel/></div>;
+ return <><SiteHeader account={{authenticated:true,admin:data?.editorial_admin===true,csrf:data?.csrf||''}}/><div className="member-page"><div className="workspace"><nav className="app-nav" aria-label="My FitRooted">{nav.map(([url,title])=><Link key={url} className={path===url?'active':''} aria-current={path===url?'page':undefined} href={url}>{title}</Link>)}{data&&<button disabled={busy} onClick={async()=>{if(await write('/api/auth/logout',{},'Signed out.')){router.replace('/');router.refresh();}}}>Sign out</button>}</nav><main className="work-content member-content" id="main"><div role="alert">{error}</div><div role="status">{notice}</div>{sectionTabs}{body}</main></div></div><AssistantPanel/></>;
 }
