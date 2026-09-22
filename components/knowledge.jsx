@@ -10,6 +10,7 @@ import {publicationIssues,publicSearch,relatedSearch} from '../lib/content-gate.
 import {answerVisualSummaries,homepageKnowledgeCards,knowledgePaths} from '../lib/knowledge-visual-content.mjs';
 import {buildSourceRecord,buildSourceRecords,buildTopicHub} from '../lib/knowledge-discovery.mjs';
 import SaveKnowledge from './knowledge-save';
+import KnowledgePlanAction from './knowledge-plan-action';
 import './knowledge-home.css';
 const published=(nodes,sources)=>nodes.filter(n=>n.publication_ready===true||publicationIssues(n,sources).length===0);
 const sourceIdsOf=item=>item.source_ids||(item.claims||[]).map(claim=>claim.source_id);
@@ -118,7 +119,7 @@ function FitRootedExplainsBlock({text}){
  return <aside className="fitrooted-explains-block" aria-labelledby="fitrooted-explains-title"><span className="eyebrow">FITROOTED EXPLAINS</span><h3 id="fitrooted-explains-title">How to use that distinction</h3><p>{text}</p><small>This is a FitRooted application of the source, not a schedule prescribed by the source.</small></aside>;
 }
 function KnowledgeActionCard({item,summary}){
- return <section className="answer-action-card" aria-labelledby="answer-action-title"><span className="eyebrow">ONE THING TO DO NEXT</span><CheckCircle size={40} weight="duotone" aria-hidden="true"/><h2 id="answer-action-title">Choose one reviewable next step.</h2><p>{item.next}</p><div>{summary.items.slice(0,2).map(entry=><span key={entry.label}><CheckCircle size={24} aria-hidden="true"/> {entry.label}</span>)}</div></section>;
+ return <section className="answer-action-card" aria-labelledby="answer-action-title"><span className="eyebrow">ONE THING TO DO NEXT</span><CheckCircle size={40} weight="duotone" aria-hidden="true"/><h2 id="answer-action-title">Choose one reviewable next step.</h2><p>{item.next}</p><div>{summary.items.slice(0,2).map(entry=><span key={entry.label}><CheckCircle size={24} aria-hidden="true"/> {entry.label}</span>)}</div><KnowledgePlanAction item={item}/></section>;
 }
 function recordKnowledgeEvent(slug,eventType){
  if(typeof window==='undefined'||!window.__fitrootedAnalytics)return;

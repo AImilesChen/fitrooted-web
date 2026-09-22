@@ -18,12 +18,13 @@ import CheckoutReturn from './checkout-return';
 import {policyContent,policyDate} from '../lib/policy-content.mjs';
 import AssistantPanel from './assistant-panel';
 import KnowledgeCoach from './knowledge-coach';
+import MembershipPricing from './membership-pricing';
 import {KnowledgeLibrary,AnswerPage,SourceLibrary,ReadingMethodology,QuestionCards} from './knowledge';
 import {ArrowRight,ArrowUp,Barbell,BookOpen,ChatCircleDots,Check,Compass,Fire,ForkKnife,Leaf,List,MagnifyingGlass,WarningCircle} from '@phosphor-icons/react';
 import './home-redesign.css';
 import {cats,questions,policies,faq} from '../lib/design-data';
 function Photo({name,alt,className='',hero=false}){const width=name==='hero-training'?1721:1448;const height=name==='hero-training'?914:1086;return <img className={className} src={`/assets/${name}-960.webp`} srcSet={`/assets/${name}-480.webp 480w, /assets/${name}-960.webp 960w, /assets/${name}-${width}.webp ${width}w`} sizes={hero?'100vw':name==='guide-cover'?'(max-width:700px) 80vw, 360px':'(max-width:700px) 100vw, 50vw'} width={width} height={height} loading={hero?'eager':'lazy'} fetchPriority={hero?'high':'auto'} decoding="async" alt={alt}/>}
-const L=({to,children,className=''})=><Link className={className} href={to}>{children}</Link>;
+const L=({to,children,className=''})=><Link className={className} href={to}>{to==='/pricing'&&children==='AI Plans'?'Membership':children}</Link>;
 const B=({to,children,secondary=false,...props})=>to?<L to={to} className={'button '+(secondary?'secondary':'')}>{children}<ArrowRight size={19}/></L>:<button className={'button '+(secondary?'secondary':'')} {...props}>{children}</button>;
 const N=({children,error=false})=><div role="status" className={'notice '+(error?'error':'')}><WarningCircle size={21}/><div>{children}</div></div>;
 const I=({title,label='FITROOTED',children})=><div className="intro"><span className="eyebrow">{label}</span><h1>{title}</h1>{children&&<p className="lead">{children}</p>}</div>;
@@ -94,7 +95,7 @@ else if(path.startsWith('/knowledge')||path==='/search')page=<KnowledgeLibrary p
 else if(path.startsWith('/answers/'))page=<><AnswerPage path={path}/><ArticleWellnessAction slug={path.split('/').pop()}/></>;
 else if(path.startsWith('/guides'))page=<GuideStore path={path}/>;
 else if(path==='/ai')page=<Ai/>;
-else if(path==='/pricing')page=<><I label="FITROOTED MEMBERSHIP" title="Ongoing help that remembers where you are.">Ask checked questions, save what matters, plan the next step and review what happened. Public Knowledge is free; Digital Kits are one-time purchases.</I><Prices/><Faq/></>;
+else if(path==='/pricing')page=<><MembershipPricing/><Faq/></>;
 else if(path==='/contact'||path==='/withdraw')page=<Contact withdraw={path==='/withdraw'}/>;
 else if(policies[path])page=<Policy path={path}/>;
 else if(path==='/methodology')page=<ReadingMethodology/>;
