@@ -40,6 +40,8 @@ test('Knowledge context changes advance its revision and stale an existing weekl
 
 test('Standard and Plus sell the same member system and differ only in AI usage volume',()=>{
  const standard=membershipPlans.find(plan=>plan.id==='standard'),plus=membershipPlans.find(plan=>plan.id==='plus');assert.deepEqual(standard.featureIds,plus.featureIds);assert.deepEqual(standard.featureIds,membershipBenefits.map(item=>item.id));assert.equal(standard.taskLimit,150);assert.equal(plus.taskLimit,400);assert.match(standard.cta,/Stripe Test/);assert.match(plus.cta,/Stripe Test/);
+ assert.deepEqual(membershipBenefits.map(item=>item.id),['knowledge','coach','plan','review','kits']);
+ assert.ok(membershipBenefits.every(item=>item.description&&item.planCopy));
 });
 
 test('Knowledge plan API enforces login, origin, CSRF and subscription before owner writes',async()=>{
