@@ -1,0 +1,1 @@
+ALTER TABLE plans ADD COLUMN backup_plan TEXT NOT NULL DEFAULT '{}';
