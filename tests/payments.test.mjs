@@ -105,7 +105,7 @@ test('unpaid, wrong-price, expired and checkout completed alone do not grant acc
  const env=await fixture();mapped(env);let current=sub({latest_invoice:{livemode:false,status:'open',paid:false}});const deps={fetch:async()=>Response.json(current)};
  await handlePayments(await webhook(env,event('unpaid','checkout.session.completed',{subscription:'sub_fixture'})),env,deps);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);
  current=sub();current.items.data[0].price.id='price_other';await handlePayments(await webhook(env,event('wrongprice')),env,deps);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);
- current=sub();current.items.data[0].current_period_start=100;current.items.data[0].current_period_end=200;await handlePayments(await webhook(env,event('expired')),env,deps);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,false);
+ current=sub();current.items.data[0].current_period_start=100;current.items.data[0].current_period_end=200;await handlePayments(await webhook(env,event('expired')),env,deps);const expired=await subscriptionEntitlement(env.DB,'alice');assert.equal(expired.active,false);assert.deepEqual(expired.previous,{plan:'standard',state:'expired',period_end:'1970-01-01T00:03:20.000Z'});
  current=sub({cancel_at_period_end:true});await handlePayments(await webhook(env,event('cancelrenewal','invoice.paid',{parent:{subscription_details:{subscription:'sub_fixture'}}})),env,deps);assert.equal((await subscriptionEntitlement(env.DB,'alice')).active,true);assert.equal((await subscriptionEntitlement(env.DB,'alice')).cancel_at_period_end,true);env.DB.sql.close();
 });
 
