@@ -1,9 +1,10 @@
 'use client';
 import Link from 'next/link';
-import {useRef} from 'react';
-import {usePathname} from 'next/navigation';
-export default function MySpaceMenu({admin=false}){
- const menu=useRef(null),pathname=usePathname();
+import {useRef,useState} from 'react';
+import {usePathname,useRouter} from 'next/navigation';
+export default function MySpaceMenu({admin=false,csrf='',onSignedOut}){
+ const menu=useRef(null),pathname=usePathname(),router=useRouter(),[signingOut,setSigningOut]=useState(false),[error,setError]=useState('');
  const links=[['/app','Overview'],['/app/progress','My Progress'],['/app/library','My Library'],['/app/account','Account']];
- return <details ref={menu} className="my-space-menu" onKeyDown={e=>{if(e.key==='Escape'){menu.current.open=false;menu.current.querySelector('summary')?.focus();}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))menu.current.open=false;}}><summary>My FitRooted</summary><div className="my-space-links" onClick={e=>{if(e.target.closest('a'))menu.current.open=false;}}>{links.map(([href,title],index)=><Link href={href} key={href} aria-current={pathname===href?'page':undefined} className={index===3?'my-space-account-link':undefined}>{title}</Link>)}{admin&&<><span>Site management</span><Link href="/admin/content">Content &amp; sources</Link><Link href="/admin/support">Feedback queue</Link><Link href="/admin/orders">Orders &amp; requests</Link></>}</div></details>;
+ async function signOut(){setSigningOut(true);setError('');try{let token=csrf;if(!token){const sessionResponse=await fetch('/api/auth/session',{cache:'no-store'}),session=await sessionResponse.json();if(!sessionResponse.ok||!session.authenticated||!session.csrf)throw new Error('Your session could not be checked.');token=session.csrf;}const response=await fetch('/api/auth/logout',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':token},body:'{}'});if(!response.ok)throw new Error('Sign out did not complete. Please try again.');menu.current.open=false;onSignedOut?.();router.replace('/');router.refresh();}catch(e){setError(e.message);}finally{setSigningOut(false);}}
+ return <details ref={menu} className="my-space-menu" onKeyDown={e=>{if(e.key==='Escape'){menu.current.open=false;menu.current.querySelector('summary')?.focus();}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))menu.current.open=false;}}><summary>My FitRooted</summary><div className="my-space-links" onClick={e=>{if(e.target.closest('a'))menu.current.open=false;}}>{links.map(([href,title],index)=><Link href={href} key={href} aria-current={pathname===href?'page':undefined} className={index===3?'my-space-account-link':undefined}>{title}</Link>)}{admin&&<><span>Site management</span><Link href="/admin/content">Content &amp; sources</Link><Link href="/admin/support">Feedback queue</Link><Link href="/admin/orders">Orders &amp; requests</Link></>}<button type="button" className="my-space-signout" disabled={signingOut} onClick={signOut}>{signingOut?'Signing out…':'Sign out'}</button>{error&&<small className="my-space-error" role="alert">{error}</small>}</div></details>;
 }
