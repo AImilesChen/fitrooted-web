@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loginReturnPath} from '../lib/login-return.mjs';
-test('all member menu destinations survive login while external redirects are rejected',()=>{for(const p of ['/app','/app/plan','/app/logs','/app/reviews','/account/downloads','/account/billing','/account/settings','/guides/fat-loss-starter-kit'])assert.equal(loginReturnPath(p),p);for(const p of ['https://evil.example','//evil.example','/admin/orders','/app?next=https://evil.example',null])assert.equal(loginReturnPath(p),null);});
+test('all member menu destinations survive login while external redirects are rejected',()=>{for(const p of ['/app','/app/progress','/app/library','/app/account','/app/plan','/app/logs','/app/reviews','/account/downloads','/account/billing','/account/settings','/guides/fat-loss-starter-kit'])assert.equal(loginReturnPath(p),p);for(const p of ['https://evil.example','//evil.example','/admin/orders','/app?next=https://evil.example',null])assert.equal(loginReturnPath(p),null);});
+test('consolidated member tabs survive login with a strict query allowlist',()=>{
+ for(const p of ['/app/progress?tab=plan','/app/progress?tab=activity','/app/progress?tab=reviews','/app/library?tab=saved','/app/library?tab=kits','/app/account?tab=membership','/app/account?tab=context','/app/account?tab=privacy'])assert.equal(loginReturnPath(p),p);
+ for(const p of ['/app/progress?tab=unknown','/app/library?tab=kits&next=https://evil.example','/app/account?tab=privacy&admin=1'])assert.equal(loginReturnPath(p),null);
+});
 test('article AI drafts return to the same checked answer without accepting arbitrary query redirects',()=>{
  assert.equal(loginReturnPath('/answers/strength-and-cardio'),'/answers/strength-and-cardio');
  assert.equal(loginReturnPath('/answers/strength-and-cardio?ask=1&article=strength-and-cardio'),'/answers/strength-and-cardio?ask=1&article=strength-and-cardio');

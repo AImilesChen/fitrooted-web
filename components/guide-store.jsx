@@ -27,7 +27,7 @@ const previewRows=product=>product.id===flagshipKit.id?flagshipPreviews:(product
 export function GuideStore({path='/guides'}){
  const slug=path==='/guides'?null:path.split('/').filter(Boolean).pop(),product=slug?catalogProduct(slug):null;
  return <section className="guide-store">
-  <div className="store-nav"><Link href={product?'/guides':'/knowledge'}>{product?'← All digital products':'← Free knowledge library'}</Link><Link href="/account/downloads">My library →</Link></div>
+  <div className="store-nav"><Link href={product?'/guides':'/knowledge'}>{product?'← All digital products':'← Free knowledge library'}</Link><Link href="/app/library?tab=kits">My library →</Link></div>
   {!slug?<StoreHome/>:product&&paidProducts.some(item=>item.id===product.id)?<ProductDetail product={product}/>:<UnavailableProduct/>}
  </section>;
 }

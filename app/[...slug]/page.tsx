@@ -12,8 +12,9 @@ import {pageMetadata} from '../../lib/page-metadata.mjs';
 import {loadEditorialContent,isEditorialAdmin} from '../../lib/editorial-store.mjs';
 import {publicEditorial} from '../../lib/public-editorial.mjs';
 import {knowledgeViewer,loadKnowledgePolicies} from '../../lib/knowledge-access.mjs';
+import {canonicalMemberRoute} from '../../lib/member-routes.mjs';
 export const dynamic='force-dynamic';
-type Props={params:Promise<{slug:string[]}>,searchParams:Promise<{q?:string|string[]}>};
+type Props={params:Promise<{slug:string[]}>,searchParams:Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({params}:Props){
  const path='/'+(await params).slug.join('/');
  if(isPrivate(path))return pageMetadata(path);
@@ -28,6 +29,7 @@ export default async function Page({params,searchParams}:Props){
   const user=authReady(env)?await sessionFor(env.DB,new Request('https://fitrooted.com',{headers:await headers()})):null;
   if(!user){if(path.startsWith('/admin'))notFound();redirect('/login?next='+encodeURIComponent(path));}
   if(path.startsWith('/admin')){if(!isEditorialAdmin(env,user.email))notFound();return path==='/admin/orders'?<OrderAdmin/>:<EditorialAdmin path={path}/>;}
+  const legacyTarget=canonicalMemberRoute(path,await searchParams);if(legacyTarget)redirect(legacyTarget);
   return <MemberApp path={path}/>;
  }
  const request=new Request('https://fitrooted.com',{headers:await headers()});
