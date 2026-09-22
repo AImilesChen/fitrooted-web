@@ -25,8 +25,9 @@ export default function AnalyticsConsent(){
       event.preventDefault();event.stopPropagation();window.location.assign(url.href);
     };
     const storage=()=>{if(readConsent(storageStore())!==true && window.__fitrootedAnalytics){stopAnalytics(window,document);window.location.reload();}};
-    document.addEventListener('click',navigate,true);window.addEventListener('storage',storage);
-    return ()=>{document.removeEventListener('click',navigate,true);window.removeEventListener('storage',storage);};
+    const openChoices=()=>setOpen(true);
+    document.addEventListener('click',navigate,true);window.addEventListener('storage',storage);window.addEventListener('fitrooted:privacy-choices',openChoices);
+    return ()=>{document.removeEventListener('click',navigate,true);window.removeEventListener('storage',storage);window.removeEventListener('fitrooted:privacy-choices',openChoices);};
   },[pathname]);
   useEffect(()=>{if(open)panel.current?.focus();},[open]);
   function choose(allowed){
