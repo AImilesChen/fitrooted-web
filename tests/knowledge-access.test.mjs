@@ -53,6 +53,16 @@ test('free accounts receive exactly three full samples; members receive all five
  for(const slug of [...samples,...gated])assert.equal(bySlug(expired,slug).access_state,'locked');
 });
 
+test('default Knowledge tiers keep an acquisition layer and make member depth the main library',()=>{
+ const counts={public:0,preview:0,member:0};
+ const guest=projectKnowledge(editorial,{status:'guest'});
+ for(const item of guest.knowledgeNodes)counts[item.access_tier]++;
+ assert.deepEqual(counts,{public:9,preview:17,member:5});
+ assert.equal(guest.knowledgeNodes.filter(item=>item.access_state==='full').length,9);
+ const trial=projectKnowledge(editorial,{status:'trial'});
+ assert.equal(trial.knowledgeNodes.filter(item=>item.access_state==='full'&&item.access_tier!=='public').length,3);
+});
+
 test('viewer state comes from server-side account and subscription records',async()=>{
  const DB=dbAdapter(),now=Math.floor(Date.now()/1000);
  DB.sql.prepare('INSERT INTO users(id,google_sub,email,created_at,adult_confirmed_at,consent_version) VALUES(?,?,?,?,?,?)').run('trial','trial','trial@example.com',new Date().toISOString(),new Date().toISOString(),'2026-09-07');
@@ -78,5 +88,8 @@ test('knowledge policies load from migration and conversion events store only ag
  assert.equal(columns.includes('user_id'),false);
  const rejected=await handleKnowledgeEvent(new Request('https://fitrooted.com/api/knowledge-events',{method:'POST',headers:{origin:'https://evil.example','content-type':'application/json'},body:JSON.stringify({article_slug:'strength-and-cardio',event_type:'paywall_view'})}),{DB});
  assert.equal(rejected.status,403);
+ const publicAction=await handleKnowledgeEvent(new Request('https://fitrooted.com/api/knowledge-events',{method:'POST',headers:{origin:'https://fitrooted.com','content-type':'application/json'},body:JSON.stringify({article_slug:'getting-started',event_type:'next_step_open'})}),{DB});
+ assert.equal(publicAction.status,204);
+ assert.equal(DB.sql.prepare("SELECT COUNT(*) n FROM knowledge_conversion_events WHERE event_type='next_step_open'").get().n,1);
  DB.sql.close();
 });
