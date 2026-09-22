@@ -24,8 +24,8 @@ export default function SiteHeader({account}){
    {siteNavigation.map(section=>{const current=section.match(pathname);return <details className={'site-nav-menu site-nav-'+section.id} key={section.id} onToggle={event=>{if(event.currentTarget.open)closeDropdowns(event.currentTarget);}}>
     <summary aria-current={current?'page':undefined}>{section.label}<CaretDown size={15} weight="bold" aria-hidden="true"/></summary>
     <div className="site-nav-panel">
-     <Link className="site-nav-featured" href={section.featured.href}><strong>{section.featured.label}</strong><span>{section.featured.description}</span></Link>
-     <div className="site-nav-links">{section.items.map(item=><Link href={item.href} key={item.href}><strong>{item.label}</strong><span>{item.description}</span></Link>)}</div>
+     <Link className="site-nav-featured" href={section.featured.href}>{section.featured.label}</Link>
+     <div className="site-nav-links">{section.items.map(item=><Link href={item.href} key={item.href}>{item.label}</Link>)}</div>
     </div>
    </details>;})}
   </nav>
