@@ -21,7 +21,7 @@ export default function SiteHeader({account}){
   <Link className="brand" href="/" onClick={closeAll}>FitRooted</Link>
   <button ref={menuButton} className="mobile-menu" type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="primary-nav">{open?<X size={25}/>:<List size={25}/>}</button>
   <nav id="primary-nav" className={'site-primary-nav '+(open?'open':'')} aria-label="Primary navigation" onClick={event=>{if(event.target.closest('a'))closeAll();}}>
-   {siteNavigation.map(section=>{const current=section.match(pathname);return <details className={'site-nav-menu site-nav-'+section.id} key={section.id} onToggle={event=>{if(event.currentTarget.open)closeDropdowns(event.currentTarget);}}>
+   {siteNavigation.map(section=>{const current=section.match(pathname);if(section.href)return <Link className="site-nav-direct" href={section.href} key={section.id} aria-current={current?'page':undefined}>{section.label}</Link>;return <details className={'site-nav-menu site-nav-'+section.id} key={section.id} onToggle={event=>{if(event.currentTarget.open)closeDropdowns(event.currentTarget);}}>
     <summary aria-current={current?'page':undefined}>{section.label}<CaretDown size={15} weight="bold" aria-hidden="true"/></summary>
     <div className="site-nav-panel">
      <Link className="site-nav-featured" href={section.featured.href}>{section.featured.label}</Link>
