@@ -31,7 +31,7 @@ export default async function Page({params,searchParams}:Props){
   return <MemberApp path={path}/>;
  }
  const request=new Request('https://fitrooted.com',{headers:await headers()});
- const knowledgeAware=path==='/knowledge'||path==='/search'||path==='/sources'||path.startsWith('/knowledge/')||path.startsWith('/answers/')||path.startsWith('/sources/');
+ const knowledgeAware=path==='/ai'||path==='/knowledge'||path==='/search'||path==='/sources'||path.startsWith('/knowledge/')||path.startsWith('/answers/')||path.startsWith('/sources/');
  const user=knowledgeAware&&authReady(env)?await sessionFor(env.DB,request):null;
  const viewer=knowledgeAware?await knowledgeViewer(env.DB,user):{status:'guest'};
  const policies=await loadKnowledgePolicies(env.DB);

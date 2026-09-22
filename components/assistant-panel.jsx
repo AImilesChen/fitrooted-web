@@ -9,9 +9,10 @@ import PreferenceSuggestion from './preference-suggestion';
 import {readChatStream} from '../lib/chat-stream.mjs';
 import {CONTEXT_KEY,readStartingContext,keepStartingContext} from '../lib/starting-context.mjs';
 import {useKnowledge} from './knowledge-context';
+import {coachContext} from '../lib/knowledge-coach.mjs';
 
 function analyticsSafeOpen(slug){if(!window.__fitrootedAnalytics)return false;const url=new URL('/ai',window.location.origin);url.searchParams.set('ask','1');if(/^[a-z0-9-]{1,80}$/.test(slug||''))url.searchParams.set('article',slug);window.location.assign(url.href);return true;}
-function SourceLinks({sources=[]}){return <SourceReferences items={sources} className="fr-ai-sources"/>;}
+function SourceLinks({sources=[]}){if(!sources.length)return null;const evidence=sources.some(source=>source.support_note||source.location);return <section className="fr-ai-answer-section"><span>{evidence?'WHAT THE SOURCES SUPPORT':'BASED ON FITROOTED KNOWLEDGE'}</span><SourceReferences items={sources} className="fr-ai-sources"/></section>;}
 
 export default function AssistantPanel({contextSlug='',returnToStart=false}){
  const {knowledgeNodes,sources}=useKnowledge();
@@ -31,7 +32,8 @@ export default function AssistantPanel({contextSlug='',returnToStart=false}){
  const remaining=member?.ai_remaining??member?.trial_remaining??0;
  const activeSlug=retry?.context_slug??slug;
  const activeArticle=knowledgeNodes.find(item=>item.slug===activeSlug);
- const contextSources=activeArticle?[...new Set((activeArticle.claims||[]).map(claim=>claim.source_id))].map(id=>sources.find(source=>source.id===id)).filter(Boolean):[];
+ const visibleContext=coachContext(member,activeArticle,sources);
+ const contextSources=visibleContext.sources;
  const relatedArticles=activeArticle?(activeArticle.related||[]).map(id=>knowledgeNodes.find(item=>item.slug===id)).filter(Boolean).slice(0,2):[];
  const loginReturn=activeSlug?(returnToStart?`/start?ask=1&article=${activeSlug}`:`/answers/${activeSlug}?ask=1&article=${activeSlug}`):'/ai';
 
