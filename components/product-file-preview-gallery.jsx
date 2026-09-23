@@ -45,6 +45,7 @@ export function ProductFilePreviewGallery({items,files,featuredFileIds=[],produc
  const pagesByFile=useMemo(()=>samplesByFile(items),[items]);
  const fileById=useMemo(()=>new Map(files.map(file=>[file.id,file])),[files]);
  const featured=featuredFileIds.map(fileId=>items.find(item=>item.fileId===fileId)).filter(Boolean);
+ const previewablePdfs=files.filter(file=>file.format==='PDF'&&pagesByFile.has(file.id)).length;
  const currentPages=active?pagesByFile.get(active.fileId)||[]:[];
  const current=active?currentPages[active.index]:null;
  const currentFile=active?fileById.get(active.fileId):null;
@@ -85,8 +86,8 @@ export function ProductFilePreviewGallery({items,files,featuredFileIds=[],produc
 
  return <section className="store-preview-section store-preview-refresh" aria-labelledby="preview-heading">
   <span className="eyebrow">LOOK INSIDE · REAL FILES</span>
-  <h2 id="preview-heading">See three useful pages first.</h2>
-  <p>Each sample below is an internal page from one named PDF. Open the full file list to inspect a sample from any core PDF.</p>
+  <h2 id="preview-heading">Explore three more real pages.</h2>
+  <p>The single page above introduces the Kit. These three samples come from other PDFs; open the full list to inspect all {previewablePdfs} original PDFs with their own samples.</p>
   <div className="store-featured-previews">
    {featured.map(item=>{
     const image=item.images?.[0]||{src:item.image,alt:item.alt};
@@ -98,7 +99,7 @@ export function ProductFilePreviewGallery({items,files,featuredFileIds=[],produc
     </article>;
    })}
   </div>
-  <details className="store-all-files"><summary>See every included file and its own sample <span>{files.length} files · PDF and spreadsheet</span></summary>
+  <details className="store-all-files"><summary>See all files and PDF samples <span>{previewablePdfs} PDF previews · {files.length} files total</span></summary>
    <div className="store-file-groups">
     {groups.map(([groupTitle,roles])=>{
      const groupFiles=files.filter(file=>roles.includes(file.role));
