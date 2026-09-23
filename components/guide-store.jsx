@@ -1,19 +1,11 @@
 import Link from 'next/link';
-import {catalogProduct,flagshipKit,freeStarterPack,publicProducts} from '../lib/commerce-catalog.mjs';
+import {catalogProduct,freeStarterPack,publicProducts} from '../lib/commerce-catalog.mjs';
 import {PdfCommerce} from './pdf-commerce';
-import {ProductPreviewGallery} from './product-preview-gallery';
+import {ProductFilePreviewGallery} from './product-file-preview-gallery';
+import {featuredPreviewFileIds,previewsForProduct} from '../lib/guide-preview-files.mjs';
 import './guide-store.css';
+import './guide-store-refresh.css';
 
-const flagshipPreviews=[
- ['/images/shop/fat-loss-starter-kit/start-here.jpg','Start Here','Choose the smallest useful route through the Kit.'],
- ['/images/shop/fat-loss-starter-kit/core-understand.jpg','Core Guide','Clear, checked explanations before you make a plan.'],
- ['/images/shop/fat-loss-starter-kit/core-decisions.jpg','Decision tools','Turn general knowledge into a realistic next step.'],
- ['/images/shop/fat-loss-starter-kit/workbook.jpg','Starter Workbook','Prompts, examples and space to make your own decisions.'],
- ['/images/shop/fat-loss-starter-kit/planner.jpg','Weekly Planner','Keep planned actions separate from completed records.'],
- ['/images/shop/fat-loss-starter-kit/tracker.jpg','12-Week Tracker','Review what happened at weeks four, eight and twelve.'],
- ['/images/shop/fat-loss-starter-kit/quick-cards.jpg','Quick Reference Cards','Six compact reminders for common starting decisions.'],
- ['/images/shop/fat-loss-starter-kit/knowledge-map.jpg','Knowledge Map','Thirty questions with direct routes to checked answers.']
-];
 const strengthSample={
  hero:{
   cover:'/images/shop/beginner-strength-kit/start_here.jpg',
@@ -91,7 +83,6 @@ const outcomes={
 const paidProducts=publicProducts().filter(product=>product.amountCents>0);
 const money=product=>new Intl.NumberFormat('en-US',{style:'currency',currency:product.currency.toUpperCase()}).format(product.amountCents/100);
 const stats=product=>({pdfs:product.files.filter(file=>file.format==='PDF').length,pages:product.files.reduce((sum,file)=>sum+(file.pages||0),0),sheets:product.files.filter(file=>file.format==='XLSX').length});
-const previewRows=product=>product.id===flagshipKit.id?flagshipPreviews:(product.previews||[]).map(item=>[item.image,item.title,product.files.find(file=>file.id===item.fileId)?.purpose||'A real page from the finished product.']);
 
 export function GuideStore({path='/guides'}){
  const slug=path==='/guides'?null:path.split('/').filter(Boolean).pop(),product=slug?catalogProduct(slug):null;
@@ -101,17 +92,39 @@ export function GuideStore({path='/guides'}){
  </section>;
 }
 
-function StoreHome(){return <><header className="store-heading"><span className="eyebrow">DIGITAL KITS · ONE-TIME PURCHASES</span><h1>Practical tools you can inspect before choosing.</h1><p>Each complete Kit combines explanation, worksheets, printable tools and an editable tracker. Stripe remains in test mode during this release.</p></header><p className="store-status">4 complete paid Kits · 1 free starter pack · AI membership sold separately</p><FreeStarterPack/><section className="store-product-grid" aria-label="Available digital Kits">{paidProducts.map(product=><ProductCard key={product.id} product={product}/>)}</section><StoreHelp/></>}
+function StoreHome(){return <><header className="store-heading"><span className="eyebrow">DIGITAL KITS · ONE-TIME PURCHASES</span><h1>Practical tools you can inspect before choosing.</h1><p>Each complete Kit combines explanation, worksheets, printable tools and an editable tracker. Stripe remains in test mode during this release.</p></header><p className="store-status">4 complete paid Kits · 1 free starter pack · AI membership sold separately</p><section className="store-product-grid" aria-label="Available digital Kits">{paidProducts.map(product=><ProductCard key={product.id} product={product}/>)}</section><FreeStarterPack/><StoreHelp/></>}
 
-function ProductCard({product}){const count=stats(product),cover=previewRows(product)[0]?.[0];return <article className="store-product-card"><Link href={`/guides/${product.slug}`} className="store-preview-cover"><img src={cover} alt={`Real preview page from ${product.title}`}/></Link><div><span className="eyebrow">BEST FOR</span><p>{product.bestFor}</p><h2><Link href={`/guides/${product.slug}`}>{product.title}</Link></h2><p>{product.summary}</p><p><strong>You get:</strong> {count.pdfs} PDFs · {count.pages} PDF pages · {count.sheets} editable spreadsheet</p><p className="store-price">{money(product)} <span>one-time · Stripe Test</span></p><Link className="button" href={`/guides/${product.slug}`}>See files and real previews →</Link></div></article>}
+function ProductCard({product}){
+ const count=stats(product),sample=productSamples[product.id];
+ const visual=sample?.hero||[
+  {image:strengthSample.hero.learn,alt:'Strength movement categories from the Core Guide'},
+  {image:'/images/shop/beginner-strength-kit/sample/workbook-guided.webp',alt:'Worked strength workbook page'},
+  {image:strengthSample.hero.plan,alt:'Completed strength planning example'}
+ ];
+ return <article className={`store-product-card store-product-${sample?.variant||'strength'}`}>
+  <Link href={`/guides/${product.slug}`} className="store-card-visual" aria-label={`Explore ${product.title}`}>
+   {visual.map((item,index)=><img key={item.image} src={item.image} width="1489" height="2105" loading="lazy" decoding="async" alt={index===0?item.alt:''}/>)}
+   <span aria-hidden="true">Inside the Kit · real pages</span>
+  </Link>
+  <div className="store-card-content"><span className="eyebrow">{product.bestFor}</span><h2><Link href={`/guides/${product.slug}`}>{product.title}</Link></h2><p>{outcomes[product.id][0][1]}</p><div className="store-card-footer"><span>{count.pdfs} PDFs + {count.sheets} editable tracker</span><strong>{money(product)}</strong></div><Link className="button" href={`/guides/${product.slug}`}>Explore this Kit →</Link></div>
+ </article>;
+}
 
-function ProductDetail({product}){const count=stats(product),previews=previewRows(product),first=previews[0],isStrength=product.id==='beginner-strength-kit',sample=productSamples[product.id];return <><header className="store-heading"><span className="eyebrow">DIGITAL KIT · ONE-TIME PURCHASE</span><h1>{product.title}</h1><p>{product.summary}</p></header><div className={`store-detail${isStrength||sample?' strength-detail':''}`}>{isStrength?<StrengthKitHero count={count}/>:sample?<ProductPurposeHero product={product} count={count} sample={sample}/>:<div className="store-preview-cover"><img src={first?.[0]} alt={`Real preview page from ${product.title}`}/><p>Real page preview · English · Version {product.version}</p></div>}<PdfCommerce product={product}/></div><section className="store-included"><span className="eyebrow">EXACTLY WHAT YOU RECEIVE</span><h2>{count.pdfs} PDFs and {count.sheets} editable tracker</h2><div className="store-file-list">{product.files.map(file=><article key={file.id}><strong>{file.title}</strong><span>{file.format}{file.pages?` · ${file.pages} pages`:product.tools?.spreadsheetTabs?` · ${product.tools.spreadsheetTabs.length} worksheets`:''}</span><small>{file.purpose}</small></article>)}</div></section>{isStrength?<StrengthKitPreview/>:sample?<ProductPreviewGallery items={sample.previews} variant={sample.variant} eyebrow={sample.eyebrow} heading={sample.heading} intro={sample.intro}/>:<section className="store-preview-section" aria-labelledby="preview-heading"><span className="eyebrow">REAL PAGES · NO GENERIC MOCKUPS</span><h2 id="preview-heading">Look inside before you choose</h2><p>These images come from the finished files. The complete downloadable files stay private.</p><div className="store-preview-grid">{previews.map(([src,title,caption])=><figure key={src}><img src={src} alt={`${title} sample page from ${product.title}`}/><figcaption><strong>{title}</strong><span>{caption}</span></figcaption></figure>)}</div></section>}<section className="store-included"><h2>What this Kit helps you do</h2><div className="store-columns">{outcomes[product.id].map(([title,text])=><div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div></section><MemberAdvantage sections={product.sections.length}/><FreeStarterPack/><StoreHelp/></>}
+function ProductDetail({product}){
+ const count=stats(product),isStrength=product.id==='beginner-strength-kit',sample=productSamples[product.id];
+ const items=previewsForProduct(product.id,isStrength?strengthSample.previews:sample?.previews||[]);
+ return <><header className="store-heading"><span className="eyebrow">DIGITAL KIT · ONE-TIME PURCHASE</span><h1>{product.title}</h1><p>{product.summary}</p></header>
+  <div className="store-detail strength-detail">{isStrength?<StrengthKitHero count={count}/>:<ProductPurposeHero product={product} count={count} sample={sample}/>}<PdfCommerce product={product}/></div>
+  <ProductFilePreviewGallery items={items} files={product.files} featuredFileIds={featuredPreviewFileIds[product.id]} productTitle={product.title}/>
+  <section className="store-included"><h2>What this Kit helps you do</h2><div className="store-columns">{outcomes[product.id].map(([title,text])=><div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div></section>
+  <MemberAdvantage sections={product.sections.length}/><FreeStarterPack/><StoreHelp/>
+ </>;
+}
 
 function StrengthKitHero({count}){return <div className="strength-kit-hero" role="group" aria-label="Beginner Strength Kit shown as real guide, learning and planning pages"><div className="strength-kit-stack"><img className="strength-kit-cover" src={strengthSample.hero.cover} width="1117" height="1579" loading="eager" fetchPriority="high" decoding="async" alt="Beginner Strength Kit Start Here cover"/><img className="strength-kit-learn" src={strengthSample.hero.learn} width="1489" height="2105" loading="lazy" decoding="async" alt="Five movement categories page from the Core Guide"/><img className="strength-kit-plan" src={strengthSample.hero.plan} width="1489" height="2105" loading="lazy" decoding="async" alt="Completed worked week from the Weekly Planner"/></div><div className="strength-kit-facts"><strong>A complete digital learning kit</strong><span>{count.pdfs} PDF files · complete and print editions</span><span>{count.sheets} editable tracker · 6 worksheets</span><small>Digital files only · No physical product</small></div></div>}
 
 function ProductPurposeHero({product,count,sample}){return <div className={`product-purpose-hero product-purpose-${sample.variant}`} role="group" aria-label={`${product.title} shown through real working pages`}><div className="product-purpose-visual">{sample.hero.map((item,index)=><figure className={index===0?'purpose-primary':''} key={item.image}><img src={item.image} width="1489" height="2105" loading={index===0?'eager':'lazy'} fetchPriority={index===0?'high':'auto'} decoding="async" alt={item.alt}/><figcaption>{item.label}</figcaption></figure>)}</div><div className="strength-kit-facts"><strong>Built for {product.bestFor.toLowerCase()}</strong><span>{count.pdfs} PDF files · real working pages</span><span>{count.sheets} editable tracker · private delivery</span><small>Digital files only · No physical product</small></div></div>}
 
-function StrengthKitPreview(){return <ProductPreviewGallery items={strengthSample.previews}/>}
 
 function MemberAdvantage({sections}){return <section className="store-member-advantage"><div><span className="eyebrow">OPTIONAL MEMBER ADVANTAGE</span><h2>Keep the Kit. Add ongoing help when you want it.</h2><p>Every file works without Membership and remains in My Library after purchase. Membership is a separate service for applying what you own over time.</p></div><div className="store-member-steps" role="list"><article role="listitem"><b aria-hidden="true">1</b><strong>Ask by section</strong><span>Choose one of the {sections} Kit sections so the assistant uses only linked checked Knowledge.</span></article><article role="listitem"><b aria-hidden="true">2</b><strong>Keep the useful answer</strong><span>Save a completed answer in My Library, then create a separate plan step only when it is useful.</span></article><article role="listitem"><b aria-hidden="true">3</b><strong>Record what happened</strong><span>Use Activity Log and Weekly Review to decide what to keep or adjust.</span></article></div><Link className="button secondary" href="/pricing">Compare Membership →</Link></section>}
 
