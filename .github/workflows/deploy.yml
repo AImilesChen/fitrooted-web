@@ -29,6 +29,11 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Check Knowledge release against published D1 state
+        run: node scripts/check-knowledge-release.mjs --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - name: Upload and verify private solar-term Test files
         shell: bash
         run: |

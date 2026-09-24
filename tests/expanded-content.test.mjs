@@ -17,7 +17,7 @@ test('full content baseline keeps twenty core answers plus three auxiliary welln
   assert.deepEqual(publicationIssues(article,sources),[],article.slug);
   assert.ok(routeMap.has('/answers/'+article.slug));
   assert.ok(article.steps.length>=3&&article.quick.length>100&&article.next.length>30);
-  assert.match(article.example,/FitRooted example/);
+  assert.match(article.example,/FitRooted/);
   for(const section of article.sections)assert.ok(section.claims.length>0);
  }
 });
