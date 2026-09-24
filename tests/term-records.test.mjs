@@ -18,7 +18,7 @@ const observation={op:'save_observation',request_id:'observe-request-1',term_id:
 
 test('all twenty-four terms have distinct complete experiences and reviewed guides',()=>{
  const ids=['lichun','yushui','jingzhe','chunfen','qingming','guyu','lixia','xiaoman','mangzhong','xiazhi','xiaoshu','dashu','liqiu','chushu','bailu','qiufen','hanlu','shuangjiang','lidong','xiaoxue','daxue','dongzhi','xiaohan','dahan'],experienceIds=[];
- for(const id of ids){const guide=guideForTerm(id),experiences=experiencesForTerm(id);assert.ok(guide,id);assert.equal(guide.status,'published');assert.equal(guide.sections.length,3);assert.equal(experiences.length,1,id);const experience=experiences[0];experienceIds.push(experience.id);assert.equal(experience.preparation.length,2);assert.equal(experience.steps.length,3);assert.ok(experience.output);assert.ok(experience.indoorAlternative);assert.equal(experience.provenance,'editorial_activity');}
+ for(const id of ids){const guide=guideForTerm(id),experiences=experiencesForTerm(id);assert.ok(guide,id);assert.equal(guide.status,'published');assert.deepEqual(guide.sections.map(section=>section.id),['name','astronomy','culture','foodway']);assert.equal(experiences.length,1,id);const experience=experiences[0];experienceIds.push(experience.id);assert.equal(experience.preparation.length,2);assert.equal(experience.steps.length,3);assert.ok(experience.output);assert.ok(experience.indoorAlternative);assert.equal(experience.provenance,'editorial_activity');}
  assert.equal(new Set(experienceIds).size,24);
  assert.notEqual(experiencesForTerm('liqiu')[0].steps.join(' '),experiencesForTerm('shuangjiang')[0].steps.join(' '));
  assert.ok(guideForTerm('dongzhi'));assert.equal(experiencesForTerm('dongzhi').length,1);
