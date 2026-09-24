@@ -2,6 +2,42 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {knowledgeNodes,sources} from '../lib/editorial-content.mjs';
 import {publicSearch,relatedSearch} from '../lib/content-gate.mjs';
+import {projectKnowledge} from '../lib/knowledge-access.mjs';
+
+test('baseline natural-language questions lead to the intended published answer for a guest',()=>{
+ const guest=projectKnowledge({knowledgeNodes,sources},{status:'guest'});
+ const cases=[
+  ['I can only train twice a week','two-days-a-week'],
+  ['Can I work out two days a week','two-days-a-week'],
+  ['I can only go to the gym on weekends','two-days-a-week'],
+  ['How do I begin strength training','getting-started'],
+  ['Do I need weights to exercise at home','home-equipment'],
+  ['Can I do strength and cardio on the same day','strength-and-cardio'],
+  ['Will exercise help me lose fat','realistic-fat-loss'],
+  ['I missed workouts for a month how do I restart','restart-after-break'],
+  ['What can I do when my week gets busy','busy-week'],
+  ['How do I keep exercising consistently','staying-consistent'],
+  ['Is a ten minute workout worth doing','short-workouts'],
+  ['How do I start walking for exercise','walking-start'],
+  ['What should an everyday healthy meal include','balanced-meals'],
+  ['How do I read food labels','food-labels'],
+  ['How can I make a Chinese style balanced meal','wellness-meal-building'],
+  ['How do I try tai chi as a beginner','beginner-tai-chi'],
+  ['What is qigong and how is it different from tai chi','qigong-basics'],
+  ['How can I move more at my desk','desk-movement-breaks'],
+  ['Should I warm up before exercise','warm-up-cool-down'],
+  ['Do I need an exercise buddy','exercise-buddy'],
+ ];
+ for(const [question,expected] of cases)assert.equal(publicSearch(guest.knowledgeNodes,guest.sources,question)[0]?.slug,expected,question);
+});
+
+test('medical qualifiers are not stripped from otherwise matching activity and food questions',()=>{
+ for(const question of [
+  'Can I train twice a week after surgery?',
+  'Can I train twice a week while pregnant?',
+  'What healthy meal should I include for diabetes?',
+ ])assert.deepEqual(publicSearch(knowledgeNodes,sources,question),[],question);
+});
 
 test('supported everyday tasks retain a useful first answer across ordinary phrasings',()=>{
  for(const [question,expected] of [
