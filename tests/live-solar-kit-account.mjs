@@ -26,7 +26,7 @@ try{
  const {product,checkout_ready,test_mode}=catalog;
  assert.equal(checkout_ready,true);assert.equal(test_mode,true);assert.equal(product.amountCents,1400);assert.equal(product.files.length,4);
  const page=await (await expect(await fetch(base+'/guides/24-solar-terms-kit'),200,'product page')).text();
- assert.ok(page.includes(product.title));assert.ok(page.includes('Checkout opens securely with Stripe.'));assert.ok(page.includes('Print Edition'));assert.ok(page.includes('Mobile Edition'));
+ assert.ok(page.includes(product.title));assert.ok(page.includes('private delivery after checkout'));assert.ok(page.includes('Print Edition'));assert.ok(page.includes('Mobile Edition'));
  const checkout=await (await expect(await request('/api/commerce/checkout',{request_id:randomUUID(),immediate_delivery:true,product_id:product.id}),200,'Stripe Test checkout')).json();
  assert.equal(checkout.test_mode,true);assert.equal(new URL(checkout.url).origin,'https://checkout.stripe.com');
  const orderPath=`/api/commerce/orders/${checkout.order_id}`;
