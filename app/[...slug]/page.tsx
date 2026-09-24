@@ -18,7 +18,9 @@ type Props={params:Promise<{slug:string[]}>,searchParams:Promise<Record<string,s
 export async function generateMetadata({params}:Props){
  const path='/'+(await params).slug.join('/');
  if(isPrivate(path))return pageMetadata(path);
- const env=await runtimeEnv(),editorial=publicEditorial(await loadEditorialContent(env.DB));
+ const env=await runtimeEnv();
+ const [content,policies]=await Promise.all([loadEditorialContent(env.DB),loadKnowledgePolicies(env.DB)]);
+ const editorial=publicEditorial(content,{status:'guest'},policies);
  if(!routeMap.has(path)&&!editorial.knowledgeNodes.some(n=>path==='/answers/'+n.slug)&&!editorial.sources.some(s=>path==='/sources/'+s.id))notFound();
  return pageMetadata(path,editorial);
 }
