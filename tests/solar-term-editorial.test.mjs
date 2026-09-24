@@ -20,9 +20,10 @@ test('each solar term has a distinct, scoped regional account and foodway',()=>{
   const culture=guide.sections.find(section=>section.id==='culture');
   const food=guide.sections.find(section=>section.id==='foodway');
   assert.ok(culture&&food,guide.termId);
-  assert.equal(culture.body,editorial.context);
+  assert.equal(culture.body,editorial.readerStory);
   assert.equal(food.body,editorial.foodway);
   assert.ok(culture.body.length>140&&food.body.length>110,guide.termId);
+  assert.ok(editorial.context!==editorial.readerStory,guide.termId);
   assert.deepEqual(culture.sourceIds,[editorial.sourceId]);
   assert.deepEqual(food.sourceIds,[editorial.sourceId]);
   assert.ok(editorial.source.url.startsWith('https://'));
