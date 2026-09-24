@@ -1,0 +1,8 @@
+.home-faq{max-width:1344px;margin:auto;padding:72px 32px;border-top:1px solid var(--border);display:grid;grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);gap:72px}
+.home-faq h2{font-size:clamp(38px,4vw,56px);line-height:1}
+.home-faq details{padding:20px 0;border-bottom:1px solid var(--border)}
+.home-faq details:first-child{border-top:1px solid var(--border)}
+.home-faq summary{font-size:18px}
+.home-faq details p{max-width:680px;margin:12px 0 0;line-height:1.65}
+.home-faq details a{font-weight:600}
+@media(max-width:700px){.home-faq{grid-template-columns:1fr;gap:20px;padding:48px 24px}}
