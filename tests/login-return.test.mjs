@@ -6,6 +6,10 @@ test('consolidated member tabs survive login with a strict query allowlist',()=>
  for(const p of ['/app/progress?tab=plan','/app/progress?tab=activity','/app/progress?tab=reviews','/app/library?tab=saved','/app/library?tab=kits','/app/account?tab=membership','/app/account?tab=context','/app/account?tab=privacy'])assert.equal(loginReturnPath(p),p);
  for(const p of ['/app/progress?tab=unknown','/app/library?tab=kits&next=https://evil.example','/app/account?tab=privacy&admin=1'])assert.equal(loginReturnPath(p),null);
 });
+test('selected Stripe Test plan survives login without accepting an arbitrary redirect',()=>{
+ for(const plan of ['standard','plus'])assert.equal(loginReturnPath(`/pricing?plan=${plan}`),`/pricing?plan=${plan}`);
+ for(const value of ['/pricing?plan=free','/pricing?plan=standard&next=https://evil.example','//evil.example/pricing?plan=plus'])assert.equal(loginReturnPath(value),null);
+});
 test('article AI drafts return to the same checked answer without accepting arbitrary query redirects',()=>{
  assert.equal(loginReturnPath('/answers/strength-and-cardio'),'/answers/strength-and-cardio');
  assert.equal(loginReturnPath('/answers/strength-and-cardio?ask=1&article=strength-and-cardio'),'/answers/strength-and-cardio?ask=1&article=strength-and-cardio');
