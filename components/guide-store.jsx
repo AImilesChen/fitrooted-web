@@ -72,18 +72,30 @@ const productSamples={
    {kind:'review',label:'WEEK 12',image:'/images/shop/planning-progress-kit/sample/week-twelve-review.webp',alt:'Week twelve review for plan differences patterns unanswered questions and next decision',title:'End with a supported next decision',caption:'Compare plans and records, name a useful pattern and keep questions the data cannot answer visible.',file:'Weekly and Monthly Review Book',format:'PDF',pages:'Page 10 of 10'}
   ]
  }
+ ,
+ '24-solar-terms-kit':{
+  variant:'solar',
+  hero:[
+   {image:'/images/shop/24-solar-terms-kit/sample/print-3.jpg',alt:'Start of Spring opening page from the finished solar-term book'},
+   {image:'/images/shop/24-solar-terms-kit/sample/print-18.jpg',alt:'Qingtuan recipe page from the finished book'},
+   {image:'/images/shop/24-solar-terms-kit/sample/observation-3.jpg',alt:'Printable observation page from the included booklet'},
+  ],
+  previews:[],
+ }
 };
 const detailHeroSamples={
  'fat-loss-starter-kit':{image:'/images/shop/fat-loss-starter-kit/sample/core-question.webp',alt:'Core Guide page separating the starting question from the weight record',heading:'Start with a better question',source:'Core Guide · page 5 of 24',tone:'fat'},
  'beginner-strength-kit':{image:'/images/shop/beginner-strength-kit/sample/movement-categories.webp',alt:'Core Guide page introducing five strength movement categories',heading:'Learn the movement categories',source:'Core Guide · page 5 of 18',tone:'strength'},
  'consistency-restart-kit':{image:'/images/shop/consistency-restart-kit/sample/late-meeting-case.webp',alt:'Restart Scenario Playbook page following a late meeting through plan, event, backup and review',heading:'Follow a real interruption',source:'Restart Scenario Playbook · page 4 of 11',tone:'restart'},
  'planning-progress-kit':{image:'/images/shop/planning-progress-kit/sample/twelve-week-map.webp',alt:'12-Week Overview page mapping three four-week periods and their checkpoints',heading:'See the twelve-week structure',source:'12-Week Overview · page 2 of 4',tone:'planning'},
+ '24-solar-terms-kit':{image:'/images/shop/24-solar-terms-kit/sample/print-18.jpg',alt:'Qingtuan with red-bean filling recipe page from the final print book',heading:'Inspect a complete real recipe',source:'Main Book · Print Edition · page 18 of 77',tone:'solar'},
 };
 const outcomes={
  'fat-loss-starter-kit':[['Understand first','Separate fat-loss questions, activity choices, everyday food structure and realistic expectations using named public sources.'],['Build your own structure','Choose a main option, a smaller backup and a review question without turning examples into prescriptions.'],['Review real records','Use printable and digital trackers to record what happened, what got in the way and what to change next.']],
  'beginner-strength-kit':[['Choose where to begin','Compare home, gym and equipment routes before committing to a routine.'],['Learn movement categories','Use squat, hinge, push, pull and carry as clear learning labels with technique questions to take forward.'],['Review early practice','Record instruction, confidence and progress without treating heavier weight as the only useful outcome.']],
  'consistency-restart-kit':[['Name the real barrier','Separate time, access, confidence and recovery barriers before choosing a response.'],['Build a workable backup','Create a smaller useful option for busy weeks without framing it as punishment or failure.'],['Restart with evidence','Use scenarios and weekly records to change one part of the plan after a break.']],
  'planning-progress-kit':[['Plan a real week','Place intended activity into available time and define a backup before the week begins.'],['Keep records honest','Separate planned actions, completed activity and missing data in printable and digital logs.'],['Review one change','Use weekly and monthly checkpoints to decide what to keep, simplify or reschedule.']]
+ ,'24-solar-terms-kit':[['Read all 24 terms','Use illustrated chapters to understand each name, its regional context and the limits of local weather assumptions.'],['Cook with context','Explore 24 distinct modern recipes while keeping documented food customs separate from adaptations.'],['Observe your own place','Use the printable booklet and the separately verified 2026 calendar to record local conditions without inventing a tradition.']]
 };
 const paidProducts=publicProducts().filter(product=>product.amountCents>0);
 const money=product=>new Intl.NumberFormat('en-US',{style:'currency',currency:product.currency.toUpperCase()}).format(product.amountCents/100);
@@ -97,7 +109,7 @@ export function GuideStore({path='/guides'}){
  </section>;
 }
 
-function StoreHome(){return <><header className="store-heading"><span className="eyebrow">DIGITAL KITS · ONE-TIME PURCHASES</span><h1>Practical tools you can inspect before choosing.</h1><p>Each complete Kit combines explanation, worksheets, printable tools and an editable tracker. Stripe remains in test mode during this release.</p></header><p className="store-status">4 complete paid Kits · 1 free starter pack · AI membership sold separately</p><section className="store-product-grid" aria-label="Available digital Kits">{paidProducts.map(product=><ProductCard key={product.id} product={product}/>)}</section><FreeStarterPack/><StoreHelp/></>}
+function StoreHome(){return <><header className="store-heading"><span className="eyebrow">DIGITAL KITS · ONE-TIME PURCHASES</span><h1>Practical files you can inspect before choosing.</h1><p>See the exact files and real interior pages for every product. Stripe remains in test mode during this release.</p></header><p className="store-status">{paidProducts.length} paid digital Kits · 1 free starter pack · AI membership sold separately</p><section className="store-product-grid" aria-label="Available digital Kits">{paidProducts.map(product=><ProductCard key={product.id} product={product}/>)}</section><FreeStarterPack/><StoreHelp/></>}
 
 function ProductCard({product}){
  const count=stats(product),sample=productSamples[product.id];
@@ -111,7 +123,7 @@ function ProductCard({product}){
    {visual.map((item,index)=><img key={item.image} src={item.image} width="1489" height="2105" loading="lazy" decoding="async" alt={index===0?item.alt:''}/>)}
    <span aria-hidden="true">Inside the Kit · real pages</span>
   </Link>
-  <div className="store-card-content"><span className="eyebrow">{product.bestFor}</span><h2><Link href={`/guides/${product.slug}`}>{product.title}</Link></h2><p>{outcomes[product.id][0][1]}</p><div className="store-card-footer"><span>{count.pdfs} PDFs + {count.sheets} editable tracker</span><strong>{money(product)}</strong></div><Link className="button" href={`/guides/${product.slug}`}>Explore this Kit →</Link></div>
+  <div className="store-card-content"><span className="eyebrow">{product.bestFor}</span><h2><Link href={`/guides/${product.slug}`}>{product.title}</Link></h2><p>{outcomes[product.id][0][1]}</p><div className="store-card-footer"><span>{count.pdfs} PDFs{count.sheets?` + ${count.sheets} editable tracker`:''}</span><strong>{money(product)}</strong></div><Link className="button" href={`/guides/${product.slug}`}>Explore this Kit →</Link></div>
  </article>;
 }
 
@@ -122,7 +134,9 @@ function ProductDetail({product}){
   <div className="store-detail strength-detail"><ProductHero product={product} count={count}/><PdfCommerce product={product}/></div>
   <ProductFilePreviewGallery items={items} files={product.files} featuredFileIds={featuredPreviewFileIds[product.id]} productTitle={product.title}/>
   <section className="store-included"><h2>What this Kit helps you do</h2><div className="store-columns">{outcomes[product.id].map(([title,text])=><div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div></section>
-  <MemberAdvantage sections={product.sections.length}/><FreeStarterPack/><StoreHelp/>
+  {product.sections.length>0&&<MemberAdvantage sections={product.sections.length}/>}
+  {product.id==='24-solar-terms-kit'?<section className="store-free-pack"><div><span className="eyebrow">FREE · EXPLORE BEFORE CHOOSING</span><h2>Browse the 24 Solar Terms online</h2><p>Read the free term guides and related recipes to see how FitRooted separates seasonal traditions from modern cooking.</p></div><Link className="button secondary" href="/knowledge/chinese-wellness/seasons">Explore the seasons →</Link></section>:<FreeStarterPack/>}
+  <StoreHelp/>
  </>;
 }
 
@@ -130,7 +144,7 @@ function ProductHero({product,count}){
  const visual=detailHeroSamples[product.id];
  return <div className={`store-unified-hero store-unified-hero-${visual.tone}`} role="group" aria-label={`${product.title} previewed with one real PDF page`}>
   <div className="store-unified-hero-art"><img src={visual.image} width="1489" height="2105" loading="eager" fetchPriority="high" decoding="async" alt={visual.alt}/><div className="store-unified-hero-context"><span className="eyebrow">REAL PAGE · INSIDE THE KIT</span><strong>{visual.heading}</strong><small>{visual.source}</small><a href="#preview-heading">Explore more samples ↓</a></div></div>
-  <div className="store-unified-hero-facts"><strong>{count.pdfs} PDFs <span aria-hidden="true">·</span> {count.sheets} editable tracker</strong><span>Digital files · private delivery after test payment</span></div>
+  <div className="store-unified-hero-facts"><strong>{count.pdfs} PDFs{count.sheets>0&&<> <span aria-hidden="true">·</span> {count.sheets} editable tracker</>}</strong><span>Digital files · private delivery after test payment</span></div>
  </div>;
 }
 

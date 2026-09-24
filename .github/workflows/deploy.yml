@@ -29,6 +29,25 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Upload and verify private solar-term Test files
+        shell: bash
+        run: |
+          set -euo pipefail
+          bucket=fitrooted-private-kits
+          if ! npx wrangler r2 bucket list | grep -Fq "$bucket"; then
+            npx wrangler r2 bucket create "$bucket"
+          fi
+          for file in product-assets/private/24-solar-terms-kit/1.0/*.pdf; do
+            name=$(basename "$file")
+            key="$bucket/24-solar-terms-kit/1.0/$name"
+            npx wrangler r2 object put "$key" --file "$file" --content-type application/pdf --remote
+            npx wrangler r2 object get "$key" --file "/tmp/$name" --remote
+            cmp "$file" "/tmp/$name"
+            rm "/tmp/$name"
+          done
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - run: npm run cf:build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
@@ -72,6 +91,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - name: Verify signed-in solar-term records end to end
         run: node tests/live-term-records-account.mjs
+        env:
+          TEST_URL: https://fitrooted-web.chenminjian08.workers.dev
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify solar-term Kit checkout and private downloads
+        run: node tests/live-solar-kit-account.mjs
         env:
           TEST_URL: https://fitrooted-web.chenminjian08.workers.dev
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

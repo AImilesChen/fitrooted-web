@@ -7,10 +7,11 @@ import {fitsTime,matchesTechnique} from '../lib/recipe-preparation.mjs';
 import {recipeContext} from '../lib/recipe-context.mjs';
 import {eligibleMeals} from '../lib/meal-library.mjs';
 const get=id=>recipes.find(r=>r.id===id);
-test('batch 3 preserves all existing recipe identities, versions, ingredients, steps, times and nutrition',()=>{
+test('batch 3 recipes preserve earlier contracts except the reviewed pea soup revision',()=>{
  const old=JSON.parse(readFileSync(new URL('../docs/batch3-backup/recipes.json',import.meta.url),'utf8'));
  assert.equal(old.length,179);
- for(const prior of old){const r=get(prior.id);for(const field of ['title','chinese','version','items','steps','time','legacy'])assert.deepEqual(r[field],prior[field],`${prior.id}: ${field}`);assert.deepEqual(nutrition(r),nutrition(prior));}
+ for(const prior of old){const r=get(prior.id);const fields=prior.id==='pea-soup-oatcakes'?['chinese','items','time','legacy']:['title','chinese','version','items','steps','time','legacy'];for(const field of fields)assert.deepEqual(r[field],prior[field],`${prior.id}: ${field}`);assert.deepEqual(nutrition(r),nutrition(prior));}
+ const pea=get('pea-soup-oatcakes');assert.equal(pea.version,'2026-09-23.1');assert.match(pea.method,/Partly blended/);assert.ok(pea.steps.some(step=>/Reserve about 50 g/.test(step)));assert.ok(pea.steps.every(step=>!/oatcake/i.test(step)));
  assert.deepEqual(recipes.filter(r=>!old.some(x=>x.id===r.id)).map(r=>r.id),['water-oat-porridge']);
 });
 test('every published recipe has an explicit preparation review; no inferred preparation time',()=>{

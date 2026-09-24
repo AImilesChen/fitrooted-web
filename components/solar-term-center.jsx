@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
 import {ArrowRight,BookmarkSimple,BookOpen,CalendarBlank,CircleNotch,CloudRain,House,Leaf,LinkSimple,MapPin,Notebook,Sun,Trash} from '@phosphor-icons/react';
 import {currentAndNextTerm,experiencesForTerm,formatTermOccurrence,guideForTerm,linksForTerm,occurrenceCalendar,solarTerms,solarTermSources,termDisplayTimezones} from '../lib/solar-terms.mjs';
+import foodwayMap from '../lib/solar-term-foodway-map.json' with {type:'json'};
 import {recipes} from '../lib/wellness-meals.mjs';
 
 const base='/knowledge/chinese-wellness';
@@ -48,8 +49,8 @@ function SelectedPreview({termId,calendar,home=false,environment='skip',timeZone
 
 function RelatedTermContent({termId}){
  const links=linksForTerm(termId,(type,id)=>type==='recipe'&&recipes.some(recipe=>recipe.id===id));
- if(!links.length)return null;
- return <section className="term-related"><span className="eyebrow">REVIEWED MODERN CONNECTIONS</span><h2>Continue with a related FitRooted idea.</h2><p>These links are editorial suggestions for seasonal browsing. They are not labelled as traditional solar-term foods and do not change a saved menu.</p><div>{links.map(link=>{const recipe=recipes.find(item=>item.id===link.contentId);return <article key={link.contentType+link.contentId}><h3>{recipe?.title||link.contentId}</h3><p>{link.reason}</p><Link href={base+'/recipes/'+link.contentId}>Open recipe and cooking steps <ArrowRight aria-hidden="true"/></Link></article>})}</div></section>;
+ const book=foodwayMap.find(row=>row.termId===termId);
+ return <section className="term-related"><span className="eyebrow">CONTINUE WITH FOOD & CULTURE</span><h2>Read this term in more depth.</h2><p>The complete digital book has a separate, illustrated chapter for each term. Its modern recipe is clearly distinguished from the regional foodway described in the chapter.</p><div><article><h3>In the book: {book?.bookDishCandidate}</h3><p>Chapter {book?.pdfChapter} includes cultural context, the full recipe and an observation to try where you live.</p><Link href="/guides/24-solar-terms-kit">See the real book pages and file list <ArrowRight aria-hidden="true"/></Link></article>{links.map(link=>{const recipe=recipes.find(item=>item.id===link.contentId);return <article key={link.contentType+link.contentId}><h3>Free online variant: {recipe?.title||link.contentId}</h3><p>{link.reason}</p><Link href={base+'/recipes/'+link.contentId}>Open the separate online recipe <ArrowRight aria-hidden="true"/></Link></article>})}</div></section>;
 }
 
 function EnvironmentPicker({environment,onChange}){const choice=environmentOptions[environment];return <section className="term-environment"><div><span className="eyebrow">OPTIONAL LOCAL ADAPTATION</span><h2>What are your surroundings like?</h2><p>This changes only the way you try an activity and what is stored with your own note. It does not rename the Chinese term, alter the culture guide, detect your weather or infer your location.</p></div><div><div className="term-environment-options">{Object.entries(environmentOptions).map(([id,item])=><button key={id} aria-pressed={environment===id} onClick={()=>onChange(id)}>{id==='wet'?<CloudRain aria-hidden="true"/>:id==='skip'?<House aria-hidden="true"/>:id==='warm'?<Sun aria-hidden="true"/>:<Leaf aria-hidden="true"/>}{item.label}</button>)}</div><p className="term-environment-result" role="status"><MapPin aria-hidden="true"/>{choice.text}</p></div></section>}

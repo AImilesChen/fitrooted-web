@@ -5,6 +5,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 const dimensions={width:1489,height:2105};
 const groups=[
  ['Read and choose',['start_here','guide','applied_guide','overview','knowledge_map','playbook']],
+ ['Reading editions and dates',['mobile_edition','calendar']],
  ['Workbooks and plans',['workbook','restart_workbook','starter_sheets','planner','reference_cards']],
  ['Records and reviews',['tracker','learning_log','review','decision_log','activity_log','cardio_log']],
  ['Other included formats',['complete_edition','print_pack','spreadsheet']],
@@ -14,14 +15,14 @@ function PreviewImage({image,onOpen}){
  const [failed,setFailed]=useState(false),[retry,setRetry]=useState(0);
  const src=retry?`${image.src}?retry=${retry}`:image.src;
  if(failed)return <div className="strength-image-fallback" role="status"><strong>Preview could not load</strong><span>The file details remain available below.</span><button type="button" onClick={()=>{setFailed(false);setRetry(value=>value+1)}}>Try image again</button></div>;
- const content=<><img src={src} {...dimensions} loading="lazy" decoding="async" alt={image.alt} onError={()=>setFailed(true)}/>{onOpen&&<span className="strength-image-zoom" aria-hidden="true">View sample ↗</span>}</>;
+ const content=<><img src={src} width={image.width||dimensions.width} height={image.height||dimensions.height} loading="lazy" decoding="async" alt={image.alt} onError={()=>setFailed(true)}/>{onOpen&&<span className="strength-image-zoom" aria-hidden="true">View sample ↗</span>}</>;
  return onOpen?<button type="button" className="strength-image-button" onClick={onOpen} aria-label={`Open ${image.alt}`}>{content}</button>:<div className="strength-image-static">{content}</div>;
 }
 
 function samplesByFile(items){
  const result=new Map();
  for(const item of items){
-  const images=item.images||[{src:item.image,alt:item.alt}];
+  const images=item.images||[{src:item.image,alt:item.alt,width:item.width,height:item.height}];
   const firstPage=Number(item.pages?.match(/\d+/)?.[0])||1;
   images.forEach((image,index)=>{
    const pageNumber=images.length>1?Number(item.pages?.match(/\d+/g)?.[index])||firstPage:firstPage;
@@ -86,11 +87,11 @@ export function ProductFilePreviewGallery({items,files,featuredFileIds=[],produc
 
  return <section className="store-preview-section store-preview-refresh" aria-labelledby="preview-heading">
   <span className="eyebrow">LOOK INSIDE · REAL FILES</span>
-  <h2 id="preview-heading">Explore three more real pages.</h2>
-  <p>The single page above introduces the Kit. These three samples come from other PDFs; open the full list to inspect all {previewablePdfs} original PDFs with their own samples.</p>
+  <h2 id="preview-heading">Explore more real pages.</h2>
+  <p>The single page above introduces the Kit. These samples are labelled with their source files; open the full list to inspect all {previewablePdfs} PDFs with their own pages.</p>
   <div className="store-featured-previews">
    {featured.map(item=>{
-    const image=item.images?.[0]||{src:item.image,alt:item.alt};
+    const image=item.images?.[0]||{src:item.image,alt:item.alt,width:item.width,height:item.height};
     const file=fileById.get(item.fileId);
     const index=(pagesByFile.get(item.fileId)||[]).findIndex(page=>page.src===image.src);
     return <article className="store-featured-preview" key={item.fileId}>
@@ -99,7 +100,7 @@ export function ProductFilePreviewGallery({items,files,featuredFileIds=[],produc
     </article>;
    })}
   </div>
-  <details className="store-all-files"><summary>See all files and PDF samples <span>{previewablePdfs} PDF previews · {files.length} files total</span></summary>
+  <details className="store-all-files"><summary>See all files and PDF samples <span>{previewablePdfs} PDFs with samples · {files.length} files total</span></summary>
    <div className="store-file-groups">
     {groups.map(([groupTitle,roles])=>{
      const groupFiles=files.filter(file=>roles.includes(file.role));

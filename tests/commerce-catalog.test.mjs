@@ -11,8 +11,8 @@ const files=()=>readdirSync(migrations).filter(name=>name.endsWith('.sql')).sort
 const apply=(db,names)=>{for(const name of names)db.exec(readFileSync(new URL(name,migrations),'utf8'));};
 
 test('catalog publishes only deliverable or previewable products and never exposes planned shells',()=>{
- assert.equal(commerceCatalog.length,7);
- assert.deepEqual(publicProducts().map(product=>product.id),['free-fat-loss-starter-pack','fat-loss-starter-kit','beginner-strength-kit','consistency-restart-kit','planning-progress-kit']);
+ assert.equal(commerceCatalog.length,8);
+ assert.deepEqual(publicProducts().map(product=>product.id),['free-fat-loss-starter-pack','fat-loss-starter-kit','beginner-strength-kit','consistency-restart-kit','planning-progress-kit','24-solar-terms-kit']);
  assert.ok(publicProducts().every(product=>product.status!=='planned'));
  const bundle=commerceCatalog.find(product=>product.kind==='bundle');
  assert.equal(bundle.visibility,'hidden');
@@ -59,10 +59,10 @@ test('three additional paid Kits have complete verified private assets and Strip
  }
 });
 
-test('public catalog API exposes the free pack and four complete preview Kits without requiring an account',async()=>{
+test('public catalog API exposes the free pack and five complete preview Kits without requiring an account',async()=>{
  const response=await handlePdfCommerce(new Request('https://fitrooted.com/api/commerce/catalog'),{}),body=await response.json();
  assert.equal(response.status,200);
- assert.deepEqual(body.products.map(product=>product.id),['free-fat-loss-starter-pack','fat-loss-starter-kit','beginner-strength-kit','consistency-restart-kit','planning-progress-kit']);
+ assert.deepEqual(body.products.map(product=>product.id),['free-fat-loss-starter-pack','fat-loss-starter-kit','beginner-strength-kit','consistency-restart-kit','planning-progress-kit','24-solar-terms-kit']);
  assert.equal(body.free_pack.sampleUrl,'/downloads/free-fat-loss-starter-pack-v1.pdf');
  assert.equal(body.products.some(product=>product.status==='planned'),false);
 });

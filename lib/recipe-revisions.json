@@ -290,18 +290,20 @@
     "visual": "Four golden tofu oat patties with fine carrot flecks on a white plate, no broccoli or rice"
   },
   "pea-soup-oatcakes": {
-    "title": "Pea and tofu soup",
+    "title": "Pea and tofu soup with tender pieces",
     "chinese": "豌豆豆腐羹",
+    "method": "Partly blended soup",
+    "version": "2026-09-23.1",
     "remove": [
       "oats"
     ],
     "steps": [
-      "Prepare tofu following its package and weigh the steamed edible portion.",
-      "Cook peas in 300 ml water per serving according to their package until thoroughly cooked.",
-      "Add tofu and measured oil and heat until steaming hot. Remove from heat and blend carefully with a stick blender, keeping its head submerged.",
-      "Adjust with hot water if needed, return to gentle heat and serve when hot throughout."
+      "Prepare tofu following its package and weigh the steamed edible portion. Reserve about 50 g in small cubes per serving.",
+      "Cook peas in 300 ml water per serving according to their package until thoroughly cooked. Reserve a spoonful of cooked peas per serving.",
+      "Add the remaining tofu and measured oil to the peas and heat until steaming hot. Remove from heat and blend carefully with a stick blender, keeping its head submerged.",
+      "Add the reserved tofu cubes and peas. Return to gentle heat until the pieces are steaming hot; adjust thickness with hot water and serve."
     ],
-    "visual": "Smooth bright green pea and tofu soup in a white bowl, no bread cakes or garnish"
+    "visual": "Bright green blended pea-tofu soup with a small amount of the same fully cooked peas and pale steamed tofu cubes left visible; no oatcakes, cream or garnish"
   },
   "spinach-rice-cakes": {
     "title": "Spinach rice cakes",

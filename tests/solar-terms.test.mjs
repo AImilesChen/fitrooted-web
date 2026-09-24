@@ -46,7 +46,7 @@ test('current and next use verified adjacent years and never use approximate mon
 test('all terms publish sourced guides, distinct experiences and reviewed editorial links',()=>{
  const guide=guideForTerm('qiufen');assert.equal(guide.status,'published');assert.ok(guide.sections.some(section=>section.id==='astronomy'&&section.sourceIds.includes('nasa-equinox')));assert.match(guide.regionNote,/Southern Hemisphere/);assert.match(guide.contentLinkStatus,/modern editorial inspiration/);
  const experiences=experiencesForTerm('qiufen');assert.equal(experiences.length,1);assert.equal(experiences[0].provenance,'editorial_activity');assert.equal(experiences[0].steps.length,3);assert.match(experiences[0].safety,/not look directly at the Sun/);
- assert.equal(termGuides.length,24);assert.equal(termContentLinks.length,24);assert.equal(linksForTerm('qiufen',()=>true).length,1);
+ assert.equal(termGuides.length,24);assert.equal(termContentLinks.length,11);assert.equal(linksForTerm('qiufen',()=>true).length,1);assert.equal(linksForTerm('qingming',()=>true).length,0);
  assert.equal(validateTermContentLink({termId:'qiufen',contentType:'recipe',contentId:'steamed-pear',relationship:'documented_tradition',reason:'No evidence',status:'published'}),false);
  const reviewedLink={termId:'qiufen',contentType:'recipe',contentId:'steamed-pear',relationship:'editorial_inspiration',reason:'Reviewed modern theme, not a traditional food.',status:'published'};
  assert.equal(validateTermContentLink(reviewedLink),false);assert.equal(validateTermContentLink(reviewedLink,(type,id)=>type==='recipe'&&id==='steamed-pear'),true);

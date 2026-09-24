@@ -77,7 +77,7 @@ test('empty weeks, legacy menus, per-dish bounds and shopping validation are exp
  const invalid=emptyDishWeek();invalid[0][0]=[{id:'not-real',servings:1}];assert.throws(()=>validateDishes(invalid,recipes));invalid[0][0]=[{id:'garlic-broccoli',servings:0}];assert.throws(()=>validateDishes(invalid,recipes));invalid[0][0]=[{id:'garlic-broccoli',servings:1},{id:'garlic-broccoli',servings:2}];assert.throws(()=>validateDishes(invalid,recipes));assert.throws(()=>validateShopping({rice:{state:'invalid',grams:10}}));
 });
 test('standalone revisions remove accompaniments from nutrition and retain versioned images',()=>{
- for(const id of ['mushroom-steamed-chicken','ginger-steamed-fish','broccoli-beef-rice','tomato-egg','cabbage-tofu']){const r=recipes.find(x=>x.id===id);assert.ok(!r.items.some(([k])=>k==='rice'));assert.ok(!r.title.includes('with rice'));assert.ok(r.image.endsWith('-dish'));assert.equal(r.version,'2026-09-13.4');}
+ for(const id of ['mushroom-steamed-chicken','ginger-steamed-fish','broccoli-beef-rice','tomato-egg','cabbage-tofu']){const r=recipes.find(x=>x.id===id);assert.ok(!r.items.some(([k])=>k==='rice'));assert.ok(!r.title.includes('with rice'));assert.ok(r.image.endsWith('-dish')||id==='mushroom-steamed-chicken'&&r.image==='mushroom-steamed-chicken-v2');assert.equal(r.version,'2026-09-13.4');}
  const egg=recipes.find(x=>x.id==='steamed-egg-breakfast');assert.deepEqual(egg.items,[['egg',100]]);
  assert.ok(recipes.find(x=>x.id==='shrimp-egg-rice').items.some(([k])=>k==='rice'));
 });

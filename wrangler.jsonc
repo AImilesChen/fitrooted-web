@@ -19,6 +19,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_KITS",
+      "bucket_name": "fitrooted-private-kits"
+    }
+  ],
   "vars": {
     "SITE_URL": "https://fitrooted.com",
     "AUTH_ENABLED": "true",
