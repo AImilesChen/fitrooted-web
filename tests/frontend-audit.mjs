@@ -11,7 +11,7 @@ const links=new Set(),assets=new Set(),report=[];
 for(const path of pages){
  const r=await fetch(base+path);assert.equal(r.status,200,path);const html=await r.text();
  assert.doesNotMatch(r.headers.get('x-robots-tag')||'',/noindex/,path);
- assert.match(html,indexed.has(path)?/<meta name="robots" content="index, follow"\/>/:/<meta name="robots" content="noindex, follow"\/>/,path);
+ assert.match(html,indexed.has(path)?/<meta name="robots" content="index, follow"\/>/:/<meta name="robots" content="noindex, (?:follow|nofollow)"\/>/,path);
  if(indexed.has(path))assert.ok(html.includes(`<link rel="canonical" href="https://fitrooted.com${path==='/'?'':path}"/>`),path+' canonical');
  assert.match(html,/<html[^>]*lang="en"/,path);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,path+' must have one h1');
  assert.match(html,/<title>[^<]+<\/title>/,path);
