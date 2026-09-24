@@ -21,9 +21,9 @@
 .membership-task-note{display:flex;flex-direction:column;margin-top:22px;padding:16px 0;border-top:1px solid var(--border)}
 .membership-task-note strong{font-size:24px}
 .membership-task-note small{margin-top:5px}
-.membership-plan-grid article>.button{justify-content:center;margin:12px 0 8px;min-height:52px;text-align:center}
-.membership-checkout-note{display:block;min-height:42px;color:var(--muted)}
-.membership-plan-grid ul{display:grid;align-content:start;gap:14px;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--border);list-style:none}
+.membership-plan-grid article>.button{justify-content:center;margin-top:auto;min-height:52px;text-align:center}
+.membership-checkout-note{display:block;min-height:42px;margin:0 0 12px;color:var(--muted)}
+.membership-plan-grid ul{display:grid;align-content:start;gap:14px;margin:0 0 24px;padding:20px 0 0;border-top:1px solid var(--border);list-style:none}
 .membership-plan-grid li{display:flex;align-items:flex-start;gap:10px}
 .membership-plan-grid li svg{flex:none;margin-top:2px;color:var(--brand)}
 .membership-plan-grid li span{display:block}

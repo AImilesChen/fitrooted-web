@@ -8,7 +8,7 @@ import './membership-pricing.css';
 
 const icons={knowledge:BookOpen,coach:Brain,plan:Path,review:CalendarCheck,kits:Storefront};
 const pendingKey='fitrooted-pricing-checkout-plan';
-const displayedPlans=['standard','plus','free'].map(id=>membershipPlans.find(plan=>plan.id===id));
+const displayedPlans=['free','standard','plus'].map(id=>membershipPlans.find(plan=>plan.id===id));
 
 export default function MembershipPricing(){
  const [busyPlan,setBusyPlan]=useState(''),[error,setError]=useState(''),[existing,setExisting]=useState(false);
@@ -48,9 +48,9 @@ export default function MembershipPricing(){
   <section className="membership-plans" aria-labelledby="membership-plans-title"><header><span className="eyebrow">CHOOSE YOUR PLAN</span><h2 id="membership-plans-title">Same complete system. Choose your AI allowance.</h2><p>Standard and Plus include the same member features. Select a plan here to continue to checkout.</p></header>
    {(error||existing)&&<div className="membership-checkout-status" role={error?'alert':'status'}>{error&&<p>{error}</p>}{existing&&<p>You already have a subscription or an open checkout. <Link href="/app/account?tab=membership">Review Membership in your account →</Link></p>}</div>}
    <div className="membership-plan-grid">{displayedPlans.map(plan=><article className={`plan-${plan.id}${plan.id==='standard'?' is-featured':''}`} key={plan.id}><span className="eyebrow">{plan.name}</span><p className="membership-price">{plan.price}<small>{plan.period}</small></p><h3>{plan.description}</h3><p className="membership-audience">{plan.audience}</p><div className="membership-task-note"><strong>{plan.taskLimit} AI tasks</strong><span>{plan.id==='free'?'plus one Weekly AI Review':`per ${plan.taskPeriod}`}</span>{plan.usageHint&&<small>{plan.usageHint}</small>}</div>
-    {plan.id==='free'?<Link className="button secondary" href={plan.href}>{plan.cta} <ArrowRight/></Link>:<button className={'button '+(plan.id==='standard'?'':'secondary')} type="button" disabled={!!busyPlan} onClick={()=>choose(plan.id)}>{busyPlan===plan.id?'Opening checkout…':`Choose ${plan.name}`} <ArrowRight/></button>}
-    {plan.id!=='free'&&<small className="membership-checkout-note">Monthly renewal can be managed or cancelled in your account.</small>}
     <ul>{plan.id==='free'?<><li><CheckCircle/><span><strong>Three complete member Knowledge samples</strong><small>Read the full answer, practical steps and sources.</small></span></li><li><CheckCircle/><span><strong>Five lifetime AI tasks</strong><small>Use them for questions or record previews.</small></span></li><li><CheckCircle/><span><strong>One Weekly AI Review</strong><small>Inspect one reviewable plan adjustment.</small></span></li><li><CheckCircle/><span><strong>Account tools remain available</strong><small>Save Knowledge and keep manual records.</small></span></li></>:membershipBenefits.map(benefit=><li key={benefit.id}><CheckCircle/><span><strong>{benefit.label}</strong><small>{benefit.planCopy}</small></span></li>)}</ul>
+    {plan.id!=='free'&&<small className="membership-checkout-note">Monthly renewal can be managed or cancelled in your account.</small>}
+    {plan.id==='free'?<Link className="button secondary" href={plan.href}>{plan.cta} <ArrowRight/></Link>:<button className={'button '+(plan.id==='standard'?'':'secondary')} type="button" disabled={!!busyPlan} onClick={()=>choose(plan.id)}>{busyPlan===plan.id?'Opening checkout…':`Choose ${plan.name}`} <ArrowRight/></button>}
    </article>)}</div>
   </section>
 
