@@ -63,6 +63,14 @@ test('default Knowledge tiers keep an acquisition layer and make member depth th
  assert.equal(trial.knowledgeNodes.filter(item=>item.access_state==='full'&&item.access_tier!=='public').length,3);
 });
 
+test('a published article without a policy is member-only by default',()=>{
+ const article={...knowledgeNodes[0],id:'new-unclassified',slug:'new-unclassified'};
+ const guest=projectKnowledge({knowledgeNodes:[article],sources},{status:'guest'}).knowledgeNodes[0];
+ assert.equal(guest.access_tier,'member');
+ assert.equal(guest.access_state,'locked');
+ assert.equal(guest.sections,undefined);
+});
+
 test('viewer state comes from server-side account and subscription records',async()=>{
  const DB=dbAdapter(),now=Math.floor(Date.now()/1000);
  DB.sql.prepare('INSERT INTO users(id,google_sub,email,created_at,adult_confirmed_at,consent_version) VALUES(?,?,?,?,?,?)').run('trial','trial','trial@example.com',new Date().toISOString(),new Date().toISOString(),'2026-09-07');
