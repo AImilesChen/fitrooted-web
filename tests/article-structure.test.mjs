@@ -21,7 +21,7 @@ test('enhanced depth is preserved while every other answer uses the standard str
  const answerPage=component.slice(component.indexOf('export function AnswerPage'),component.indexOf('export function SourceLibrary'));
  assert.match(component,/function StandardPracticalAnswer/);
  assert.match(answerPage,/practicalGuide\?<PracticalAnswerGuide guide=\{practicalGuide\}\/>:<StandardPracticalAnswer item=\{item\}\/>/);
- assert.equal(Object.keys(enhancedArticleGuides).length,20);
+ assert.equal(Object.keys(enhancedArticleGuides).length,31);
 
  const positions=['<StandardPracticalAnswer','id="details"','id="common-mistake"','<KnowledgeActionCard','<ArticleAiFollowup','<ArticleSourceRegister'].map(token=>answerPage.indexOf(token));
  assert.ok(positions.every(position=>position>=0),'article structure is missing a required section');

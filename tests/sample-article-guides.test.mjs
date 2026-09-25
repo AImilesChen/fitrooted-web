@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {knowledgeNodes} from '../lib/editorial-content.mjs';
 import {enhancedArticleGuides} from '../lib/enhanced-article-guides.mjs';
 
-const expectedSlugs=['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually','restart-after-break','strength-and-cardio','balanced-meals','stretching-role','beginner-tai-chi','qigong-basics','wellness-in-routine','wellness-class-check','wellness-evening-routine','wellness-meal-building','wellness-soups-rice','wellness-meal-prep'];
+const expectedSlugs=['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually','restart-after-break','strength-and-cardio','balanced-meals','stretching-role','beginner-tai-chi','qigong-basics','wellness-in-routine','wellness-class-check','wellness-evening-routine','wellness-meal-building','wellness-soups-rice','wellness-meal-prep','walking-start','measure-effort','exercise-buddy','track-without-weight','food-labels','choose-enjoyable-exercise','warm-up-cool-down','desk-movement-breaks','wellness-baduanjin','wellness-short-break','wellness-desk-prompts'];
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 
 test('enhanced answers contain a complete practical guide',async()=>{
@@ -32,6 +32,10 @@ test('enhanced answers contain a complete practical guide',async()=>{
   if(guide.caseImage){
    const image=await stat(projectRoot+'public/'+guide.caseImage.slice(1));
    assert.ok(image.size>50_000,`${slug} case illustration is missing or unexpectedly small`);
+  }
+  if(guide.anchor?.href?.startsWith('/answers/')){
+   const target=guide.anchor.href.slice('/answers/'.length);
+   assert.ok(articles.has(target),`${slug} links to a missing answer: ${target}`);
   }
  }
 });
