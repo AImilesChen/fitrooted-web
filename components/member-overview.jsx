@@ -36,7 +36,7 @@ export default function MemberOverview({data}){
     <ActionLink item={overview.nextStep} className="button"/>
    </div>
    <figure className="overview-hero-visual">
-    <Image src="/images/knowledge/case-busy-week.webp" alt="A person moves from a busy schedule to a manageable home activity and records the next plan" width={1200} height={600} sizes="(max-width: 900px) 100vw, 42vw" priority/>
+    <Image src="/images/knowledge/case-busy-week.webp" alt="A person moves from a busy schedule to a manageable home activity and records the next plan" width={1200} height={600} sizes="(max-width: 900px) 100vw, 42vw" priority unoptimized/>
     <figcaption>Start with real life. Try what fits. Record enough to make the next week easier.</figcaption>
    </figure>
   </section>
