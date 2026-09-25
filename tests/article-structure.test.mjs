@@ -16,12 +16,12 @@ test('every complete answer can enter the practical article structure',()=>{
  }
 });
 
-test('sample depth is preserved while every other answer uses the standard structure',async()=>{
+test('enhanced depth is preserved while every other answer uses the standard structure',async()=>{
  const component=await readFile(new URL('../components/knowledge.jsx',import.meta.url),'utf8');
  const answerPage=component.slice(component.indexOf('export function AnswerPage'),component.indexOf('export function SourceLibrary'));
  assert.match(component,/function StandardPracticalAnswer/);
  assert.match(answerPage,/practicalGuide\?<PracticalAnswerGuide guide=\{practicalGuide\}\/>:<StandardPracticalAnswer item=\{item\}\/>/);
- assert.deepEqual(Object.keys(sampleArticleGuides),['getting-started','short-workouts','staying-consistent']);
+ assert.deepEqual(Object.keys(sampleArticleGuides),['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually']);
 
  const positions=['<StandardPracticalAnswer','id="details"','id="common-mistake"','<KnowledgeActionCard','<ArticleAiFollowup','<ArticleSourceRegister'].map(token=>answerPage.indexOf(token));
  assert.ok(positions.every(position=>position>=0),'article structure is missing a required section');

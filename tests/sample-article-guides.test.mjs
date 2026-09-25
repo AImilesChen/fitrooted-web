@@ -5,10 +5,10 @@ import {fileURLToPath} from 'node:url';
 import {knowledgeNodes} from '../lib/editorial-content.mjs';
 import {sampleArticleGuides} from '../lib/sample-article-guides.mjs';
 
-const expectedSlugs=['getting-started','short-workouts','staying-consistent'];
+const expectedSlugs=['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually'];
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 
-test('the three sample answers contain a complete practical guide',async()=>{
+test('enhanced answers contain a complete practical guide',async()=>{
  assert.deepEqual(Object.keys(sampleArticleGuides),expectedSlugs);
  const articles=new Map(knowledgeNodes.map(article=>[article.slug,article]));
 
@@ -34,7 +34,7 @@ test('the three sample answers contain a complete practical guide',async()=>{
  }
 });
 
-test('sample answers lead with guidance and keep evidence available later',async()=>{
+test('enhanced answers lead with guidance and keep evidence available later',async()=>{
  const component=await readFile(new URL('../components/knowledge.jsx',import.meta.url),'utf8');
  assert.match(component,/function PracticalAnswerGuide/);
  assert.match(component,/id="next-steps"/);
