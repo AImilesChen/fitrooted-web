@@ -88,7 +88,7 @@ export function ProductFilePreviewGallery({items,files,featuredFileIds=[],produc
  return <section className="store-preview-section store-preview-refresh" aria-labelledby="preview-heading">
   <span className="eyebrow">LOOK INSIDE · REAL FILES</span>
   <h2 id="preview-heading">Explore more real pages.</h2>
-  <p>The single page above introduces the Kit. These samples are labelled with their source files; open the full list to inspect all {previewablePdfs} PDFs with their own pages.</p>
+  <p>The single page above introduces the Kit. These samples are labelled with their source files; open the full list to inspect samples from {previewablePdfs} of the {files.filter(file=>file.format==='PDF').length} PDFs.</p>
   <div className="store-featured-previews">
    {featured.map(item=>{
     const image=item.images?.[0]||{src:item.image,alt:item.alt,width:item.width,height:item.height};

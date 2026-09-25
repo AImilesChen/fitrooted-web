@@ -13,7 +13,7 @@ function HeaderAccount({account}){
 }
 
 export default function SiteHeader({account}){
- const pathname=usePathname()||'/',[open,setOpen]=useState(false),header=useRef(null),menuButton=useRef(null);
+ const pathname=usePathname()||'/',[open,setOpen]=useState(false),[expandedMenus,setExpandedMenus]=useState({}),header=useRef(null),menuButton=useRef(null);
  const closeDropdowns=except=>{header.current?.querySelectorAll('.site-nav-menu[open]').forEach(item=>{if(item!==except)item.open=false;});};
  useEffect(()=>{const click=event=>{if(!header.current?.contains(event.target)){setOpen(false);closeDropdowns();}},key=event=>{if(event.key==='Escape'){setOpen(false);closeDropdowns();menuButton.current?.focus();}};document.addEventListener('pointerdown',click);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',click);document.removeEventListener('keydown',key);};},[]);
  const closeAll=()=>{setOpen(false);closeDropdowns();};
@@ -21,9 +21,9 @@ export default function SiteHeader({account}){
   <Link className="brand" href="/" onClick={closeAll}>FitRooted</Link>
   <button ref={menuButton} className="mobile-menu" type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="primary-nav">{open?<X size={25}/>:<List size={25}/>}</button>
   <nav id="primary-nav" className={'site-primary-nav '+(open?'open':'')} aria-label="Primary navigation" onClick={event=>{if(event.target.closest('a'))closeAll();}}>
-   {siteNavigation.map(section=>{const current=section.match(pathname);if(section.href)return <Link className="site-nav-direct" href={section.href} key={section.id} aria-current={current?'page':undefined}>{section.label}</Link>;return <details className={'site-nav-menu site-nav-'+section.id} key={section.id} onToggle={event=>{if(event.currentTarget.open)closeDropdowns(event.currentTarget);}}>
-    <summary aria-current={current?'page':undefined}>{section.label}<CaretDown size={15} weight="bold" aria-hidden="true"/></summary>
-    <div className="site-nav-panel">
+   {siteNavigation.map(section=>{const current=section.match(pathname);if(section.href)return <Link className="site-nav-direct" href={section.href} key={section.id} aria-current={current?'page':undefined}>{section.label}</Link>;const panelId='site-nav-panel-'+section.id;return <details className={'site-nav-menu site-nav-'+section.id} key={section.id} onToggle={event=>{const isOpen=event.currentTarget.open;setExpandedMenus(value=>({...value,[section.id]:isOpen}));if(isOpen)closeDropdowns(event.currentTarget);}}>
+    <summary role="button" aria-expanded={expandedMenus[section.id]===true} aria-controls={panelId} aria-current={current?'page':undefined}>{section.label}<CaretDown size={15} weight="bold" aria-hidden="true"/></summary>
+    <div className="site-nav-panel" id={panelId}>
      <Link className="site-nav-featured" href={section.featured.href}>{section.featured.label}</Link>
      <div className="site-nav-links">{section.items.map(item=><Link href={item.href} key={item.href}>{item.label}</Link>)}</div>
     </div>

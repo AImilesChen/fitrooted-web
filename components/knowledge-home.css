@@ -129,3 +129,5 @@
 .answer-method>div{padding:0 20px 20px;border-top:1px solid var(--border)}
 .answer-method p{font-size:15px!important}
 @media(max-width:700px){.knowledge-answer-main>h1,.knowledge-preview-page>h1{font-size:clamp(31px,8vw,38px)}.knowledge-answer-meta .knowledge-save-trigger{display:none}.knowledge-answer-main .quick-answer,.knowledge-preview-page .quick-answer{padding:20px}.knowledge-answer .quick-answer p{font-size:17px}.answer-visual-summary{padding:18px}.answer-visual-step{padding:12px}.knowledge-preview-page>.knowledge-paywall{padding:24px 20px!important}}
+.knowledge-paywall>.knowledge-paywall-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 22px}
+@media(max-width:700px){.knowledge-paywall>.knowledge-paywall-actions{align-items:stretch;flex-direction:column}}
