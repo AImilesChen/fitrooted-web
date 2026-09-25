@@ -11,6 +11,7 @@ import {publicationIssues,publicSearch,relatedSearch} from '../lib/content-gate.
 import {answerVisualSummaries,homepageKnowledgeCards,knowledgePaths} from '../lib/knowledge-visual-content.mjs';
 import {buildSourceRecord,buildSourceRecords,buildTopicHub} from '../lib/knowledge-discovery.mjs';
 import {claimPresentationLabel,groupArticleSources,groupSourceUses} from '../lib/knowledge-source-view.mjs';
+import {sampleArticleGuides} from '../lib/sample-article-guides.mjs';
 import SaveKnowledge from './knowledge-save';
 import KnowledgePlanAction from './knowledge-plan-action';
 import './knowledge-home.css';
@@ -129,6 +130,17 @@ function VisualSummary({summary}){
  if(!summary)return null;
  return <section className="answer-visual-summary" aria-labelledby="answer-visual-title"><span className="eyebrow">AT A GLANCE</span><h2 id="answer-visual-title">{summary.title}</h2><div>{summary.items.map((entry,index)=><div className="answer-visual-step" key={entry.label}><span className="answer-visual-number">0{index+1}</span><strong>{entry.label}</strong><p>{entry.detail}</p></div>)}</div></section>;
 }
+function PracticalAnswerGuide({guide}){
+ return <section id="next-steps" className="practical-answer-guide" aria-labelledby="practical-answer-title">
+  <header><span className="eyebrow">YOUR PRACTICAL ANSWER</span><h2 id="practical-answer-title">{guide.title}</h2><p>{guide.intro}</p></header>
+  <section className="practical-answer-today" aria-labelledby="practical-today-title"><div><span className="eyebrow">START HERE</span><h3 id="practical-today-title">{guide.today.title}</h3></div><ol>{guide.today.steps.map(step=><li key={step}>{step}</li>)}</ol>{guide.anchor&&<a href={guide.anchor.href}>{guide.anchor.label} <ArrowDown aria-hidden="true"/></a>}</section>
+  <section className="practical-answer-options" aria-labelledby="practical-options-title"><span className="eyebrow">CHOOSE THE VERSION THAT FITS</span><h3 id="practical-options-title">Keep the purpose; change the size.</h3><div>{guide.options.map(option=><article key={option.label}><span>{option.label}</span><h4>{option.title}</h4><p>{option.detail}</p></article>)}</div></section>
+  <figure id="example" className="practical-answer-case"><Image src={guide.caseImage} alt={guide.caseAlt} width={1200} height={600} sizes="(max-width: 900px) 100vw, 760px" unoptimized/><figcaption><span className="eyebrow">WORKED EXAMPLE</span><h3>{guide.caseTitle}</h3><p>{guide.caseText}</p></figcaption></figure>
+  <section className="practical-answer-outcomes" aria-labelledby="practical-outcomes-title"><span className="eyebrow">WHAT YOU CAN GET FROM THIS</span><h3 id="practical-outcomes-title">Useful progress, without false promises.</h3><div>{guide.outcomes.map(outcome=><article key={outcome.label}><strong>{outcome.label}</strong><p>{outcome.text}</p></article>)}</div></section>
+  <section className="practical-answer-adjustments" aria-labelledby="practical-adjustments-title"><span className="eyebrow">WHEN REAL LIFE GETS IN THE WAY</span><h3 id="practical-adjustments-title">Change the plan instead of abandoning it.</h3><div role="table" aria-label="Situation and adjustment"><div role="row" className="adjustment-heading"><span role="columnheader">If this happens</span><span role="columnheader">Do this next</span></div>{guide.adjustments.map(item=><div role="row" key={item.when}><strong role="cell">{item.when}</strong><p role="cell">{item.action}</p></div>)}</div></section>
+  <section className="practical-answer-done" aria-labelledby="practical-done-title"><CheckCircle size={34} weight="duotone" aria-hidden="true"/><div><h3 id="practical-done-title">{guide.done.title}</h3><ul>{guide.done.items.map(item=><li key={item}>{item}</li>)}</ul></div></section>
+ </section>;
+}
 function ArticleSourceRegister({item,sources}){
  const groups=groupArticleSources(item,sources);
  useEffect(()=>{
@@ -196,7 +208,7 @@ export function AnswerPage({path}){
  if(!item)return <section className="reading-library"><h1>This answer is not available yet</h1><p>The topic has not been published, or its sources need updating.</p><Link className="button" href="/knowledge">Browse published answers</Link></section>;
  const related=live().filter(node=>(item.related||[]).includes(node.slug));
  if(item.access_state==='locked')return <KnowledgePaywall item={item} related={related}/>;
- const wellnessVisual=item.slug.startsWith('wellness-')||item.topic==='chinese-wellness';const visualGoal=wellnessActions.find(a=>a.slug===item.slug)?.goal||'culture',visualSummary=answerVisualSummaries[item.slug];
+ const wellnessVisual=item.slug.startsWith('wellness-')||item.topic==='chinese-wellness';const visualGoal=wellnessActions.find(a=>a.slug===item.slug)?.goal||'culture',visualSummary=answerVisualSummaries[item.slug],practicalGuide=sampleArticleGuides[item.slug];
  return <div className={'reading-article knowledge-answer'+(wellnessVisual?' wv-reading-article':'')}>
   <ArticleReadTracker slug={item.slug}/>
   <div className="knowledge-answer-layout"><main className="knowledge-answer-main">
@@ -208,8 +220,7 @@ export function AnswerPage({path}){
    <section className="quick-answer" aria-labelledby="quick-title"><span className="eyebrow">SHORT ANSWER</span><h2 id="quick-title">The useful starting point</h2><p>{item.quick}</p></section>
    <section id="applies" className="answer-scope"><h2>Who this is for</h2><p>{item.applies}</p></section>
    <VisualSummary summary={visualSummary}/>
-   <section id="next-steps" className="next-steps"><span className="eyebrow">PUT IT TO USE</span><h2>What to do</h2><ol>{item.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
-   <section id="example" className="planning-example"><span className="eyebrow">A REALISTIC EXAMPLE</span><h2>See how it could work</h2><p>{item.example}</p><small>FitRooted example, not a personal prescription.</small></section>
+   {practicalGuide?<PracticalAnswerGuide guide={practicalGuide}/>:<><section id="next-steps" className="next-steps"><span className="eyebrow">PUT IT TO USE</span><h2>What to do</h2><ol>{item.steps.map(step=><li key={step}>{step}</li>)}</ol></section><section id="example" className="planning-example"><span className="eyebrow">A REALISTIC EXAMPLE</span><h2>See how it could work</h2><p>{item.example}</p><small>FitRooted example, not a personal prescription.</small></section></>}
    <section id="details" className="answer-details"><span className="eyebrow">THE EXPLANATION</span><h2>Understand the details</h2>{wellnessVisual&&<WellnessPhoto name={goalVisual[visualGoal].image} className="wv-article-image"/>}{item.sections.map(section=><section id={section.id} key={section.id}><h3>{section.title}</h3><p>{section.text}</p>{item.slug==='getting-started'&&section.id==='try-a-movement'&&<BeginnerMovementGuide/>}</section>)}{visualSummary&&<FitRootedExplainsBlock text={visualSummary.fitrooted_explanation}/>}</section>
    <section className="answer-mistake"><h2>A mistake to avoid</h2><p>{item.pitfall}</p></section>
    <KnowledgeActionCard item={item}/>
