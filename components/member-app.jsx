@@ -23,6 +23,14 @@ function MemberTabs({label,items,active}){return <nav className="member-tabs" ar
 function Sources({items=[]}){return <SourceReferences items={items}/>;}
 const quotaLabel=data=>data.entitlement?.active?`${data.ai_remaining??data.entitlement.remaining??0} answers remaining in your subscription period`:`${data.trial_remaining} of 5 free answers remaining · no monthly reset`;
 const kitSectionLabel=(data,productId,sectionId)=>data?.purchased_products?.find(item=>item.id===productId)?.sections?.find(section=>section.id===sectionId)?.title||sectionId;
+async function readMember(url,outerSignal){
+ const controller=new AbortController(),abort=()=>controller.abort();
+ if(outerSignal?.aborted)abort();else outerSignal?.addEventListener('abort',abort,{once:true});
+ const timer=setTimeout(abort,15000);
+ try{const response=await fetch(url,{cache:'no-store',signal:controller.signal});return {response,body:await response.json()};}
+ catch(error){if(controller.signal.aborted&&!outerSignal?.aborted)throw new Error('Account data took too long to load. Please try again.');throw error;}
+ finally{clearTimeout(timer);outerSignal?.removeEventListener('abort',abort);}
+}
 export function GoogleLogin(){
  const [ready,setReady]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{let active=true;fetch('/api/capabilities').then(r=>r.json()).then(d=>{if(active)setReady(d.google===true);}).catch(()=>{if(active)setReady(false);});return()=>{active=false;};},[]);
@@ -33,6 +41,7 @@ export function MemberLoadState({error='',busy=false,onRetry=()=>{}}){return <se
 export function FirstLoginState({adult,setAdult,terms,setTerms,busy=false,onContinue=()=>{}}){return <section className="member-first-login"><p className="eyebrow">FIRST SIGN-IN · ONE REQUIRED STEP</p><h1>Before you begin</h1><p>FitRooted supports general adult fitness learning and habits. It does not assess health conditions or provide treatment.</p><label className="check-row"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)}/>I am 18 or older.</label><label className="check-row"><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/>I have read the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Notice</Link>.</label><button className="button" disabled={busy||!adult||!terms} onClick={onContinue}>Continue to My Space</button><p>No health profile, payment or AI permission is required. You can review those choices later in Account.</p></section>;}
 export default function MemberApp({path}){
  const router=useRouter(),searchParams=useSearchParams();
+ const memberUrl=path==='/app/account'?'/api/member?view=account':'/api/member';
  const [data,setData]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{if(!data?.onboarded)return;try{const next=sessionStorage.getItem('fitrooted-login-return');if(loginReturnPath(next)){sessionStorage.removeItem('fitrooted-login-return');router.replace(next);}}catch{}},[data?.onboarded,router]);
  const [adult,setAdult]=useState(false),[terms,setTerms]=useState(false),[aiConsent,setAiConsent]=useState(false);
@@ -43,9 +52,9 @@ export default function MemberApp({path}){
  const checkoutRequest=useRef(null),sending=useRef(false),activeChat=useRef(null),pendingChat=useRef(null),mounted=useRef(true);
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;activeChat.current?.controller.abort();};},[]);
  useEffect(()=>{if(!path.includes('/chat'))return;const params=new URLSearchParams(window.location.search),kit_id=params.get('kit')||'',section_id=params.get('section')||'';setKitChoice({kit_id,section_id});},[path]);
- async function load(){const r=await fetch('/api/member',{cache:'no-store'}),d=await r.json();if(!r.ok)throw new Error(d.message||'Could not load your account.');setData(d);setProfile({experience:'new',equipment:'none',minutes:20,...d.profile});}
+ async function load(){const {response,body}=await readMember(memberUrl);if(!response.ok)throw new Error(body.message||'Could not load your account.');setData(body);setProfile({experience:'new',equipment:'none',minutes:20,...body.profile});}
  async function retryLoad(){setBusy(true);setError('');try{await load();}catch(e){setError(e instanceof TypeError?'Connection interrupted. Please try again.':e.message||'Could not load your account.');}finally{setBusy(false);}}
- useEffect(()=>{let active=true;fetch('/api/member',{cache:'no-store'}).then(async r=>{const d=await r.json();if(!active)return;if(r.status===401){router.replace('/login');return;}if(!r.ok)throw new Error(d.message);setData(d);setProfile({experience:'new',equipment:'none',minutes:20,...d.profile});}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[router]);
+ useEffect(()=>{let active=true;const controller=new AbortController();readMember(memberUrl,controller.signal).then(({response,body})=>{if(!active)return;if(response.status===401){router.replace('/login');return;}if(!response.ok)throw new Error(body.message);setData(body);setProfile({experience:'new',equipment:'none',minutes:20,...body.profile});}).catch(e=>{if(active)setError(e instanceof TypeError?'Connection interrupted. Please try again.':e.message||'Could not load your account.');});return()=>{active=false;controller.abort();};},[router,memberUrl]);
  async function write(url,body={},message='Saved.'){setBusy(true);setError('');setNotice('');try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':data?.csrf||''},body:JSON.stringify(body)}),d=await r.json();if(!r.ok)throw new Error(r.status>=500?'This service is temporarily unavailable. Please try again.':d.message||'This action did not complete.');setNotice(message);return d;}catch(e){setError(e instanceof TypeError?'Connection interrupted. Please try again.':e.message);return null;}finally{setBusy(false);}}
  async function save(url,body,message){if(await write(url,body,message)){try{await load();return true;}catch(e){setError(e.message);}}return false;}
  async function send(e){

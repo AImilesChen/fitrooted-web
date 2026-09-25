@@ -32,7 +32,7 @@ export default async function Page({params,searchParams}:Props){
   if(!user){if(path.startsWith('/admin'))notFound();redirect('/login?next='+encodeURIComponent(path));}
   if(path.startsWith('/admin')){if(!isEditorialAdmin(env,user.email))notFound();return path==='/admin/orders'?<OrderAdmin/>:<EditorialAdmin path={path}/>;}
   const legacyTarget=canonicalMemberRoute(path,await searchParams);if(legacyTarget)redirect(legacyTarget);
-  return <MemberApp path={path}/>;
+  return <MemberApp key={path} path={path}/>;
  }
  const request=new Request('https://fitrooted.com',{headers:await headers()});
  const knowledgeAware=path==='/ai'||path==='/knowledge'||path==='/search'||path==='/sources'||path.startsWith('/knowledge/')||path.startsWith('/answers/')||path.startsWith('/sources/');
