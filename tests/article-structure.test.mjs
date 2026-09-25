@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {knowledgeNodes} from '../lib/editorial-content.mjs';
-import {sampleArticleGuides} from '../lib/sample-article-guides.mjs';
+import {enhancedArticleGuides} from '../lib/enhanced-article-guides.mjs';
 
 test('every complete answer can enter the practical article structure',()=>{
  for(const item of knowledgeNodes){
@@ -21,7 +21,7 @@ test('enhanced depth is preserved while every other answer uses the standard str
  const answerPage=component.slice(component.indexOf('export function AnswerPage'),component.indexOf('export function SourceLibrary'));
  assert.match(component,/function StandardPracticalAnswer/);
  assert.match(answerPage,/practicalGuide\?<PracticalAnswerGuide guide=\{practicalGuide\}\/>:<StandardPracticalAnswer item=\{item\}\/>/);
- assert.deepEqual(Object.keys(sampleArticleGuides),['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually']);
+ assert.equal(Object.keys(enhancedArticleGuides).length,20);
 
  const positions=['<StandardPracticalAnswer','id="details"','id="common-mistake"','<KnowledgeActionCard','<ArticleAiFollowup','<ArticleSourceRegister'].map(token=>answerPage.indexOf(token));
  assert.ok(positions.every(position=>position>=0),'article structure is missing a required section');

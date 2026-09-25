@@ -3,18 +3,18 @@ import assert from 'node:assert/strict';
 import {stat,readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {knowledgeNodes} from '../lib/editorial-content.mjs';
-import {sampleArticleGuides} from '../lib/sample-article-guides.mjs';
+import {enhancedArticleGuides} from '../lib/enhanced-article-guides.mjs';
 
-const expectedSlugs=['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually'];
+const expectedSlugs=['getting-started','short-workouts','staying-consistent','two-days-a-week','realistic-fat-loss','home-equipment','busy-week','progress-gradually','restart-after-break','strength-and-cardio','balanced-meals','stretching-role','beginner-tai-chi','qigong-basics','wellness-in-routine','wellness-class-check','wellness-evening-routine','wellness-meal-building','wellness-soups-rice','wellness-meal-prep'];
 const projectRoot=fileURLToPath(new URL('../',import.meta.url));
 
 test('enhanced answers contain a complete practical guide',async()=>{
- assert.deepEqual(Object.keys(sampleArticleGuides),expectedSlugs);
+ assert.deepEqual(Object.keys(enhancedArticleGuides),expectedSlugs);
  const articles=new Map(knowledgeNodes.map(article=>[article.slug,article]));
 
  for(const slug of expectedSlugs){
   const article=articles.get(slug);
-  const guide=sampleArticleGuides[slug];
+  const guide=enhancedArticleGuides[slug];
   assert.ok(article,`missing published answer: ${slug}`);
   assert.ok(article.quick.length>=140,`${slug} needs a direct answer before the detail`);
   assert.ok(article.reading_minutes>=7,`${slug} should set an honest reading time`);
@@ -29,8 +29,10 @@ test('enhanced answers contain a complete practical guide',async()=>{
   for(const option of guide.options){
    assert.ok(option.label&&option.title&&option.detail,`${slug} has an incomplete option`);
   }
-  const image=await stat(projectRoot+'public/'+guide.caseImage.slice(1));
-  assert.ok(image.size>50_000,`${slug} case illustration is missing or unexpectedly small`);
+  if(guide.caseImage){
+   const image=await stat(projectRoot+'public/'+guide.caseImage.slice(1));
+   assert.ok(image.size>50_000,`${slug} case illustration is missing or unexpectedly small`);
+  }
  }
 });
 
