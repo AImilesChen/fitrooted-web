@@ -183,7 +183,7 @@ function BeginnerMovementGuide(){
  return <aside className="beginner-movement-guide" aria-labelledby="beginner-movement-guide-title">
   <header><span className="eyebrow">ORIGINAL FITROOTED VISUAL GUIDE</span><h4 id="beginner-movement-guide-title">See the setup, then follow each step.</h4><p>These illustrations make the two movements used in the Home first-week plan easier to recognise. They support the checked written directions; they cannot assess your balance, technique or whether an exercise suits you.</p></header>
   <div className="beginner-movement-grid">{movements.map(movement=><article key={movement.id} id={movement.id}>
-   <Image src={movement.image} alt={movement.alt} width={1200} height={800} sizes="(max-width: 760px) 100vw, 360px"/>
+   <Image src={movement.image} alt={movement.alt} width={1200} height={800} sizes="(max-width: 760px) 100vw, 360px" unoptimized/>
    <div><span className="eyebrow">STARTING MOVEMENT</span><h5>{movement.title}</h5><ol>{movement.steps.map(step=><li key={step}>{step}</li>)}</ol><p className="movement-guide-note">{movement.note}</p></div>
   </article>)}</div>
   <div className="movement-guide-safety"><ShieldCheck size={28} weight="duotone" aria-hidden="true"/><p><strong>Keep it comfortable.</strong> Stop if you feel pain, dizziness or unsteadiness. If you are unsure whether these movements are suitable for you, seek appropriate professional advice before continuing.</p></div>
