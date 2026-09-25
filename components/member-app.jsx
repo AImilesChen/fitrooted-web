@@ -19,7 +19,7 @@ import {readChatStream} from '../lib/chat-stream.mjs';
 import {CONSENT_VERSION} from '../lib/member-domain.mjs';
 import {memberDestinations} from '../lib/member-routes.mjs';
 const nav=memberDestinations;
-function MemberTabs({label,items,active}){return <nav className="member-tabs" aria-label={label}>{items.map(([value,title,href])=><Link key={value} href={href} aria-current={active===value?'page':undefined}>{title}</Link>)}</nav>;}
+function MemberTabs({label,items,active,className=''}){return <nav className={`member-tabs ${className}`.trim()} aria-label={label}>{items.map(([value,title,href])=><Link key={value} href={href} aria-current={active===value?'page':undefined}>{title}</Link>)}</nav>;}
 function Sources({items=[]}){return <SourceReferences items={items}/>;}
 const quotaLabel=data=>data.entitlement?.active?`${data.ai_remaining??data.entitlement.remaining??0} answers remaining in your subscription period`:`${data.trial_remaining} of 5 free answers remaining · no monthly reset`;
 const kitSectionLabel=(data,productId,sectionId)=>data?.purchased_products?.find(item=>item.id===productId)?.sections?.find(section=>section.id===sectionId)?.title||sectionId;
@@ -101,7 +101,7 @@ export default function MemberApp({path}){
  const progressTab=['plan','activity','reviews'].includes(searchParams.get('tab'))?searchParams.get('tab'):'plan';
  const libraryTab=['saved','kits'].includes(searchParams.get('tab'))?searchParams.get('tab'):'saved';
  const accountTab=['membership','context','privacy'].includes(searchParams.get('tab'))?searchParams.get('tab'):'membership';
- const sectionTabs=data?.onboarded?(path==='/app/progress'?<MemberTabs label="My Progress sections" active={progressTab} items={[["plan","Plan","/app/progress?tab=plan"],["activity","Activity log","/app/progress?tab=activity"],["reviews","Weekly review","/app/progress?tab=reviews"]]}/>:path==='/app/library'?<MemberTabs label="My Library sections" active={libraryTab} items={[["saved","Saved Knowledge","/app/library?tab=saved"],["kits","Purchased Kits","/app/library?tab=kits"]]}/>:path==='/app/account'?<MemberTabs label="Account sections" active={accountTab} items={[["membership","Membership","/app/account?tab=membership"],["context","FitRooted Context","/app/account?tab=context"],["privacy","Privacy","/app/account?tab=privacy"]]}/>:null):null;
+ const sectionTabs=data?.onboarded?(path==='/app/progress'?<MemberTabs className="progress-section-tabs" label="My Progress sections" active={progressTab} items={[["plan","Plan","/app/progress?tab=plan"],["activity","Activity log","/app/progress?tab=activity"],["reviews","Weekly review","/app/progress?tab=reviews"]]}/>:path==='/app/library'?<MemberTabs label="My Library sections" active={libraryTab} items={[["saved","Saved Knowledge","/app/library?tab=saved"],["kits","Purchased Kits","/app/library?tab=kits"]]}/>:path==='/app/account'?<MemberTabs label="Account sections" active={accountTab} items={[["membership","Membership","/app/account?tab=membership"],["context","FitRooted Context","/app/account?tab=context"],["privacy","Privacy","/app/account?tab=privacy"]]}/>:null):null;
  let body;
  if(!data)body=<MemberLoadState error={error} busy={busy} onRetry={retryLoad}/>;
  else if(!data.onboarded)body=<FirstLoginState adult={adult} setAdult={setAdult} terms={terms} setTerms={setTerms} busy={busy} onContinue={()=>save('/api/onboarding',{adult,terms,version:CONSENT_VERSION},'Account ready.')}/>;
