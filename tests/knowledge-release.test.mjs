@@ -7,6 +7,7 @@ test('release audit keeps all revised answers publishable with unchanged tiers',
  assert.deepEqual(result.problems,[]);
  assert.equal(result.articles,31);
  assert.deepEqual(result.tiers,{public:9,preview:17,member:5});
+ assert.deepEqual(result.launchStandard,{complete_answer:31,today_action:31,difficulty_adjustment:31});
 });
 
 test('release audit catches D1 content, source, withdrawal and policy masking',()=>{

@@ -4,24 +4,30 @@ import {knowledgeNodes,sources} from '../lib/editorial-content.mjs';
 import {knowledgePolicyDefaults} from '../lib/knowledge-access.mjs';
 import {publicationIssues} from '../lib/content-gate.mjs';
 import {validateEditorialArticle} from '../lib/editorial-store.mjs';
+import {enhancedArticleGuides} from '../lib/enhanced-article-guides.mjs';
+import {assessKnowledgeLaunchStandard} from '../lib/knowledge-launch-standard.mjs';
 
 const knownArticles=new Map(knowledgeNodes.map(article=>[article.slug,article]));
 const knownSources=new Set(knowledgeNodes.flatMap(article=>article.claims.map(claim=>claim.source_id)));
 
 export function auditStaticKnowledge(){
  const problems=[];
+ const launchStandard={complete_answer:0,today_action:0,difficulty_adjustment:0};
  if(knownArticles.size!==31)problems.push(`Expected 31 distinct Knowledge answers, found ${knownArticles.size}.`);
  const policies=new Map(knowledgePolicyDefaults.map(item=>[item.article_slug,item]));
  for(const article of knowledgeNodes){
   try{validateEditorialArticle(article,article.slug,sources);}catch(error){problems.push(`${article.slug}: ${error.message}`);}
   for(const issue of publicationIssues(article,sources))problems.push(`${article.slug}: ${issue}`);
+  const assessment=assessKnowledgeLaunchStandard(article,enhancedArticleGuides[article.slug]);
+  for(const [criterion,passed] of Object.entries(assessment.results))if(passed)launchStandard[criterion]+=1;
+  for(const issue of assessment.issues)problems.push(`${article.slug}: ${issue}`);
   if(!policies.has(article.slug))problems.push(`${article.slug}: no access policy.`);
   for(const section of article.sections)for(const claimId of section.claims||[]){
    if(!article.claims.some(claim=>claim.id===claimId))problems.push(`${article.slug}: section ${section.id} references missing claim ${claimId}.`);
   }
  }
  if(policies.size!==knownArticles.size)problems.push('Access policy count differs from the answer count.');
- return {problems,articles:knowledgeNodes.length,sources:knownSources.size,tiers:Object.fromEntries(['public','preview','member'].map(tier=>[tier,knowledgePolicyDefaults.filter(item=>item.access_tier===tier).length]))};
+ return {problems,articles:knowledgeNodes.length,sources:knownSources.size,tiers:Object.fromEntries(['public','preview','member'].map(tier=>[tier,knowledgePolicyDefaults.filter(item=>item.access_tier===tier).length])),launchStandard};
 }
 
 export function auditRemoteKnowledge({articleHeads=[],sourceHeads=[],sourceControls=[],accessPolicies=[]}){
@@ -55,7 +61,7 @@ async function queryD1(account,token,databaseId,sql){
 
 async function main(){
  const local=auditStaticKnowledge();
- console.log(`Static Knowledge: ${local.articles} answers; ${local.sources} cited sources; access ${JSON.stringify(local.tiers)}.`);
+ console.log(`Static Knowledge: ${local.articles} answers; ${local.sources} cited sources; access ${JSON.stringify(local.tiers)}; launch standard ${JSON.stringify(local.launchStandard)}.`);
  if(local.problems.length)throw new Error(local.problems.join('\n'));
  if(!process.argv.includes('--remote')){console.log('Local editorial acceptance passed. Remote D1 state was not checked.');return;}
  const account=process.env.CLOUDFLARE_ACCOUNT_ID,token=process.env.CLOUDFLARE_API_TOKEN;
