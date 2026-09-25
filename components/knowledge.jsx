@@ -141,6 +141,14 @@ function PracticalAnswerGuide({guide}){
   <section className="practical-answer-done" aria-labelledby="practical-done-title"><CheckCircle size={34} weight="duotone" aria-hidden="true"/><div><h3 id="practical-done-title">{guide.done.title}</h3><ul>{guide.done.items.map(item=><li key={item}>{item}</li>)}</ul></div></section>
  </section>;
 }
+function StandardPracticalAnswer({item}){
+ return <section id="next-steps" className="practical-answer-guide practical-answer-standard" aria-labelledby={'practical-answer-title-'+item.slug}>
+  <header><span className="eyebrow">YOUR PRACTICAL ANSWER</span><h2 id={'practical-answer-title-'+item.slug}>What to do with this answer</h2><p>{item.description}</p></header>
+  <section className="practical-answer-today" aria-labelledby={'practical-today-title-'+item.slug}><div><span className="eyebrow">START HERE</span><h3 id={'practical-today-title-'+item.slug}>Follow these steps in order.</h3></div><ol>{item.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
+  <article id="example" className="practical-standard-example" aria-labelledby={'practical-example-title-'+item.slug}><div aria-hidden="true"><span>01</span><ArrowRight size={26}/><span>02</span><ArrowRight size={26}/><span>03</span></div><span className="eyebrow">WORKED EXAMPLE</span><h3 id={'practical-example-title-'+item.slug}>See how it could work in ordinary life.</h3><p>{item.example}</p><small>FitRooted example, not a personal prescription or promised result.</small></article>
+  <section className="practical-answer-done" aria-labelledby={'practical-done-title-'+item.slug}><CheckCircle size={34} weight="duotone" aria-hidden="true"/><div><span className="eyebrow">BEFORE YOU LEAVE</span><h3 id={'practical-done-title-'+item.slug}>Choose one reviewable next step.</h3><p>{item.next}</p></div></section>
+ </section>;
+}
 function ArticleSourceRegister({item,sources}){
  const groups=groupArticleSources(item,sources);
  useEffect(()=>{
@@ -185,7 +193,7 @@ function KnowledgePaywall({item,related}){
  </div>;
 }
 function ArticleTools(){
- return <aside className="knowledge-answer-tools" aria-label="On this answer"><span className="eyebrow">IN THIS ANSWER</span><h2>Go to a section</h2><a href="#next-steps">What to do</a><a href="#example">See an example</a><a href="#details">Read the explanation</a><a href="#sources">Check sources</a><a href="#ask-about-answer">Ask a follow-up</a><p>Read the answer here. Open sources only when you want to check the evidence.</p></aside>;
+ return <aside className="knowledge-answer-tools" aria-label="On this answer"><span className="eyebrow">IN THIS ANSWER</span><h2>Go to a section</h2><a href="#next-steps">Start with the steps</a><a href="#example">See it in practice</a><a href="#details">Understand why</a><a href="#common-mistake">Avoid a mistake</a><a href="#ask-about-answer">Ask a follow-up</a><a href="#sources">Check the evidence</a><p>The useful answer comes first. Sources remain here when you want to verify it.</p></aside>;
 }
 function BeginnerMovementGuide(){
  const movements=[
@@ -220,12 +228,12 @@ export function AnswerPage({path}){
    <section className="quick-answer" aria-labelledby="quick-title"><span className="eyebrow">SHORT ANSWER</span><h2 id="quick-title">The useful starting point</h2><p>{item.quick}</p></section>
    <section id="applies" className="answer-scope"><h2>Who this is for</h2><p>{item.applies}</p></section>
    <VisualSummary summary={visualSummary}/>
-   {practicalGuide?<PracticalAnswerGuide guide={practicalGuide}/>:<><section id="next-steps" className="next-steps"><span className="eyebrow">PUT IT TO USE</span><h2>What to do</h2><ol>{item.steps.map(step=><li key={step}>{step}</li>)}</ol></section><section id="example" className="planning-example"><span className="eyebrow">A REALISTIC EXAMPLE</span><h2>See how it could work</h2><p>{item.example}</p><small>FitRooted example, not a personal prescription.</small></section></>}
+   {practicalGuide?<PracticalAnswerGuide guide={practicalGuide}/>:<StandardPracticalAnswer item={item}/>}
    <section id="details" className="answer-details"><span className="eyebrow">THE EXPLANATION</span><h2>Understand the details</h2>{wellnessVisual&&<WellnessPhoto name={goalVisual[visualGoal].image} className="wv-article-image"/>}{item.sections.map(section=><section id={section.id} key={section.id}><h3>{section.title}</h3><p>{section.text}</p>{item.slug==='getting-started'&&section.id==='try-a-movement'&&<BeginnerMovementGuide/>}</section>)}{visualSummary&&<FitRootedExplainsBlock text={visualSummary.fitrooted_explanation}/>}</section>
-   <section className="answer-mistake"><h2>A mistake to avoid</h2><p>{item.pitfall}</p></section>
+   <section id="common-mistake" className="answer-mistake"><span className="eyebrow">COMMON MISTAKE</span><h2>A mistake to avoid</h2><p>{item.pitfall}</p></section>
    <KnowledgeActionCard item={item}/>
-   <ArticleSourceRegister item={item} sources={sources}/>
    <ArticleAiFollowup item={item} knowledgeNodes={live()}/>
+   <ArticleSourceRegister item={item} sources={sources}/>
    <details className="reading-note answer-method"><summary>How this answer was prepared</summary><div><p>{item.review_method}</p><p>{item.reviewer}.</p><p>General fitness education, not medical advice.</p><ArticleFeedback slug={item.slug}/><a href={'mailto:hello@fitrooted.com?subject='+encodeURIComponent('Correction: '+item.title)}>Report a correction by email</a></div></details>
    <section id="related-answers" className="related-knowledge-section"><span className="eyebrow">RELATED KNOWLEDGE</span><h2>Keep exploring</h2><QuestionCards items={related}/></section>
   </main><ArticleTools/></div>
