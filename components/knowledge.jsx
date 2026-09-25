@@ -4,6 +4,7 @@ import {ArrowDown,ArrowRight,Barbell,BookOpen,BookmarkSimple,CalendarCheck,Chart
 import {WellnessPhoto,goalVisual} from './wellness-visuals';
 import {wellnessActions} from '../lib/wellness.mjs';
 import Link from 'next/link';
+import Image from 'next/image';
 import {ArticleFeedback} from './editorial-admin';
 import {useKnowledge} from './knowledge-context';
 import {publicationIssues,publicSearch,relatedSearch} from '../lib/content-gate.mjs';
@@ -174,6 +175,21 @@ function KnowledgePaywall({item,related}){
 function ArticleTools(){
  return <aside className="knowledge-answer-tools" aria-label="On this answer"><span className="eyebrow">IN THIS ANSWER</span><h2>Go to a section</h2><a href="#next-steps">What to do</a><a href="#example">See an example</a><a href="#details">Read the explanation</a><a href="#sources">Check sources</a><a href="#ask-about-answer">Ask a follow-up</a><p>Read the answer here. Open sources only when you want to check the evidence.</p></aside>;
 }
+function BeginnerMovementGuide(){
+ const movements=[
+  {id:'chair-sit-to-stand',title:'Chair sit-to-stand',image:'/images/knowledge/sit-to-stand-guide.webp',alt:'Two-panel FitRooted illustration showing an adult seated near the front of a stable chair, then standing upright in front of it.',steps:['Use a solid, stable chair without wheels. Sit near the front with both feet flat and about hip-width apart.','Lean forward slightly, look ahead and stand up slowly using your legs.','Return to sitting slowly and with control.'],note:'The NHS example starts with five repetitions. Treat that as an example, not a target you must complete.'},
+  {id:'wall-press-up',title:'Wall press-up',image:'/images/knowledge/wall-press-up-guide.webp',alt:'Two-panel FitRooted illustration showing an adult facing a wall with hands at chest height, then bending the elbows while keeping the body aligned.',steps:['Face a clear wall. Place both hands flat at chest height with your feet in a comfortable, stable position.','Keep your body aligned as you bend your elbows and move your chest towards the wall.','Straighten your elbows and return slowly to the starting position.'],note:'Move only through a range you can control; the wall should remain clear and stable.'}
+ ];
+ return <aside className="beginner-movement-guide" aria-labelledby="beginner-movement-guide-title">
+  <header><span className="eyebrow">ORIGINAL FITROOTED VISUAL GUIDE</span><h4 id="beginner-movement-guide-title">See the setup, then follow each step.</h4><p>These illustrations make the two movements used in the Home first-week plan easier to recognise. They support the checked written directions; they cannot assess your balance, technique or whether an exercise suits you.</p></header>
+  <div className="beginner-movement-grid">{movements.map(movement=><article key={movement.id} id={movement.id}>
+   <Image src={movement.image} alt={movement.alt} width={1200} height={800} sizes="(max-width: 760px) 100vw, 360px"/>
+   <div><span className="eyebrow">STARTING MOVEMENT</span><h5>{movement.title}</h5><ol>{movement.steps.map(step=><li key={step}>{step}</li>)}</ol><p className="movement-guide-note">{movement.note}</p></div>
+  </article>)}</div>
+  <div className="movement-guide-safety"><ShieldCheck size={28} weight="duotone" aria-hidden="true"/><p><strong>Keep it comfortable.</strong> Stop if you feel pain, dizziness or unsteadiness. If you are unsure whether these movements are suitable for you, seek appropriate professional advice before continuing.</p></div>
+  <div className="movement-guide-actions"><a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noreferrer">Open the complete NHS illustrated instructions <ArrowRight aria-hidden="true"/></a><Link href="/app/progress?tab=plan">Return to My Plan <ArrowRight aria-hidden="true"/></Link></div>
+ </aside>;
+}
 export function AnswerPage({path}){
  const {knowledgeNodes,sources}=useKnowledge(),live=()=>published(knowledgeNodes,sources);
  const item=live().find(n=>n.slug===path.split('/')[2]);
@@ -194,7 +210,7 @@ export function AnswerPage({path}){
    <VisualSummary summary={visualSummary}/>
    <section id="next-steps" className="next-steps"><span className="eyebrow">PUT IT TO USE</span><h2>What to do</h2><ol>{item.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
    <section id="example" className="planning-example"><span className="eyebrow">A REALISTIC EXAMPLE</span><h2>See how it could work</h2><p>{item.example}</p><small>FitRooted example, not a personal prescription.</small></section>
-   <section id="details" className="answer-details"><span className="eyebrow">THE EXPLANATION</span><h2>Understand the details</h2>{wellnessVisual&&<WellnessPhoto name={goalVisual[visualGoal].image} className="wv-article-image"/>}{item.sections.map(section=><section id={section.id} key={section.id}><h3>{section.title}</h3><p>{section.text}</p></section>)}{visualSummary&&<FitRootedExplainsBlock text={visualSummary.fitrooted_explanation}/>}</section>
+   <section id="details" className="answer-details"><span className="eyebrow">THE EXPLANATION</span><h2>Understand the details</h2>{wellnessVisual&&<WellnessPhoto name={goalVisual[visualGoal].image} className="wv-article-image"/>}{item.sections.map(section=><section id={section.id} key={section.id}><h3>{section.title}</h3><p>{section.text}</p>{item.slug==='getting-started'&&section.id==='try-a-movement'&&<BeginnerMovementGuide/>}</section>)}{visualSummary&&<FitRootedExplainsBlock text={visualSummary.fitrooted_explanation}/>}</section>
    <section className="answer-mistake"><h2>A mistake to avoid</h2><p>{item.pitfall}</p></section>
    <KnowledgeActionCard item={item}/>
    <ArticleSourceRegister item={item} sources={sources}/>
