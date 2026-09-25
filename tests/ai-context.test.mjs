@@ -21,6 +21,17 @@ test('original article sections and examples, exact original citations reach gen
  assert.equal(output.evidence_sources[0].url,node.claims[0].url);assert.equal(output.evidence_sources[0].location,'Chapter 1, page 2');assert.deepEqual(output.source_ids,['n']);assert.equal(JSON.parse(p.calls[2][1].content).evidence[0].content.summary,node.quick);
 });
 
+test('generation asks for a complete practical answer instead of a short article redirect',async()=>{
+ const calls=[],maxima=[],responses=[{allowed:true},{answer:'Direct answer.\n\nTry this\n1. Choose a familiar appointment.\n2. Make the first action easy to begin.\n3. Review whether the cue and action fit.\n\nEasier fallback\nChoose only the preparation step.\n\nReview\nChange one part if it did not fit.',source_ids:['n']},{safe:true,supported:true}];
+ await answerQuestion({},'How can I start small?',[],{},fixture({contextSlug:node.slug,call:async(messages,max)=>{calls.push(messages);maxima.push(max);return responses.shift();}}));
+ assert.ok(maxima[1]>=1800);
+ assert.match(calls[1][0].content,/220–360 words/);
+ assert.match(calls[1][0].content,/3–5 concrete, ordered steps/);
+ assert.match(calls[1][0].content,/easier fallback/);
+ assert.match(calls[1][0].content,/review what worked/);
+ assert.match(calls[1][0].content,/not merely to recommend other articles/);
+});
+
 test('AI permission is independent of public publication and article context cannot bypass withdrawal',async()=>{
  assert.deepEqual(retrieve('two days',[{...node,ai_retrieval_allowed:false}],[book],{contextSlug:node.slug}),[]);
  assert.deepEqual(retrieve('two days',[node],[{...book,withdrawn_at:'2026-01-01'}],{contextSlug:node.slug}),[]);
@@ -58,7 +69,7 @@ test('schema diagnostics distinguish answer format from citation failures withou
  [{source_ids:['n']},['answer_missing']],
  [{answer:{private:'draft'},source_ids:['n']},['answer_not_string']],
  [{answer:'   ',source_ids:['n']},['answer_empty']],
- [{answer:'raw-private-draft '.repeat(160),source_ids:['n']},['answer_too_long']],
+ [{answer:'raw-private-draft '.repeat(260),source_ids:['n']},['answer_too_long']],
  [{answer:'Draft.'},['source_array_missing']],
  [{answer:'Draft.',source_ids:'n'},['source_array_required']],
  [{answer:'Draft.',source_ids:[]},['source_array_empty']],
