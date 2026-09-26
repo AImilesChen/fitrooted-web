@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
-import {handlePayments,paymentReady,subscriptionEntitlement} from '../lib/payments.mjs';
+import {handlePayments,paymentReady,subscriptionEntitlement,stripe} from '../lib/payments.mjs';
 import {sha256} from '../lib/member-store.mjs';
 function database(){
  const sql=new DatabaseSync(':memory:');for(const name of readdirSync(new URL('../migrations/',import.meta.url)).filter(f=>f.endsWith('.sql')).sort().map(f=>f.slice(0,-4)))sql.exec(readFileSync(new URL('../migrations/'+name+'.sql',import.meta.url),'utf8'));
@@ -55,7 +55,10 @@ function mapped(env){env.DB.sql.prepare('INSERT INTO payment_customers VALUES(?,
 
 test('billing is strictly test-only and enforces authentication, CSRF, server-side price',async()=>{
  const env=await fixture();assert.equal(paymentReady(env),true);assert.equal(paymentReady({...env,STRIPE_SECRET_KEY:'sk_live_fixture'}),false);assert.equal(paymentReady({...env,AI_ENABLED:'false'}),false);
+ assert.equal(paymentReady({...env,STRIPE_LIVE_ENABLED:'true'}),false);
  let calls=0;const deps={fetch:async()=>{calls++;throw new Error('must not call');}};
+ await assert.rejects(stripe({...env,STRIPE_SECRET_KEY:'sk_live_fixture'},'refunds',{payment_intent:'pi_fixture'},null,deps.fetch),{code:'PAYMENT_UNAVAILABLE'});
+ await assert.rejects(stripe({...env,STRIPE_LIVE_ENABLED:'true'},'refunds',{payment_intent:'pi_fixture'},null,deps.fetch),{code:'PAYMENT_UNAVAILABLE'});
  assert.equal((await handlePayments(request('/api/checkout',{request_id:crypto.randomUUID()}),{...env,STRIPE_SECRET_KEY:'sk_live_fixture'},deps)).status,503);
  assert.equal((await handlePayments(request('/api/checkout',{},'alice',{'x-csrf-token':'bad'}),env,deps)).status,403);
  assert.equal((await handlePayments(request('/api/checkout',{},'alice',{origin:'https://evil.example'}),env,deps)).status,403);

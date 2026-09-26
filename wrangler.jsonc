@@ -32,6 +32,7 @@
     "AI_ENABLED": "true",
     "STRIPE_TEST_ENABLED": "true",
     "STRIPE_PDF_TEST_ENABLED": "true",
+    "STRIPE_LIVE_ENABLED": "false",
     "DEEPSEEK_MODEL": "deepseek-v4-flash",
     "ADMIN_EMAILS": "chenminjian08@gmail.com"
   },
