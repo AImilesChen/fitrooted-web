@@ -5,6 +5,7 @@ import {PdfCommerce} from './pdf-commerce';
 import SiteHeader from './site-header';
 import MemberOverview from './member-overview';
 import AccountWorkspace from './account-workspace';
+import FeedbackWorkspace from './feedback-workspace';
 import {loginReturnPath} from '../lib/login-return.mjs';
 import PreferenceSuggestion from './preference-suggestion';
 import {CourseWorkspace} from './movement-courses';
@@ -41,7 +42,7 @@ export function MemberLoadState({error='',busy=false,onRetry=()=>{}}){return <se
 export function FirstLoginState({adult,setAdult,terms,setTerms,busy=false,onContinue=()=>{}}){return <section className="member-first-login"><p className="eyebrow">FIRST SIGN-IN · ONE REQUIRED STEP</p><h1>Before you begin</h1><p>FitRooted supports general adult fitness learning and habits. It does not assess health conditions or provide treatment.</p><label className="check-row"><input type="checkbox" checked={adult} onChange={e=>setAdult(e.target.checked)}/>I am 18 or older.</label><label className="check-row"><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/>I have read the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Notice</Link>.</label><button className="button" disabled={busy||!adult||!terms} onClick={onContinue}>Continue to My Space</button><p>No health profile, payment or AI permission is required. You can review those choices later in Account.</p></section>;}
 export default function MemberApp({path}){
  const router=useRouter(),searchParams=useSearchParams();
- const memberUrl=path==='/app/account'?'/api/member?view=account':'/api/member';
+ const memberUrl=path==='/app/account'?'/api/member?view=account':path==='/app/feedback'?'/api/member?view=feedback':'/api/member';
  const [data,setData]=useState(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{if(!data?.onboarded)return;try{const next=sessionStorage.getItem('fitrooted-login-return');if(loginReturnPath(next)){sessionStorage.removeItem('fitrooted-login-return');router.replace(next);}}catch{}},[data?.onboarded,router]);
  const [adult,setAdult]=useState(false),[terms,setTerms]=useState(false),[aiConsent,setAiConsent]=useState(false);
@@ -112,6 +113,7 @@ export default function MemberApp({path}){
  else if(path.includes('/downloads')||(path==='/app/library'&&libraryTab==='kits'))body=<><header className="library-heading"><p className="eyebrow">MY LIBRARY</p><h1 id="library-kits-title">Purchased Kits</h1><p>Open one-time purchases, download private files and ask about a Kit when Membership is active.</p></header><PdfCommerce downloads embedded membership={data.entitlement}/></>;
  else if(path.includes('/billing')||(path==='/app/account'&&accountTab==='membership'))body=<AccountWorkspace tab="membership" data={data} busy={busy} profile={profile} setProfile={setProfile} save={save} openStripe={openStripe} exportData={exportData} deleteText={deleteText} setDeleteText={setDeleteText} deleteAccount={deleteAccount}/>;
  else if(path.includes('/settings')||(path==='/app/account'&&accountTab==='privacy'))body=<AccountWorkspace tab="privacy" data={data} busy={busy} profile={profile} setProfile={setProfile} save={save} openStripe={openStripe} exportData={exportData} deleteText={deleteText} setDeleteText={setDeleteText} deleteAccount={deleteAccount}/>;
+ else if(path==='/app/feedback')body=<FeedbackWorkspace items={data.product_feedback||[]} busy={busy} onSubmit={payload=>save('/api/product-feedback',payload,'Feedback received. You can track its status below.')}/>;
  else body=<MemberOverview data={data}/>;
  return <><SiteHeader account={{authenticated:true,admin:data?.editorial_admin===true,csrf:data?.csrf||''}}/><div className="member-page"><div className="workspace"><nav className="app-nav" aria-label="My FitRooted">{nav.map(([url,title])=><Link key={url} className={path===url?'active':''} aria-current={path===url?'page':undefined} href={url}>{title}</Link>)}{data&&<button disabled={busy} onClick={async()=>{if(await write('/api/auth/logout',{},'Signed out.')){router.replace('/');router.refresh();}}}>Sign out</button>}</nav><main className="work-content member-content" id="main"><div role="alert">{error}</div><div role="status">{notice}</div>{sectionTabs}{body}</main></div></div><AssistantPanel/></>;
 }

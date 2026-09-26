@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {canonicalMemberRoute,memberDestinations} from '../lib/member-routes.mjs';
 
-test('member navigation exposes the four consolidated destinations in order',()=>{
+test('member navigation exposes the consolidated destinations in order',()=>{
  assert.deepEqual(memberDestinations,[
   ['/app','Overview'],
   ['/app/progress','My Progress'],
   ['/app/library','My Library'],
+  ['/app/feedback','Feedback'],
   ['/app/account','Account'],
  ]);
 });

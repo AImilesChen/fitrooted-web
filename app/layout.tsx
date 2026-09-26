@@ -6,6 +6,7 @@ import '@fontsource/dm-sans/latin-600.css';
 import './globals.css';
 import '../components/wellness.css';
 import './layout-refinement.css';
+import './feedback.css';
 import '../components/meal-center.css';
 import '../components/solar-term-center.css';
 import AnalyticsConsent from '../components/analytics-consent';

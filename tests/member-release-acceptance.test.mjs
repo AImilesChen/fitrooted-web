@@ -39,10 +39,10 @@ test('member Library and Account retain mobile and keyboard-operable controls',(
 test('all D1 migrations apply in filename order and expose the current member schema',()=>{
  const sql=new DatabaseSync(':memory:');
  const names=readdirSync(new URL('../migrations/',import.meta.url)).filter(name=>name.endsWith('.sql')).sort();
- assert.equal(names.at(-1),'0032_plan_backup.sql');
+ assert.equal(names.at(-1),'0033_product_feedback.sql');
  for(const name of names)sql.exec(read(`../migrations/${name}`));
  const tables=new Set(sql.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(row=>row.name));
- for(const name of ['users','subscriptions','saved_actions','saved_knowledge','user_knowledge_progress','knowledge_plan_items','plans','activity_logs','activity_reviews','pdf_orders','commerce_order_items'])assert.ok(tables.has(name),name);
+ for(const name of ['users','subscriptions','saved_actions','saved_knowledge','user_knowledge_progress','knowledge_plan_items','plans','activity_logs','activity_reviews','product_feedback','pdf_orders','commerce_order_items'])assert.ok(tables.has(name),name);
  const planColumns=new Set(sql.prepare('PRAGMA table_info(plans)').all().map(row=>row.name));
  assert.ok(planColumns.has('backup_plan'));
  assert.equal(sql.prepare('PRAGMA foreign_keys').get().foreign_keys,1);
